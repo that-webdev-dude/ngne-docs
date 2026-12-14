@@ -22,3 +22,48 @@ for (const { query, page: target, title } of cases) {
     await expect(page).toHaveURL(new RegExp(`${target}(#.*)?$`));
   });
 }
+
+test("tabbing past the search box while its index loads leaves focus where it went", async ({ page }) => {
+  // Hold the index back until focus has moved on, as on a slow connection.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/search-index*.json*", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto("/ngne-docs/");
+  const box = page.getByRole("combobox", { name: "Search" }).or(page.getByRole("textbox", { name: "Search" }));
+
+  // Reach the search box with Tab only, which starts loading the index, then Tab past it.
+  for (let presses = 0; presses < 20; presses++) {
+    if (await box.evaluate((element) => element === document.activeElement)) break;
+    await page.keyboard.press("Tab");
+  }
+  await expect(box).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(box).not.toBeFocused();
+  const focused = await page.evaluate(() => document.activeElement?.outerHTML);
+
+  const loaded = page.waitForResponse(/search-index.*\.json/);
+  release();
+  await loaded;
+  // Give the search bar time to read the index and act on it.
+  await page.waitForTimeout(500);
+  await expect(box).not.toBeFocused();
+  expect(await page.evaluate(() => document.activeElement?.outerHTML)).toBe(focused);
+
+  // Search still works once the user comes back to the box.
+  await box.click();
+  await box.fill("BrowserGame");
+  await expect(page.getByRole("option").filter({ hasText: /BrowserGame/ }).first()).toBeVisible();
+});
+
+test("the search shortcut still focuses the box after focus has left it", async ({ page }) => {
+  await page.goto("/ngne-docs/");
+  const box = page.getByRole("combobox", { name: "Search" }).or(page.getByRole("textbox", { name: "Search" }));
+  await box.click();
+  await page.keyboard.press("Tab");
+  await expect(box).not.toBeFocused();
+  await page.keyboard.press("ControlOrMeta+k");
+  await expect(box).toBeFocused();
+});
