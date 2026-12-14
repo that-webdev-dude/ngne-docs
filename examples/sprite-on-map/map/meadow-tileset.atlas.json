@@ -1,0 +1,39 @@
+{
+    "format": "ngne-sprite-atlas",
+    "version": 1,
+    "generator": "ngne-tilemap-editor 1.3.0",
+    "image": "meadow-tileset.png",
+    "width": 36,
+    "height": 18,
+    "frames": {
+        "meadow-tileset-0": {
+            "x": 1,
+            "y": 1,
+            "w": 16,
+            "h": 16,
+            "sourceW": 16,
+            "sourceH": 16,
+            "offsetX": 0,
+            "offsetY": 0,
+            "pivot": [
+                0,
+                1
+            ]
+        },
+        "meadow-tileset-1": {
+            "x": 19,
+            "y": 1,
+            "w": 16,
+            "h": 16,
+            "sourceW": 16,
+            "sourceH": 16,
+            "offsetX": 0,
+            "offsetY": 0,
+            "pivot": [
+                0,
+                1
+            ]
+        }
+    },
+    "animations": {}
+}

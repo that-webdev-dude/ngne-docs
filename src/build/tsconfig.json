@@ -1,0 +1,6 @@
+{
+  // The build scripts run in Node with its type stripping, which accepts erasable syntax only.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "erasableSyntaxOnly": true },
+  "include": ["."]
+}

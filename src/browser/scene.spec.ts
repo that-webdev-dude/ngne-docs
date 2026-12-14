@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./environment.ts";
+import { expect, requireAdapter, test, type Page } from "./environment.ts";
 
 const SCENE = "/ngne-docs/examples/first-scene";
 
@@ -37,14 +37,7 @@ async function expectFramesRunning(page: Page): Promise<void> {
 test.beforeEach(async ({ page }, testInfo) => {
   await instrument(page);
   await page.goto(SCENE);
-  const adapter = await page.evaluate(async () => {
-    const found = await navigator.gpu?.requestAdapter();
-    if (!found) return null;
-    const { vendor, architecture, isFallbackAdapter } = found.info;
-    return { vendor, architecture, isFallbackAdapter };
-  });
-  testInfo.annotations.push({ type: "adapter", description: JSON.stringify(adapter) });
-  test.skip(adapter === null, "This browser has no WebGPU adapter; the fallback project covers it");
+  await requireAdapter(page, testInfo);
 });
 
 test("the scene waits for Start, runs, and Stop releases it, all by keyboard", async ({ page }) => {

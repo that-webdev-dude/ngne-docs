@@ -84,6 +84,22 @@ export default async function createConfig(): Promise<Config> {
           module: { rules: [{ test: /[\\/]\.docusaurus[\\/].*\.js$/, type: "javascript/auto" }] },
         }),
       }),
+      // Generated editor modules reference their files with `new URL("./x.png", import.meta.url)`.
+      // Docusaurus's url-loader and file-loader rules would turn such a file into a JavaScript
+      // module; leaving `new URL()` to webpack emits the file itself.
+      () => ({
+        name: "ngne-docs-asset-urls",
+        configureWebpack: (config) => {
+          for (const rule of config.module?.rules ?? []) {
+            if (!rule || typeof rule !== "object" || !Array.isArray(rule.use)) continue;
+            const legacy = rule.use.some(
+              (use) => typeof use === "object" && use !== null && /[\\/](url|file)-loader[\\/]/.test(String(use.loader)),
+            );
+            if (legacy) rule.dependency = { not: ["url"] };
+          }
+          return {};
+        },
+      }),
     ],
 
     themes: [

@@ -1,8 +1,17 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { checkInstalledEngine, gitBlobHash, loadPins, loadSuite, productSource, snapshotDir } from "./pins.ts";
+import {
+  checkInstalledEngine,
+  exportProblems,
+  gitBlobHash,
+  loadPins,
+  loadSuite,
+  productSource,
+  snapshotDir,
+} from "./pins.ts";
 
 const siteDir = process.cwd();
 const pins = loadPins(siteDir);
@@ -41,6 +50,57 @@ test("every snapshot matches the blob hash the manifest pins", () => {
     const source = productSource(pins, suite, entry.product);
     const content = readFileSync(path.join(snapshotDir(siteDir, source), entry.path));
     assert.equal(gitBlobHash(content), entry.blob, entry.id);
+  }
+});
+
+test("both sample exports are pinned to their editor, format and the pinned engine", () => {
+  assert.deepEqual(
+    pins.exports.map(({ editor, format }) => [editor, format.name]),
+    [
+      ["sprite-editor", "ngne-sprite-atlas"],
+      ["tilemap-editor", "ngne-tilemap"],
+    ],
+  );
+});
+
+test("every sample export is exactly as the editor wrote it", () => {
+  for (const pin of pins.exports) assert.deepEqual(exportProblems(siteDir, pins, pin), [], pin.id);
+});
+
+test("exportProblems reports a changed, missing or extra file and another format version", () => {
+  const dir = mkdtempSync(path.join(os.tmpdir(), "ngne-docs-export-"));
+  try {
+    const atlas = Buffer.from('{"format":"ngne-sprite-atlas","version":1}\n');
+    const module = Buffer.from("export {};\n");
+    writeFileSync(path.join(dir, "a.atlas.json"), atlas);
+    writeFileSync(path.join(dir, "a.sprites.ts"), module);
+    const pin = {
+      id: "a",
+      editor: "sprite-editor",
+      release: pins.editors.find((editor) => editor.id === "sprite-editor")!.release,
+      format: { name: "ngne-sprite-atlas", version: 1 },
+      engine: pins.engine.version,
+      dir: path.relative(siteDir, dir),
+      files: { "a.atlas.json": gitBlobHash(atlas), "a.sprites.ts": gitBlobHash(module) },
+    };
+    assert.deepEqual(exportProblems(siteDir, pins, pin), []);
+
+    writeFileSync(path.join(dir, "a.sprites.ts"), "export {}; // edited\n");
+    writeFileSync(path.join(dir, "extra.txt"), "");
+    const problems = exportProblems(siteDir, pins, { ...pin, release: "0.0.0", files: { ...pin.files, "b.png": "0" } });
+    assert.equal(problems.length, 4, problems.join("\n"));
+    assert.match(problems.join("\n"), /release 0\.0\.0/);
+    assert.match(problems.join("\n"), /extra\.txt: not in the pin/);
+    assert.match(problems.join("\n"), /b\.png: missing/);
+    assert.match(problems.join("\n"), /a\.sprites\.ts: changed since export/);
+
+    rmSync(path.join(dir, "extra.txt"));
+    writeFileSync(path.join(dir, "a.atlas.json"), '{"format":"ngne-sprite-atlas","version":2,"generator":"ngne-sprite-editor 1.2.0"}\n');
+    const later = exportProblems(siteDir, pins, pin).join("\n");
+    assert.match(later, /ngne-sprite-atlas version 2/);
+    assert.match(later, /written by ngne-sprite-editor 1\.2\.0, not ngne-sprite-editor 1\.3\.0/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });
 

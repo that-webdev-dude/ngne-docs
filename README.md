@@ -37,10 +37,10 @@ Checks:
 | Command | What it checks |
 | --- | --- |
 | `npm run check` | Type check, unit tests, build, then the link and search check below. CI runs it on every push and pull request. |
-| `npm run typecheck` | Site, build scripts and examples. |
+| `npm run typecheck` | Site, build scripts and examples, then the build scripts again with only the syntax Node can strip (`src/build/tsconfig.json`). |
 | `npm test` | Unit tests of the build scripts (`src/build/*.test.ts`). |
 | `npm run check:links` | Serves `build/` under `/ngne-docs/` and checks every page, link, anchor, image and download, then the search index. Add `-- --external` to fetch links to other sites too. |
-| `npm run test:browser` | After a build: the example scene, its WebGPU fallback and search, in installed Google Chrome. Ends with each project's Chrome version, mode and WebGPU adapter, and every check that did not run. CI runs it after `npm run check`. |
+| `npm run test:browser` | After a build: the example scenes (including one drawn frame of the sample exports), their WebGPU fallbacks and search, in installed Google Chrome. Ends with each project's Chrome version, mode and WebGPU adapter, and every check that did not run. CI runs it after `npm run check`. |
 
 What CI covers: on every push and pull request, CI runs `npm run check`, then
 `npm run test:browser` against the same build in the runner's Google Chrome, with a virtual
@@ -71,6 +71,25 @@ npm run sync:sources
 
 Generated pages are written to `docs/<product>/generated/` on every build and are not
 committed.
+
+### Sample exports
+
+[`examples/sprite-on-map/`](examples/sprite-on-map/) holds one export from each editor, drawn
+together by [`scene.ts`](examples/sprite-on-map/scene.ts) on the
+[Sprite on a map](src/pages/examples/sprite-on-map.mdx) page:
+
+- `sprite/`: the NGNE Sprite Editor bundle of the sprite `walker`, with its project file
+  `walker.ngsprite`;
+- `map/`: the NGNE Tilemap Editor export folder of the map `meadow`, with its generated
+  `ngne-tilemap.ts` and its project file `meadow.ngtilemap`.
+
+**Never edit these files by hand.** They are committed exactly as the editors wrote them. The
+`exports` entries in `pins.json` record the editor release, the format version and the engine
+version of each export, with the Git blob hash of every file in its folder, and `npm test` fails
+if a file is changed, added or missing. The type check compiles `scene.ts` and both generated
+modules against the pinned `@ngne/core`. The generated modules state their own licence in their
+first lines. The art is a placeholder. The browser check finds the map and the sprite by their
+colours: grass `#3A8F3A` and path `#8B5A2B` on the map, magenta `#FF00FF` on the sprite.
 
 ## Contributing
 

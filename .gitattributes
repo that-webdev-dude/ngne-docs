@@ -14,3 +14,7 @@
 *.otf binary
 *.pdf binary
 *.zip binary
+
+# Editor project files are zip archives.
+*.ngsprite binary
+*.ngtilemap binary

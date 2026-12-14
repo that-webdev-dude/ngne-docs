@@ -1,7 +1,7 @@
 // The browser checks' test function. Each worker asks a page of the build for a WebGPU adapter
 // once, and every test records the browser, mode and adapter as an annotation, which
 // environment-reporter.ts prints after the run.
-import { test as base } from "@playwright/test";
+import { test as base, type Page, type TestInfo } from "@playwright/test";
 import { describeMode, ENVIRONMENT_ANNOTATION, type AdapterProbe, type Environment } from "./environment-summary.ts";
 
 export { expect, type Page } from "@playwright/test";
@@ -38,3 +38,18 @@ export const test = base.extend<{ recordEnvironment: void }, { environment: Envi
     { auto: true },
   ],
 });
+
+/**
+ * Records the page's WebGPU adapter on the test and skips the test when there is none: the
+ * no-webgpu project covers that case.
+ */
+export async function requireAdapter(page: Page, testInfo: TestInfo): Promise<void> {
+  const adapter = await page.evaluate(async () => {
+    const found = await navigator.gpu?.requestAdapter();
+    if (!found) return null;
+    const { vendor, architecture, isFallbackAdapter } = found.info;
+    return { vendor, architecture, isFallbackAdapter };
+  });
+  testInfo.annotations.push({ type: "adapter", description: JSON.stringify(adapter) });
+  test.skip(adapter === null, "This browser has no WebGPU adapter; the fallback project covers it");
+}

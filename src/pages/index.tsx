@@ -20,6 +20,10 @@ export default function Home(): ReactNode {
             <Link to="/examples/first-scene">Example scene</Link>: a minimal scene that runs in the
             browser with WebGPU.
           </li>
+          <li>
+            <Link to="/examples/sprite-on-map">Sprite on a map</Link>: a sprite and a map exported by
+            the two editors, drawn together in one scene.
+          </li>
         </ul>
       </main>
     </Layout>

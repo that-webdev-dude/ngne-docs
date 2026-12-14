@@ -1,7 +1,7 @@
 // Reads the pin manifest (src/data/pins.json) and the public suite description
 // (static/suite.json). Every build input is taken from these two files.
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 export interface EnginePin {
@@ -33,10 +33,28 @@ export interface ImportPin {
   slug: string;
 }
 
+/** A sample export committed exactly as an editor wrote it, with its editable project file. */
+export interface ExportPin {
+  id: string;
+  /** The `editors` entry of the editor that wrote it. */
+  editor: string;
+  /** The editor release that wrote it. */
+  release: string;
+  /** The data format of the export, as its JSON files name it. */
+  format: { name: string; version: number };
+  /** The `@ngne/core` version the example compiles and draws it against. */
+  engine: string;
+  /** Folder of the export, relative to the site. */
+  dir: string;
+  /** Every file in the folder, with its Git blob hash. */
+  files: Record<string, string>;
+}
+
 export interface Pins {
   engine: EnginePin;
   editors: EditorPin[];
   imports: ImportPin[];
+  exports: ExportPin[];
   api: { product: string; entry: string; inventory: string; symbols: string[] };
 }
 
@@ -121,4 +139,46 @@ export function checkInstalledEngine(siteDir: string, pins: Pins): string {
     );
   }
   return packageDir;
+}
+
+/**
+ * Lists every way a sample export differs from its pin: an editor release, format or engine
+ * version other than the pinned ones, a file added, missing or changed, or a JSON file of the
+ * export's format at another version. Empty when the export is exactly as pinned.
+ */
+export function exportProblems(siteDir: string, pins: Pins, pin: ExportPin): string[] {
+  const problems: string[] = [];
+  const editor = pins.editors.find((entry) => entry.id === pin.editor);
+  if (!editor) problems.push(`${pin.id}: no editor "${pin.editor}" in ${PINS_PATH}`);
+  else {
+    if (editor.release !== pin.release) problems.push(`${pin.id}: release ${pin.release}, editor pin ${editor.release}`);
+    const pinned = editor.formats.some(({ name, version }) => name === pin.format.name && version === pin.format.version);
+    if (!pinned) problems.push(`${pin.id}: format ${pin.format.name} ${pin.format.version} is not pinned for ${editor.id}`);
+  }
+  if (pin.engine !== pins.engine.version) problems.push(`${pin.id}: engine ${pin.engine}, engine pin ${pins.engine.version}`);
+
+  const dir = path.join(siteDir, pin.dir);
+  const present = readdirSync(dir).sort();
+  const expected = Object.keys(pin.files).sort();
+  for (const file of present.filter((name) => !expected.includes(name))) problems.push(`${pin.dir}/${file}: not in the pin`);
+  let formatFiles = 0;
+  for (const file of expected) {
+    if (!present.includes(file)) {
+      problems.push(`${pin.dir}/${file}: missing`);
+      continue;
+    }
+    const content = readFileSync(path.join(dir, file));
+    if (gitBlobHash(content) !== pin.files[file]) problems.push(`${pin.dir}/${file}: changed since export`);
+    if (!file.endsWith(".json")) continue;
+    const data = JSON.parse(content.toString("utf8")) as { format?: unknown; version?: unknown; generator?: unknown };
+    if (editor && data.generator !== undefined) {
+      const generator = `${repositoryName(editor.repository)} ${pin.release}`;
+      if (data.generator !== generator) problems.push(`${pin.dir}/${file}: written by ${String(data.generator)}, not ${generator}`);
+    }
+    if (data.format !== pin.format.name) continue;
+    formatFiles++;
+    if (data.version !== pin.format.version) problems.push(`${pin.dir}/${file}: ${pin.format.name} version ${String(data.version)}`);
+  }
+  if (formatFiles === 0) problems.push(`${pin.id}: no ${pin.format.name} file in ${pin.dir}`);
+  return problems;
 }

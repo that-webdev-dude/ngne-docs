@@ -11,7 +11,7 @@
     "start": "docusaurus start",
     "build": "docusaurus build",
     "serve": "docusaurus serve --no-open",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/build",
     "test": "node --test \"src/**/*.test.ts\"",
     "check:links": "node src/build/check-links.ts",
     "test:browser": "playwright test --config src/browser/playwright.config.ts",

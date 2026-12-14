@@ -1,0 +1,89 @@
+{
+    "format": "ngne-tilemap",
+    "version": 1,
+    "generator": "ngne-tilemap-editor 1.3.0",
+    "project": "meadow",
+    "name": "meadow",
+    "title": "meadow",
+    "class": "",
+    "orientation": "orthogonal",
+    "width": 20,
+    "height": 12,
+    "tileWidth": 16,
+    "tileHeight": 16,
+    "backgroundColor": null,
+    "parallaxOriginX": 0,
+    "parallaxOriginY": 0,
+    "tilesets": [
+        {
+            "name": "meadow-tileset",
+            "atlas": "meadow-tileset.atlas.json",
+            "class": "",
+            "firstGid": 1,
+            "nextTileId": 2,
+            "tileWidth": 16,
+            "tileHeight": 16,
+            "offsetX": 0,
+            "offsetY": 0,
+            "tiles": [],
+            "properties": []
+        }
+    ],
+    "groups": [],
+    "layers": [
+        {
+            "id": 1,
+            "type": "tile",
+            "name": "ground",
+            "class": "",
+            "groupId": null,
+            "visible": true,
+            "opacity": 255,
+            "offsetX": 0,
+            "offsetY": 0,
+            "parallaxX": 1,
+            "parallaxY": 1,
+            "properties": [],
+            "data": [
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+                1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
+            ]
+        },
+        {
+            "id": 3,
+            "type": "marker",
+            "name": "player",
+            "class": "",
+            "groupId": null,
+            "visible": true,
+            "opacity": 255,
+            "offsetX": 0,
+            "offsetY": 0,
+            "parallaxX": 1,
+            "parallaxY": 1,
+            "properties": [],
+            "markers": [
+                {
+                    "shape": "point",
+                    "id": 8,
+                    "name": "player",
+                    "class": "",
+                    "x": 152,
+                    "y": 104,
+                    "properties": []
+                }
+            ]
+        }
+    ],
+    "properties": []
+}

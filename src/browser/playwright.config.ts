@@ -31,7 +31,7 @@ export default defineConfig({
     reuseExistingServer: false,
   },
   projects: [
-    { name: "webgpu", testMatch: ["scene.spec.ts", "search.spec.ts"], use: { headless: false } },
+    { name: "webgpu", testMatch: ["scene.spec.ts", "sprite-on-map.spec.ts", "search.spec.ts"], use: { headless: false } },
     {
       name: "no-webgpu",
       testMatch: "fallback.spec.ts",

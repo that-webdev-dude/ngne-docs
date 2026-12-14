@@ -60,6 +60,45 @@
       "slug": "/guide"
     }
   ],
+  "exports": [
+    {
+      "id": "walker",
+      "editor": "sprite-editor",
+      "release": "1.3.0",
+      "format": {
+        "name": "ngne-sprite-atlas",
+        "version": 1
+      },
+      "engine": "0.5.0",
+      "dir": "examples/sprite-on-map/sprite",
+      "files": {
+        "walker.atlas.json": "e9059bce5729d22dfa7527220687d59c7724c864",
+        "walker.ngsprite": "f5b03dcfd9704ed9c18c2ca0a27c4da3cdc43a6b",
+        "walker.png": "e5371c0dc413c57c7784614b81964697bba40384",
+        "walker.preview.config.mjs": "3a0ec37c3e9082201b5c0298ff81e387ce26fd3c",
+        "walker.sprites.ts": "68b6b4ae3279d919cf9bfecee166a4808bf119bb"
+      }
+    },
+    {
+      "id": "meadow",
+      "editor": "tilemap-editor",
+      "release": "1.3.0",
+      "format": {
+        "name": "ngne-tilemap",
+        "version": 1
+      },
+      "engine": "0.5.0",
+      "dir": "examples/sprite-on-map/map",
+      "files": {
+        "meadow-tileset.atlas.json": "c661aee41179f178580c6a1c268d499d7e243449",
+        "meadow-tileset.png": "a2eced617eb10eb89dbb4279336e7a2f34810242",
+        "meadow.ngtilemap": "c9daeccb2978a99bbdf09ca12f3c1cedc8c41c2d",
+        "meadow.tilemap.json": "735973cd8ea21f463b22692b19a617f4d5e694fe",
+        "ngne-tilemap.export.json": "a5039dc3235734d7edbe8c4573a4001ee8d2ea61",
+        "ngne-tilemap.ts": "e2e15c63d06a304a9cf55c7f9ad2cc980a69c5d3"
+      }
+    }
+  ],
   "api": {
     "product": "engine",
     "entry": "dist/engine/index.d.ts",

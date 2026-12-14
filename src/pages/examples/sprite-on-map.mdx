@@ -1,0 +1,35 @@
+---
+title: Sprite on a map
+description: A sprite exported by NGNE Sprite Editor walking on a map exported by NGNE Tilemap Editor, in one @ngne/core scene.
+---
+
+import SpriteOnMap from "@site/src/components/SpriteOnMap";
+import pins from "@site/src/data/pins.json";
+
+export const pin = (id) => pins.editors.find((entry) => entry.id === id);
+export const editor = (id) => pin(id).release;
+export const tilemapGuide = `${pin("tilemap-editor").repository}/blob/${pin("tilemap-editor").tag}/docs/GUIDE.md`;
+
+# Sprite on a map
+
+One `@ngne/core` {pins.engine.version} scene that draws a map exported by NGNE Tilemap Editor
+{editor("tilemap-editor")} and, above it, the walk animation of a sprite exported by NGNE Sprite
+Editor {editor("sprite-editor")}. The art is a placeholder. The scene starts only when you press
+**Start**, and **Stop** or leaving the page releases it. Where WebGPU is unavailable, an image of
+the scene is shown instead.
+
+<SpriteOnMap />
+
+## Source
+
+The scene is [`examples/sprite-on-map/scene.ts`](@site/examples/sprite-on-map/scene.ts),
+compiled with the site's type check together with the two generated modules it imports, both
+unchanged from the editors' exports:
+
+- [`sprite/walker.sprites.ts`](@site/examples/sprite-on-map/sprite/walker.sprites.ts), from NGNE
+  Sprite Editor: see [Use the bundle in an NGNE game](/sprite-editor/guide#use-the-bundle-in-an-ngne-game).
+- [`map/ngne-tilemap.ts`](@site/examples/sprite-on-map/map/ngne-tilemap.ts), from NGNE Tilemap
+  Editor: see <a href={`${tilemapGuide}#use-ngne-tilemapts-in-a-game`}>Use <code>ngne-tilemap.ts</code> in a game</a>.
+
+Each generated module states its licence in its first lines. Each editor's guide states which
+`@ngne/core` versions its exports support.
