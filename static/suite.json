@@ -1,0 +1,31 @@
+{
+  "products": [
+    {
+      "id": "engine",
+      "name": "@ngne/core",
+      "description": "TypeScript engine for retro 2D games, with WebGPU rendering.",
+      "app": null,
+      "source": "https://github.com/that-webdev-dude/ngne",
+      "package": "https://www.npmjs.com/package/@ngne/core",
+      "route": "/engine/architecture"
+    },
+    {
+      "id": "sprite-editor",
+      "name": "NGNE Sprite Editor",
+      "description": "Browser editor for pixel-art sprites and frame animation.",
+      "app": "https://that-webdev-dude.github.io/ngne-sprite-editor/",
+      "source": "https://github.com/that-webdev-dude/ngne-sprite-editor",
+      "package": null,
+      "route": "/sprite-editor/guide"
+    },
+    {
+      "id": "tilemap-editor",
+      "name": "NGNE Tilemap Editor",
+      "description": "Browser editor for orthogonal tile maps.",
+      "app": "https://that-webdev-dude.github.io/ngne-tilemap-editor/",
+      "source": "https://github.com/that-webdev-dude/ngne-tilemap-editor",
+      "package": null,
+      "route": null
+    }
+  ]
+}

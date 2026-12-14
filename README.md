@@ -17,6 +17,53 @@ Tilemap Editor.
 Each product's own documentation stays authoritative. The site imports or links it at pinned
 releases.
 
+## Build and preview locally
+
+Requires Node.js 24 or later.
+
+```sh
+npm ci
+npm run build
+node src/build/serve-build.ts
+```
+
+The site is built with [Docusaurus](https://docusaurus.io/) for the GitHub Pages path
+`/ngne-docs/`. The last command serves `build/` the way GitHub Pages does, at
+<http://127.0.0.1:3100/ngne-docs/>. While writing, `npm start` runs a development server
+with live reload.
+
+Checks:
+
+| Command | What it checks |
+| --- | --- |
+| `npm run check` | Type check, unit tests, build, then the link and search check below. CI runs it on every push and pull request. |
+| `npm run typecheck` | Site, build scripts and examples. |
+| `npm test` | Unit tests of the build scripts (`src/build/*.test.ts`). |
+| `npm run check:links` | Serves `build/` under `/ngne-docs/` and checks every page, link, anchor, image and download, then the search index. Add `-- --external` to fetch links to other sites too. |
+| `npm run test:browser` | After a build: the example scene, its WebGPU fallback and search, in installed Google Chrome. |
+
+### Inputs
+
+Every build input is recorded in two files:
+
+- [`src/data/pins.json`](src/data/pins.json): the `@ngne/core` version with its tag and commit,
+  each editor's release with its tag, commit and file-format versions, the imported pages and
+  the API entries to generate.
+- [`static/suite.json`](static/suite.json): each product's public name, description, app and
+  source URLs, and its route on this site. It is published with the site.
+
+The build reads the engine's pages and declarations from the installed `@ngne/core` package,
+and fails if that package is not the pinned version. Editor pages are read from snapshots in
+`src/sources/`, checked against the Git blob hash in the manifest. To move an editor to another
+release, change its entry in `pins.json`, then refresh the snapshots and their hashes:
+
+```sh
+npm run sync:sources
+```
+
+Generated pages are written to `docs/<product>/generated/` on every build and are not
+committed.
+
 ## Contributing
 
 Every change follows the numbered rules in [RULES.md](RULES.md).

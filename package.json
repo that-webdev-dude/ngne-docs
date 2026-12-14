@@ -1,0 +1,41 @@
+{
+  "name": "ngne-docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "sync:sources": "node src/build/sync-sources.ts",
+    "start": "docusaurus start",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve --no-open",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "check:links": "node src/build/check-links.ts",
+    "test:browser": "playwright test --config src/browser/playwright.config.ts",
+    "check": "npm run typecheck && npm test && npm run build && npm run check:links"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "0.55.3",
+    "@mdx-js/react": "3.1.1",
+    "@ngne/core": "0.5.0",
+    "clsx": "2.1.1",
+    "prism-react-renderer": "2.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "linkinator": "8.1.0",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
+    "typescript": "6.0.3"
+  }
+}

@@ -2,5 +2,9 @@
 node_modules/
 
 # Build output
-build/
+/build/
 dist/
+
+# Docusaurus cache and generated pages
+.docusaurus/
+docs/*/generated/
