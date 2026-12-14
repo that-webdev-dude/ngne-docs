@@ -40,7 +40,15 @@ Checks:
 | `npm run typecheck` | Site, build scripts and examples. |
 | `npm test` | Unit tests of the build scripts (`src/build/*.test.ts`). |
 | `npm run check:links` | Serves `build/` under `/ngne-docs/` and checks every page, link, anchor, image and download, then the search index. Add `-- --external` to fetch links to other sites too. |
-| `npm run test:browser` | After a build: the example scene, its WebGPU fallback and search, in installed Google Chrome. |
+| `npm run test:browser` | After a build: the example scene, its WebGPU fallback and search, in installed Google Chrome. Ends with each project's Chrome version, mode and WebGPU adapter, and every check that did not run. CI runs it after `npm run check`. |
+
+What CI covers: on every push and pull request, CI runs `npm run check`, then
+`npm run test:browser` against the same build in the runner's Google Chrome, with a virtual
+display for the headed checks. The search and fallback checks must pass there. GitHub-hosted
+runners have no GPU, so the scene checks either run on a software WebGPU adapter, which shows
+automated correctness only, or are listed as not run, with the reason. The job summary names the
+Chrome version, mode and adapter. Running the scene on a hardware GPU, and judging how it looks
+on a device, stay local, manual checks.
 
 ### Inputs
 

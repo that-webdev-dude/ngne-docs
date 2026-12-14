@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./environment.ts";
 
 // Each query, the page it must find, and that page's title as the search results show it.
 const cases = [

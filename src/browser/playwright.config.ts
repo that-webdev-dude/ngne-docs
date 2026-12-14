@@ -3,6 +3,8 @@
 // The "webgpu" project runs headed, so Chrome uses the machine's GPU; in CI or without a GPU it
 // sees software WebGPU or none, which counts as correctness only. The "no-webgpu" project starts
 // Chrome with --disable-gpu, which leaves navigator.gpu in place but gives no adapter.
+// After the run, environment-reporter.ts prints each project's Chrome version, mode and adapter,
+// and every check that did not run.
 import os from "node:os";
 import path from "node:path";
 import { defineConfig } from "@playwright/test";
@@ -14,7 +16,7 @@ export default defineConfig({
   testMatch: "*.spec.ts",
   fullyParallel: false,
   workers: 1,
-  reporter: [["list"]],
+  reporter: [["list"], ["./environment-reporter.ts"]],
   // Test output stays outside the repository.
   outputDir: path.join(os.tmpdir(), "ngne-docs-playwright"),
   use: {

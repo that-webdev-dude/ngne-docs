@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./environment.ts";
 
 const SCENE = "/ngne-docs/examples/first-scene";
 

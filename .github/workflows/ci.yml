@@ -19,3 +19,8 @@ jobs:
       - run: npm ci
       # Type check, unit tests, the build at /ngne-docs/ and the link, anchor and search check.
       - run: npm run check
+      # Scene, fallback and search checks of that build in the runner's Google Chrome. The headed
+      # checks need a display, so they run under Xvfb. Hosted runners have no GPU: the scene
+      # checks run on a software adapter (correctness only) or are reported as not run.
+      - name: Browser checks
+        run: xvfb-run --auto-servernum npm run test:browser

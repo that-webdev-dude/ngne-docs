@@ -1,0 +1,40 @@
+// The browser checks' test function. Each worker asks a page of the build for a WebGPU adapter
+// once, and every test records the browser, mode and adapter as an annotation, which
+// environment-reporter.ts prints after the run.
+import { test as base } from "@playwright/test";
+import { describeMode, ENVIRONMENT_ANNOTATION, type AdapterProbe, type Environment } from "./environment-summary.ts";
+
+export { expect, type Page } from "@playwright/test";
+
+async function probeAdapter(): Promise<AdapterProbe> {
+  if (!("gpu" in navigator)) return { kind: "no-api" };
+  const adapter = await navigator.gpu.requestAdapter();
+  if (!adapter) return { kind: "no-adapter" };
+  const { vendor, architecture, device, description, isFallbackAdapter } = adapter.info;
+  return { kind: "adapter", vendor, architecture, device, description, isFallbackAdapter: Boolean(isFallbackAdapter) };
+}
+
+export const test = base.extend<{ recordEnvironment: void }, { environment: Environment }>({
+  environment: [
+    async ({ browser, headless, launchOptions }, use, workerInfo) => {
+      const page = await browser.newPage({ baseURL: workerInfo.project.use.baseURL });
+      await page.goto("/ngne-docs/");
+      const adapter = await page.evaluate(probeAdapter);
+      await page.close();
+      const channel = workerInfo.project.use.channel === "chrome" ? "Google Chrome" : browser.browserType().name();
+      await use({
+        browser: `${channel} ${browser.version()}`,
+        mode: describeMode(headless, launchOptions.args),
+        adapter,
+      });
+    },
+    { scope: "worker" },
+  ],
+  recordEnvironment: [
+    async ({ environment }, use, testInfo) => {
+      testInfo.annotations.push({ type: ENVIRONMENT_ANNOTATION, description: JSON.stringify(environment) });
+      await use();
+    },
+    { auto: true },
+  ],
+});
