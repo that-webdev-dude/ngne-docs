@@ -20,3 +20,13 @@ export const EXAMPLE_PAGES: readonly SitePage[] = [
   { name: "first scene", path: "/ngne-docs/examples/first-scene" },
   { name: "sprite on a map", path: "/ngne-docs/examples/sprite-on-map" },
 ];
+
+/** Imported pages with Mermaid diagrams: how many each draws, and the generated Markdown it is built from. */
+export const DIAGRAM_PAGES: readonly (SitePage & { diagrams: number; source: string })[] = [
+  {
+    name: "engine architecture",
+    path: "/ngne-docs/engine/architecture",
+    diagrams: 6,
+    source: "docs/engine/generated/architecture.md",
+  },
+];

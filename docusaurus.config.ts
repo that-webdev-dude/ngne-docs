@@ -30,6 +30,30 @@ async function generateOnce(): Promise<void> {
   await done;
 }
 
+/** A module of Mermaid, its packages or the Mermaid theme. */
+const MERMAID_MODULE = /[\\/]node_modules[\\/](mermaid|@mermaid-js[\\/][^\\/]+|@docusaurus[\\/]theme-mermaid)[\\/]/;
+
+/** The parts of a webpack chunk that tell where it is loaded from. */
+interface LoadedChunk {
+  groupsIterable: Iterable<{ origins: { module?: { nameForCondition(): string | null } | null }[] }>;
+}
+
+/** True when every import that loads the chunk is in Mermaid's own code. */
+function loadedByMermaid(chunk: LoadedChunk): boolean {
+  return [...chunk.groupsIterable].every((group) =>
+    group.origins.every((origin) => MERMAID_MODULE.test(origin.module?.nameForCondition() ?? "")),
+  );
+}
+
+/** True when the module is only in chunks that Mermaid loads itself. */
+function usedOnlyByMermaid<Module>(
+  module: Module,
+  { chunkGraph }: { chunkGraph: { getModuleChunksIterable(module: Module): Iterable<LoadedChunk> } },
+): boolean {
+  const chunks = [...chunkGraph.getModuleChunksIterable(module)];
+  return chunks.length > 0 && chunks.every(loadedByMermaid);
+}
+
 export default async function createConfig(): Promise<Config> {
   await generateOnce();
 
@@ -50,6 +74,9 @@ export default async function createConfig(): Promise<Config> {
     onDuplicateRoutes: "throw",
     markdown: {
       format: "detect",
+      // A `mermaid` code block is drawn as a diagram by src/theme/Mermaid, in Markdown and MDX
+      // alike, so imported pages keep their source untouched.
+      mermaid: true,
       hooks: { onBrokenMarkdownLinks: "throw", onBrokenMarkdownImages: "throw" },
     },
     i18n: { defaultLocale: "en", locales: ["en"] },
@@ -100,6 +127,34 @@ export default async function createConfig(): Promise<Config> {
           module: { rules: [{ test: /[\\/]\.docusaurus[\\/].*\.js$/, type: "javascript/auto" }] },
         }),
       }),
+      // The Mermaid theme imports the optional @mermaid-js/layout-elk package behind a flag that is
+      // false when the package is not installed. The build compiles that async code for older
+      // browsers, which keeps the import where webpack can no longer drop it, so webpack fails to
+      // resolve the package. The alias resolves it to an empty module; the code never runs.
+      () => ({
+        name: "ngne-docs-mermaid-without-elk",
+        configureWebpack: () => ({ resolve: { alias: { "@mermaid-js/layout-elk": false } } }),
+      }),
+      // Mermaid loads its parsers and diagram types in many small chunks. Docusaurus moves modules
+      // shared by half as many chunks as the site has pages into one `common` chunk that every docs
+      // page loads, and on a site this small Mermaid's own chunks pass that bar. This group keeps a
+      // module that only Mermaid's lazily loaded chunks use out of `common`, so it loads with a
+      // diagram and nowhere else.
+      () => ({
+        name: "ngne-docs-mermaid-chunks",
+        configureWebpack: (_config, isServer) =>
+          isServer
+            ? {}
+            : {
+                optimization: {
+                  splitChunks: {
+                    cacheGroups: {
+                      mermaid: { priority: 45, chunks: "async", reuseExistingChunk: true, test: usedOnlyByMermaid },
+                    },
+                  },
+                },
+              },
+      }),
       // Generated editor modules reference their files with `new URL("./x.png", import.meta.url)`.
       // Docusaurus's url-loader and file-loader rules would turn such a file into a JavaScript
       // module; leaving `new URL()` to webpack emits the file itself.
@@ -119,6 +174,7 @@ export default async function createConfig(): Promise<Config> {
     ],
 
     themes: [
+      "@docusaurus/theme-mermaid",
       [
         "@easyops-cn/docusaurus-search-local",
         {

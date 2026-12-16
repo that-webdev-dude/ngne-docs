@@ -1,0 +1,30 @@
+/* A drawn diagram: natural size, centred when it fits, scrolling sideways in its box when not. */
+.diagram {
+  overflow-x: auto;
+  margin-bottom: var(--ifm-leading);
+}
+
+.diagram svg {
+  display: block;
+  margin-inline: auto;
+}
+
+/* The note and Mermaid source shown in the diagram's place until it is drawn. */
+.source {
+  margin-bottom: var(--ifm-leading);
+  padding: 0.75rem 1rem;
+  border: 1px dashed var(--ngne-control-border);
+  border-radius: var(--ifm-global-radius);
+}
+
+.note {
+  margin-bottom: 0.5rem;
+}
+
+.source summary {
+  cursor: pointer;
+}
+
+.source pre {
+  margin: 0.5rem 0 0;
+}

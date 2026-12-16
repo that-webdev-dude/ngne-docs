@@ -1,6 +1,6 @@
 import { expectNoViolations, openInTheme, THEMES } from "./accessibility.ts";
 import { expect, test } from "./environment.ts";
-import { EXAMPLE_PAGES, LAYOUT_PAGES } from "./pages.ts";
+import { DIAGRAM_PAGES, EXAMPLE_PAGES, LAYOUT_PAGES } from "./pages.ts";
 
 // Runs without a WebGPU adapter, so the example pages show their static fallback.
 // accessibility-scene.spec.ts scans them with the scene's controls.
@@ -16,6 +16,14 @@ for (const theme of THEMES) {
     test(`${target.name} with the static fallback, ${theme} theme: no WCAG 2.2 AA violations`, async ({ page }, testInfo) => {
       await openInTheme(page, target.path, theme);
       await expect(page.getByText(/WebGPU is not available in this browser/)).toBeVisible();
+      await expectNoViolations(page, testInfo);
+    });
+  }
+
+  for (const target of DIAGRAM_PAGES) {
+    test(`${target.name} with its diagrams drawn, ${theme} theme: no WCAG 2.2 AA violations`, async ({ page }, testInfo) => {
+      await openInTheme(page, target.path, theme);
+      await expect(page.locator(".docusaurus-mermaid-container > svg")).toHaveCount(target.diagrams);
       await expectNoViolations(page, testInfo);
     });
   }
