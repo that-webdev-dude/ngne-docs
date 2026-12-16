@@ -31,10 +31,14 @@ export default defineConfig({
     reuseExistingServer: false,
   },
   projects: [
-    { name: "webgpu", testMatch: ["scene.spec.ts", "sprite-on-map.spec.ts", "search.spec.ts"], use: { headless: false } },
+    {
+      name: "webgpu",
+      testMatch: ["scene.spec.ts", "sprite-on-map.spec.ts", "search.spec.ts", "accessibility-scene.spec.ts"],
+      use: { headless: false },
+    },
     {
       name: "no-webgpu",
-      testMatch: ["fallback.spec.ts", "layouts.spec.ts"],
+      testMatch: ["fallback.spec.ts", "layouts.spec.ts", "accessibility.spec.ts"],
       use: { launchOptions: { args: ["--disable-gpu"] } },
     },
   ],

@@ -1,17 +1,9 @@
-import { expect, test, type Page } from "./environment.ts";
-
-// The five layout samples and the parts every reading page shares.
-const LAYOUTS = [
-  { name: "home", path: "/ngne-docs/" },
-  { name: "tutorial", path: "/ngne-docs/layouts/tutorial/change-a-setting" },
-  { name: "editor guide", path: "/ngne-docs/layouts/editor-guide" },
-  { name: "API entry", path: "/ngne-docs/layouts/api-entry" },
-  { name: "interactive example", path: "/ngne-docs/layouts/interactive-example" },
-];
+import { expect, test, waitForHydration, type Page } from "./environment.ts";
+import { LAYOUT_PAGES } from "./pages.ts";
 
 const pageOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-for (const layout of LAYOUTS) {
+for (const layout of LAYOUT_PAGES) {
   test(`${layout.name}: at 375 px the page does not scroll sideways and the navigation collapses`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(layout.path);
@@ -33,6 +25,7 @@ test("the home page names each product's kind and gives each a starting action",
 
 test("a code excerpt shows its file, line numbers, a marked line and copy buttons clear of the code", async ({ page }) => {
   await page.goto("/ngne-docs/layouts/tutorial/change-a-setting");
+  await waitForHydration(page);
   const block = page.locator(".theme-code-block").first();
   await expect(block).toContainText("examples/layout-samples/tutorial/settings.ts");
   await expect(page.getByText("Line 9, marked with a bar: the line to change.")).toBeVisible();

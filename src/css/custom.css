@@ -131,7 +131,8 @@
   max-width: var(--ngne-prose-width);
 }
 
-.theme-doc-markdown a:not(.button, .hash-link) {
+.theme-doc-markdown a:not(.button, .hash-link),
+.mdx-page article a:not(.button, .hash-link) {
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--ngne-accent);
@@ -139,7 +140,8 @@
   text-underline-offset: 0.2em;
 }
 
-.theme-doc-markdown a:not(.button, .hash-link):hover {
+.theme-doc-markdown a:not(.button, .hash-link):hover,
+.mdx-page article a:not(.button, .hash-link):hover {
   color: var(--ngne-accent);
 }
 

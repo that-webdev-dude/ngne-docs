@@ -1,7 +1,7 @@
 // The browser checks' test function. Each worker asks a page of the build for a WebGPU adapter
 // once, and every test records the browser, mode and adapter as an annotation, which
 // environment-reporter.ts prints after the run.
-import { test as base, type Page, type TestInfo } from "@playwright/test";
+import { test as base, expect, type Page, type TestInfo } from "@playwright/test";
 import { describeMode, ENVIRONMENT_ANNOTATION, type AdapterProbe, type Environment } from "./environment-summary.ts";
 
 export { expect, type Page } from "@playwright/test";
@@ -38,6 +38,14 @@ export const test = base.extend<{ recordEnvironment: void }, { environment: Envi
     { auto: true },
   ],
 });
+
+/**
+ * Waits until React has hydrated the page. Docusaurus redraws every code block after hydration,
+ * so an element found in one before then can be detached by the time it is measured.
+ */
+export async function waitForHydration(page: Page): Promise<void> {
+  await expect(page.locator("html")).toHaveAttribute("data-has-hydrated", "true");
+}
 
 /**
  * Records the page's WebGPU adapter on the test and skips the test when there is none: the
