@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { copyFileSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
@@ -169,6 +169,20 @@ export default async function createConfig(): Promise<Config> {
             if (legacy) rule.dependency = { not: ["url"] };
           }
           return {};
+        },
+      }),
+      // The Inter font file ships with the site, so its licence does too: the build copies the
+      // package's licence text beside the font file and fails if the font file is not there.
+      () => ({
+        name: "ngne-docs-font-licence",
+        postBuild: ({ outDir }) => {
+          const fonts = path.join(outDir, "assets", "fonts");
+          const inter = readdirSync(fonts).filter((file) => /^inter-latin-wght-normal-\w+\.woff2$/.test(file));
+          if (inter.length !== 1) throw new Error(`Expected one Inter font file in ${fonts}, found ${inter.length}`);
+          copyFileSync(
+            path.join(siteDir, "node_modules", "@fontsource-variable", "inter", "LICENSE"),
+            path.join(fonts, "inter-LICENSE.txt"),
+          );
         },
       }),
     ],

@@ -4,6 +4,23 @@
  * and highlights. Every text colour meets WCAG 2.2 AA against the surface it sits on.
  */
 
+/*
+ * The site serves Inter itself, from @fontsource-variable/inter (SIL Open Font License 1.1; the
+ * build puts inter-LICENSE.txt beside the font file): the Latin subset, upright, as one variable
+ * file that covers every weight the theme uses (400 to 700). Declaring the family here also hides
+ * a locally installed Inter, so every reader gets the same font. Characters outside the subset,
+ * and the whole page if the file fails to load, use the rest of the stack in
+ * --ifm-font-family-base.
+ */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --ifm-font-family-base: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ifm-font-family-monospace: ui-monospace, "Cascadia Mono", "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;

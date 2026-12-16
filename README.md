@@ -98,3 +98,8 @@ Every change follows the numbered rules in [RULES.md](RULES.md).
 ## Licence
 
 Site code and example source are released under the [MIT License](LICENSE).
+
+The site serves the Inter typeface from the
+[`@fontsource-variable/inter`](https://www.npmjs.com/package/@fontsource-variable/inter) package,
+under the [SIL Open Font License 1.1](https://openfontlicense.org/). The build puts the font's
+licence text, `inter-LICENSE.txt`, beside the font file in `assets/fonts/`.
