@@ -1,0 +1,72 @@
+---
+title: samplePlaceholder()
+description: Layout sample. A placeholder API entry with its signature, version, example and contract.
+sidebar_label: Sample API entry
+sidebar_position: 4
+pagination_prev: null
+pagination_next: null
+---
+
+import CodeExcerpt from "@site/src/components/CodeExcerpt";
+import pins from "@site/src/data/pins.json";
+import placeholder from "@site/examples/layout-samples/api-entry/placeholder.ts?raw";
+import example from "@site/examples/layout-samples/api-entry/example.ts?raw";
+
+# `samplePlaceholder()`
+
+:::info[Layout sample]
+
+This entry is placeholder content for the API entry layout. `samplePlaceholder` is not part of
+`@ngne/core`.
+
+:::
+
+<dl className="ngne-facts">
+  <div><dt>Kind</dt><dd>Function</dd></div>
+  <div><dt>Package</dt><dd><code>@ngne/core</code></dd></div>
+  <div><dt>Documented for</dt><dd>{pins.engine.version}</dd></div>
+  <div><dt>Contract</dt><dd><a href="#contract">Below</a></dd></div>
+</dl>
+
+Returns the number of pixels in an area of the given size.
+
+## Signature
+
+<CodeExcerpt source={placeholder} file="examples/layout-samples/api-entry/placeholder.ts" region="signature">
+
+[`placeholder.ts`](@site/examples/layout-samples/api-entry/placeholder.ts)
+
+</CodeExcerpt>
+
+### Parameters
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `options.width` | `number` | Width of the area, in pixels. At least 1. |
+| `options.height` | `number` | Height of the area, in pixels. At least 1. |
+
+### Returns
+
+`number`: the width multiplied by the height.
+
+## Example
+
+The complete example, compiled with the site's type check:
+
+<CodeExcerpt source={example} file="examples/layout-samples/api-entry/example.ts" />
+
+Download [`example.ts`](@site/examples/layout-samples/api-entry/example.ts) and
+[`placeholder.ts`](@site/examples/layout-samples/api-entry/placeholder.ts) to run it.
+
+## Contract
+
+- **Requires** a width and a height of at least 1.
+- **Guarantees** a result equal to the width multiplied by the height.
+- **Throws** a `RangeError` when the width or the height is less than 1 or not a number.
+
+In a real entry this section links the engine contract that governs the API, at the documented
+version.
+
+## See also
+
+- [Layout samples](/layouts): the other layouts.

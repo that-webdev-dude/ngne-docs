@@ -1,0 +1,18 @@
+.excerpt {
+  margin: 0 0 var(--ifm-leading);
+}
+
+.excerpt :global(.theme-code-block) {
+  margin-bottom: 0.5rem;
+}
+
+.caption {
+  font-size: 0.9rem;
+  color: var(--ifm-color-content-secondary);
+}
+
+/* The link arrives as a Markdown paragraph. */
+.complete p {
+  display: inline;
+  margin: 0;
+}

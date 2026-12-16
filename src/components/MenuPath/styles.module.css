@@ -1,0 +1,19 @@
+.path {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem;
+}
+
+.item {
+  padding: 0 0.4rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--ngne-surface);
+  border: 1px solid var(--ngne-border);
+  border-radius: 4px;
+}
+
+.separator {
+  color: var(--ifm-color-content-secondary);
+}

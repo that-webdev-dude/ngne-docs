@@ -34,7 +34,7 @@ export default defineConfig({
     { name: "webgpu", testMatch: ["scene.spec.ts", "sprite-on-map.spec.ts", "search.spec.ts"], use: { headless: false } },
     {
       name: "no-webgpu",
-      testMatch: "fallback.spec.ts",
+      testMatch: ["fallback.spec.ts", "layouts.spec.ts"],
       use: { launchOptions: { args: ["--disable-gpu"] } },
     },
   ],

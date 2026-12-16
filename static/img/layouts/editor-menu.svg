@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="system-ui, sans-serif">
+  <title>Placeholder screenshot: an editor window with the File menu open</title>
+  <rect width="1280" height="800" fill="#0f0f10"/>
+  <rect width="1280" height="40" fill="#18181a"/>
+  <g fill="#e4e4e7" font-size="16">
+    <rect x="8" y="6" width="56" height="28" rx="4" fill="#2a3433"/>
+    <text x="20" y="26">File</text>
+    <text x="84" y="26">Edit</text>
+    <text x="144" y="26">View</text>
+    <text x="210" y="26">Help</text>
+  </g>
+  <rect x="0" y="40" width="240" height="760" fill="#18181a"/>
+  <rect x="1040" y="40" width="240" height="760" fill="#18181a"/>
+  <g stroke="#2a2a2e">
+    <path d="M240 40V800M1040 40V800M0 40H1280"/>
+  </g>
+  <g fill="none" stroke="#2a2a2e">
+    <rect x="400" y="160" width="480" height="480"/>
+    <path d="M460 160V640M520 160V640M580 160V640M640 160V640M700 160V640M760 160V640M820 160V640M400 220H880M400 280H880M400 340H880M400 400H880M400 460H880M400 520H880M400 580H880"/>
+  </g>
+  <rect x="8" y="40" width="260" height="168" rx="6" fill="#18181a" stroke="#83e8e1" stroke-width="2"/>
+  <g fill="#e4e4e7" font-size="16">
+    <text x="24" y="72">New</text>
+    <text x="24" y="104">Open…</text>
+    <rect x="10" y="118" width="256" height="34" fill="#2a3433"/>
+    <text x="24" y="141">Export…</text>
+    <text x="226" y="141">›</text>
+    <text x="24" y="182">Close</text>
+  </g>
+  <rect x="268" y="118" width="230" height="74" rx="6" fill="#18181a" stroke="#2a2a2e" stroke-width="2"/>
+  <g fill="#e4e4e7" font-size="16">
+    <text x="284" y="141">Sample bundle</text>
+    <text x="284" y="177">Sample image</text>
+  </g>
+  <text x="1264" y="784" text-anchor="end" fill="#a1a1aa" font-size="16">Placeholder screenshot</text>
+</svg>

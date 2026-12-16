@@ -1,0 +1,76 @@
+---
+title: Sample editor guide
+description: Layout sample. A placeholder editor guide with menu paths, steps, shortcuts and screenshots that can be enlarged.
+sidebar_position: 3
+pagination_prev: null
+pagination_next: null
+---
+
+import MenuPath from "@site/src/components/MenuPath";
+import Screenshot from "@site/src/components/Screenshot";
+
+# Sample editor guide
+
+:::info[Layout sample]
+
+This guide is placeholder content for the editor guide layout. Its menus, options and
+screenshots do not describe NGNE Sprite Editor or NGNE Tilemap Editor.
+
+:::
+
+A guide page walks an artist through one task in the editor. Each step names the menu path to
+follow, and each screenshot can be enlarged and closed again without losing your place.
+
+## Before you start
+
+You need an open project with at least one finished drawing. Save the project first: exporting
+does not save it.
+
+## Open the export menu
+
+1. Choose <MenuPath path="File > Export… > Sample bundle" />.
+2. The export dialog opens over the canvas.
+
+<Screenshot
+  src="/img/layouts/editor-menu.svg"
+  width={1280}
+  height={800}
+  alt="Placeholder screenshot: an editor window with the File menu open and Export highlighted, showing the submenu items Sample bundle and Sample image."
+  caption="The File menu with Export open. Select the screenshot to enlarge it."
+/>
+
+## Choose the export options
+
+1. In **Name**, type the name of the files to write.
+2. In **Scale**, keep **1×** unless the game draws at a larger scale.
+3. Select **Include a preview** to write a preview image next to the bundle.
+
+<Screenshot
+  src="/img/layouts/editor-export-dialog.svg"
+  width={1280}
+  height={800}
+  alt="Placeholder screenshot: the export dialog with a Name field set to sample, a Scale field set to 1×, a checked Include a preview box, and Cancel and Export buttons."
+  caption="The export dialog with its default options."
+/>
+
+## Save the files
+
+1. Select **Export**.
+2. Choose a folder. The editor writes the bundle and, if selected, the preview.
+3. To check the result, choose <MenuPath path="File > Open…" /> and open the bundle.
+
+## Keyboard shortcuts
+
+| Action | Shortcut |
+| --- | --- |
+| Open the export dialog | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>E</kbd> |
+| Confirm the dialog | <kbd>Enter</kbd> |
+| Close the dialog without exporting | <kbd>Esc</kbd> |
+
+## If something goes wrong
+
+**The Export item is unavailable.** The project has nothing to export yet. Draw something
+first, then open the menu again.
+
+**The files are not where you expected.** The editor writes to the folder you chose in the
+last step. Export again and note the folder.

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <title>Placeholder result: an amber square on a dark canvas</title>
+  <rect width="640" height="360" fill="#0f0f10"/>
+  <rect x="304" y="164" width="32" height="32" fill="#ffb000"/>
+  <text x="16" y="340" fill="#a1a1aa" font-family="system-ui, sans-serif" font-size="14">Placeholder image</text>
+</svg>

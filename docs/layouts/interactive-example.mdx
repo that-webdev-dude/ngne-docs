@@ -1,0 +1,50 @@
+---
+title: Sample interactive example
+description: Layout sample. An interactive example that runs, stops and leaves by keyboard, with a static fallback without WebGPU.
+sidebar_position: 5
+pagination_prev: null
+pagination_next: null
+---
+
+import FirstScene from "@site/src/components/FirstScene";
+
+# Sample interactive example
+
+:::info[Layout sample]
+
+The text around the demo is placeholder content for the interactive example layout. The demo is
+the site's [example scene](/examples/first-scene).
+
+:::
+
+An interactive example runs a small `@ngne/core` scene in the page. It starts only when you ask,
+and stops when you press **Stop** or leave the page. Without WebGPU, an image shows what the
+scene draws.
+
+## What it shows
+
+A turquoise square drifts from left to right across a dark canvas and wraps around at the edge.
+
+## Keyboard
+
+| To | Press |
+| --- | --- |
+| Reach **Start** | <kbd>Tab</kbd> |
+| Start the scene | <kbd>Enter</kbd> or <kbd>Space</kbd> on **Start**; the canvas then takes focus |
+| Steer the square | The arrow keys, while the canvas has focus |
+| Leave the canvas | <kbd>Tab</kbd> moves on to **Stop**; <kbd>Shift</kbd> + <kbd>Tab</kbd> moves back |
+| Stop the scene | <kbd>Enter</kbd> or <kbd>Space</kbd> on **Stop** |
+
+Leaving the page also stops the scene and releases its resources.
+
+<FirstScene />
+
+## Without WebGPU
+
+Where the browser has no WebGPU, or JavaScript is off, the page shows a still image of the scene
+in place of the canvas, with a caption that says why. The rest of the page reads the same.
+
+## Source
+
+The scene is [`examples/first-scene/scene.ts`](@site/examples/first-scene/scene.ts), compiled
+with the site's type check.

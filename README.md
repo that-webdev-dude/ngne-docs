@@ -40,7 +40,7 @@ Checks:
 | `npm run typecheck` | Site, build scripts and examples, then the build scripts again with only the syntax Node can strip (`src/build/tsconfig.json`). |
 | `npm test` | Unit tests of the build scripts (`src/build/*.test.ts`). |
 | `npm run check:links` | Serves `build/` under `/ngne-docs/` and checks every page, link, anchor, image and download, then the search index. Add `-- --external` to fetch links to other sites too. |
-| `npm run test:browser` | After a build: the example scenes (including one drawn frame of the sample exports), their WebGPU fallbacks and search, in installed Google Chrome. Ends with each project's Chrome version, mode and WebGPU adapter, and every check that did not run. CI runs it after `npm run check`. |
+| `npm run test:browser` | After a build: the example scenes (including one drawn frame of the sample exports), their WebGPU fallbacks, search and the layout samples, in installed Google Chrome. Ends with each project's Chrome version, mode and WebGPU adapter, and every check that did not run. CI runs it after `npm run check`. |
 
 What CI covers: on every push and pull request, CI runs `npm run check`, then
 `npm run test:browser` against the same build in the runner's Google Chrome, with a virtual

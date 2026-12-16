@@ -1,0 +1,75 @@
+---
+title: "Lesson 2: Change a setting"
+sidebar_label: "2. Change a setting"
+description: Layout sample. A placeholder tutorial lesson that changes one line and compares the result with a checkpoint.
+slug: /tutorial/change-a-setting
+---
+
+import CodeExcerpt from "@site/src/components/CodeExcerpt";
+import Screenshot from "@site/src/components/Screenshot";
+import settings from "@site/examples/layout-samples/tutorial/settings.ts?raw";
+import checkpoint from "@site/examples/layout-samples/tutorial/checkpoint/settings.ts?raw";
+
+# Lesson 2: Change a setting
+
+:::info[Layout sample]
+
+This lesson is placeholder content for the tutorial layout. It does not describe an NGNE product.
+
+:::
+
+In this lesson you change the colour of the square from turquoise to amber, then compare your
+file with the checkpoint.
+
+| You need | You change | You get |
+| --- | --- | --- |
+| `settings.ts` from [lesson 1](/layouts/tutorial/get-the-file) | One line | An amber square |
+
+## Find the line
+
+Open `examples/layout-samples/tutorial/settings.ts`. The colour is on line 9:
+
+<CodeExcerpt
+  source={settings}
+  file="examples/layout-samples/tutorial/settings.ts"
+  region="settings"
+  highlight="squareColour"
+  highlightNote="the line to change"
+>
+
+[`settings.ts`](@site/examples/layout-samples/tutorial/settings.ts)
+
+</CodeExcerpt>
+
+## Change it
+
+On line 9, replace `0x83e8e1` with `0xffb000`, then save the file:
+
+<CodeExcerpt
+  source={checkpoint}
+  file="examples/layout-samples/tutorial/settings.ts"
+  region="settings"
+  highlight="squareColour"
+  highlightNote="the changed line"
+>
+
+[`checkpoint/settings.ts`](@site/examples/layout-samples/tutorial/checkpoint/settings.ts)
+
+</CodeExcerpt>
+
+## Compare with the checkpoint
+
+Your file should now match the checkpoint,
+[`checkpoint/settings.ts`](@site/examples/layout-samples/tutorial/checkpoint/settings.ts). The
+square it describes is amber:
+
+<Screenshot
+  src="/img/layouts/checkpoint.svg"
+  width={640}
+  height={360}
+  alt="Placeholder result: a small amber square in the middle of a dark canvas."
+  caption="The checkpoint result: the square is amber instead of turquoise."
+/>
+
+If your result differs, compare your line 9 with the checkpoint's line 9: the value must start
+with `0x`.

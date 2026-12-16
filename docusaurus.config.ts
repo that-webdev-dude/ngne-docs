@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
-import { themes as prismThemes } from "prism-react-renderer";
+import { darkCodeTheme, lightCodeTheme } from "./src/config/code-themes.ts";
 import { generate } from "./src/build/generate.ts";
 import { loadPins, loadSuite, PINS_PATH, SUITE_PATH } from "./src/build/pins.ts";
 
@@ -61,7 +61,7 @@ export default async function createConfig(): Promise<Config> {
         {
           docs: false,
           blog: false,
-          theme: {},
+          theme: { customCss: "./src/css/custom.css" },
         } satisfies Preset.Options,
       ],
     ],
@@ -76,6 +76,22 @@ export default async function createConfig(): Promise<Config> {
           sidebarPath: "./sidebars.ts",
         },
       ]),
+      // One sample of each page layout, with placeholder content. Its sidebar is generated from
+      // the folder. It is left out of search.
+      [
+        "@docusaurus/plugin-content-docs",
+        { id: "layouts", path: path.join("docs", "layouts"), routeBasePath: "layouts" },
+      ],
+      // A page shows code from a compiled file by importing it with `?raw`, as a string.
+      () => ({
+        name: "ngne-docs-raw-source",
+        configureWebpack: (config) => {
+          for (const rule of config.module?.rules ?? []) {
+            if (rule && typeof rule === "object" && rule.resourceQuery === undefined) rule.resourceQuery = { not: [/^\?raw$/] };
+          }
+          return { module: { rules: [{ resourceQuery: /^\?raw$/, type: "asset/source" }] } };
+        },
+      }),
       // package.json declares "type": "module", so webpack would parse the files Docusaurus
       // generates in .docusaurus/ as strict ES modules, which reject their require.resolveWeak.
       () => ({
@@ -114,11 +130,14 @@ export default async function createConfig(): Promise<Config> {
           docsDir: documented.map((product) => path.join("docs", product.id)),
           docsPluginIdForPreferredVersion: pins.engine.id,
           highlightSearchTermsOnTargetPage: false,
+          ignoreFiles: [/^layouts(\/|$)/],
         },
       ],
     ],
 
     themeConfig: {
+      colorMode: { defaultMode: "dark", disableSwitch: false, respectPrefersColorScheme: false },
+      docs: { sidebar: { hideable: false } },
       navbar: {
         title: "NGNE Docs",
         items: [
@@ -132,16 +151,19 @@ export default async function createConfig(): Promise<Config> {
       },
       footer: {
         style: "dark",
-        links: suite.products.map((product) => ({
-          title: product.name,
-          items: [
-            { label: "Source", href: product.source },
-            ...(product.app ? [{ label: "Open the app", href: product.app }] : []),
-            ...(product.package ? [{ label: "npm package", href: product.package }] : []),
-          ],
-        })),
+        links: [
+          ...suite.products.map((product) => ({
+            title: product.name,
+            items: [
+              { label: "Source", href: product.source },
+              ...(product.app ? [{ label: "Open the app", href: product.app }] : []),
+              ...(product.package ? [{ label: "npm package", href: product.package }] : []),
+            ],
+          })),
+          { title: "This site", items: [{ label: "Layout samples", to: "/layouts" }] },
+        ],
       },
-      prism: { theme: prismThemes.github, darkTheme: prismThemes.dracula },
+      prism: { theme: lightCodeTheme, darkTheme: darkCodeTheme },
     } satisfies Preset.ThemeConfig,
   };
 }

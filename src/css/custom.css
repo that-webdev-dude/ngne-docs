@@ -1,0 +1,298 @@
+/*
+ * Site theme. The suite's identity is dark: surfaces #0f0f10 and #18181a, the cyan accent
+ * #83e8e1 and Inter. Reading pages stay quiet; the accent marks actions, the current selection
+ * and highlights. Every text colour meets WCAG 2.2 AA against the surface it sits on.
+ */
+
+:root {
+  --ifm-font-family-base: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ifm-font-family-monospace: ui-monospace, "Cascadia Mono", "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --ifm-line-height-base: 1.65;
+  --ifm-code-font-size: 90%;
+  --ifm-heading-font-weight: 650;
+
+  /* Light theme: a darker teal stands in for the accent, which is too light on white. */
+  --ifm-color-primary: #0b7a73;
+  --ifm-color-primary-dark: #0a6e68;
+  --ifm-color-primary-darker: #096862;
+  --ifm-color-primary-darkest: #075651;
+  --ifm-color-primary-light: #0c867e;
+  --ifm-color-primary-lighter: #0d8c84;
+  --ifm-color-primary-lightest: #0f9e95;
+  --ifm-background-color: #ffffff;
+  --ifm-background-surface-color: #f4f4f5;
+  --ifm-font-color-base: #18181b;
+  --ifm-color-content-secondary: #52525b;
+  --ifm-toc-border-color: #e4e4e7;
+  --ifm-hr-border-color: #e4e4e7;
+  --ifm-code-background: #f4f4f5;
+  --ifm-menu-color-background-active: rgba(11, 122, 115, 0.1);
+  /* The search box's placeholder and its shortcut hint. */
+  --ifm-navbar-search-input-background-color: #f4f4f5;
+  --ifm-navbar-search-input-placeholder-color: #52525b;
+
+  --ngne-accent: var(--ifm-color-primary);
+  --ngne-focus: #075651;
+  --ngne-border: #d4d4d8;
+  --ngne-control-border: #71717a;
+  --ngne-surface: var(--ifm-background-surface-color);
+  --ngne-on-accent: #ffffff;
+  --ngne-highlight-bg: rgba(11, 122, 115, 0.08);
+  --docusaurus-highlighted-code-line-bg: var(--ngne-highlight-bg);
+
+  /* Prose stays at a comfortable reading width. */
+  --ngne-prose-width: 46rem;
+}
+
+[data-theme="dark"] {
+  --ifm-color-primary: #83e8e1;
+  --ifm-color-primary-dark: #66e2d9;
+  --ifm-color-primary-darker: #57dfd5;
+  --ifm-color-primary-darkest: #2bd6ca;
+  --ifm-color-primary-light: #a0eee9;
+  --ifm-color-primary-lighter: #affaf1;
+  --ifm-color-primary-lightest: #dcfaf8;
+  --ifm-background-color: #0f0f10;
+  --ifm-background-surface-color: #18181a;
+  --ifm-navbar-background-color: #18181a;
+  --ifm-font-color-base: #e4e4e7;
+  --ifm-color-content: #e4e4e7;
+  --ifm-color-content-secondary: #a1a1aa;
+  --ifm-heading-color: #f4f4f5;
+  --ifm-toc-border-color: #2a2a2e;
+  --ifm-hr-border-color: #2a2a2e;
+  --ifm-code-background: #18181a;
+  --ifm-menu-color-background-active: rgba(131, 232, 225, 0.1);
+  --ifm-menu-color-background-hover: rgba(255, 255, 255, 0.05);
+  --ifm-dropdown-background-color: #18181a;
+  --ifm-card-background-color: #18181a;
+  --ifm-table-stripe-background: rgba(255, 255, 255, 0.03);
+  --ifm-table-border-color: #2a2a2e;
+  --ifm-navbar-search-input-background-color: #0f0f10;
+  --ifm-navbar-search-input-placeholder-color: #a1a1aa;
+
+  --ngne-focus: #83e8e1;
+  --ngne-border: #2a2a2e;
+  --ngne-control-border: #a1a1aa;
+  --ngne-on-accent: #0f0f10;
+  --ngne-highlight-bg: rgba(131, 232, 225, 0.1);
+}
+
+/* The footer keeps the suite's dark surface in both themes. */
+.footer--dark {
+  --ngne-focus: #83e8e1;
+  --ifm-footer-background-color: #18181a;
+  --ifm-footer-link-color: #e4e4e7;
+  --ifm-footer-title-color: #f4f4f5;
+  border-top: 1px solid var(--ngne-border);
+}
+
+/* Focus is always visible, in both themes, on every focusable element. */
+:focus-visible {
+  outline: 3px solid var(--ngne-focus);
+  outline-offset: 2px;
+}
+
+/* Buttons that use the accent carry text that contrasts with it. */
+.button--primary {
+  --ifm-button-background-color: var(--ngne-accent);
+  --ifm-button-border-color: var(--ngne-accent);
+  color: var(--ngne-on-accent);
+}
+
+.button--primary:hover,
+.button--primary:focus-visible {
+  color: var(--ngne-on-accent);
+}
+
+/* Secondary actions: an outline that stands out from the surface (3:1 or more). */
+.button--secondary.button--outline {
+  --ifm-button-border-color: var(--ngne-control-border);
+  --ifm-button-color: var(--ifm-font-color-base);
+  color: var(--ifm-font-color-base);
+}
+
+.button--secondary.button--outline:hover {
+  --ifm-button-border-color: var(--ngne-accent);
+  --ifm-button-background-color: transparent;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--ngne-border);
+  box-shadow: none;
+}
+
+.navbar__search-input {
+  border: 1px solid var(--ngne-border);
+}
+
+/* Reading width, and links that do not rely on colour alone. */
+.theme-doc-markdown {
+  max-width: var(--ngne-prose-width);
+}
+
+.theme-doc-markdown a:not(.button, .hash-link) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ngne-accent);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+}
+
+.theme-doc-markdown a:not(.button, .hash-link):hover {
+  color: var(--ngne-accent);
+}
+
+/* Code: file names, line numbers and copy buttons stay visible. */
+.theme-code-block {
+  border: 1px solid var(--ngne-border);
+}
+
+/* A block with a file name keeps its copy and wrap buttons in the title bar, always visible, so
+   they never cover code. */
+.theme-code-block [class*="codeBlockTitle"] {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-top: 0;
+  padding-right: 6rem;
+  padding-bottom: 0;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--ngne-border);
+}
+
+.theme-code-block:has([class*="codeBlockTitle"]) [class*="buttonGroup"] {
+  top: calc(-2.75rem - 1px + 0.4rem);
+}
+
+.theme-code-block:has([class*="codeBlockTitle"]) [class*="buttonGroup"] button {
+  opacity: 1;
+}
+
+/* Without hover, a block's buttons are always shown. */
+@media (hover: none) {
+  .theme-code-block [class*="buttonGroup"] button {
+    opacity: 1;
+  }
+}
+
+/* A highlighted line is marked by a bar and a bold line number, not by its colour alone. */
+/* With line numbers, the sticky number column covers the line's edge, so it carries the bar. */
+.theme-code-block-highlighted-line,
+.theme-code-block-highlighted-line [class*="codeLineNumber"] {
+  box-shadow: inset 4px 0 0 var(--ngne-accent);
+}
+
+.theme-code-block-highlighted-line [class*="codeLineNumber"] {
+  font-weight: 700;
+  opacity: 1;
+  color: var(--ifm-font-color-base);
+}
+
+code {
+  border: 1px solid var(--ngne-border);
+}
+
+h1 code {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+kbd {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.85em;
+  border: 1px solid var(--ngne-border);
+  border-bottom-width: 2px;
+  background: var(--ngne-surface);
+  box-shadow: none;
+}
+
+/* Admonitions stay quiet on long pages. */
+.alert {
+  --ifm-alert-border-width: 0;
+  --ifm-alert-border-left-width: 4px;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .alert--info {
+  --ifm-alert-background-color: #18181a;
+  --ifm-alert-background-color-highlight: rgba(131, 232, 225, 0.1);
+  --ifm-alert-foreground-color: #e4e4e7;
+  --ifm-alert-border-color: #83e8e1;
+}
+
+.alert--info {
+  --ifm-alert-background-color: #f4f4f5;
+  --ifm-alert-foreground-color: #18181b;
+  --ifm-alert-border-color: var(--ngne-accent);
+}
+
+/* The current page in the sidebar and the contents is marked by more than its colour. */
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--ngne-accent);
+}
+
+.table-of-contents__link--active {
+  font-weight: 600;
+}
+
+/* Pager links read as actions. */
+.pagination-nav__link {
+  border-color: var(--ngne-border);
+}
+
+.pagination-nav__link:hover,
+.pagination-nav__link:focus-visible {
+  border-color: var(--ngne-accent);
+}
+
+/* Facts at the top of an API entry: kind, package, version, contract. */
+.ngne-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--ngne-surface);
+  border: 1px solid var(--ngne-border);
+  border-radius: var(--ifm-global-radius);
+}
+
+.ngne-facts dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ifm-color-content-secondary);
+}
+
+.ngne-facts dd {
+  margin: 0;
+}
+
+/* Visually hidden text for screen readers. */
+.ngne-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
