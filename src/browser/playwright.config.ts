@@ -38,7 +38,7 @@ export default defineConfig({
     },
     {
       name: "no-webgpu",
-      testMatch: ["fallback.spec.ts", "layouts.spec.ts", "diagrams.spec.ts", "accessibility.spec.ts", "font.spec.ts"],
+      testMatch: ["fallback.spec.ts", "navigation.spec.ts", "layouts.spec.ts", "diagrams.spec.ts", "accessibility.spec.ts", "font.spec.ts"],
       use: { launchOptions: { args: ["--disable-gpu"] } },
     },
   ],

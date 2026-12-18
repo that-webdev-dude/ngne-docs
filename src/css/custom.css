@@ -104,6 +104,13 @@
   border-top: 1px solid var(--ngne-border);
 }
 
+/* The link in the footer's reuse terms: the theme's accent is too dark on this surface in the light
+   theme, and the link sits in a line of text. */
+.footer__copyright a {
+  color: var(--ifm-footer-link-color);
+  text-decoration: underline;
+}
+
 /* Focus is always visible, in both themes, on every focusable element. */
 :focus-visible {
   outline: 3px solid var(--ngne-focus);

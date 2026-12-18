@@ -3,11 +3,13 @@ import path from "node:path";
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
 import { darkCodeTheme, lightCodeTheme } from "./src/config/code-themes.ts";
-import { generate } from "./src/build/generate.ts";
+import { apiSlug, generate } from "./src/build/generate.ts";
 import { loadPins, loadSuite, PINS_PATH, SUITE_PATH } from "./src/build/pins.ts";
 
 // Docusaurus runs from the site folder; it loads this file as CommonJS, without import.meta.
 const siteDir = process.cwd();
+const BASE_URL = "/ngne-docs/";
+const REUSE_TERMS = "https://github.com/that-webdev-dude/ngne-docs/blob/main/README.md#licence";
 
 // Docusaurus loads this file more than once per build; generate once per set of inputs.
 const memo = globalThis as { ngneDocsGenerated?: { key: string; done: Promise<unknown> } };
@@ -60,12 +62,29 @@ export default async function createConfig(): Promise<Config> {
   const pins = loadPins(siteDir);
   const suite = loadSuite(siteDir);
   const documented = suite.products.filter((product) => product.route !== null);
+  const engine = documented.find((product) => product.id === pins.engine.id);
+  const editors = documented.filter((product) => product.id !== pins.engine.id);
+  if (!engine || editors.length === 0) throw new Error(`${SUITE_PATH} needs a route for the engine and for an editor`);
+
+  // The sections of the top navigation, in their fixed order: Get started, Editors, Engine,
+  // Examples, API. A section is listed here once it has a page; Get started has none yet. Each
+  // link opens the section's first page and is marked as current on every page of the section.
+  const sections = [
+    { label: "Editors", to: editors[0].route!, activeBaseRegex: `^${BASE_URL}(${editors.map(({ id }) => id).join("|")})/` },
+    { label: "Engine", to: engine.route!, activeBaseRegex: `^${BASE_URL}${engine.id}/(?!api/)` },
+    { label: "Examples", to: "/examples/first-scene", activeBaseRegex: `^${BASE_URL}examples/` },
+    {
+      label: "API",
+      to: `/${pins.api.product}/api/${apiSlug(pins.api.symbols[0])}`,
+      activeBaseRegex: `^${BASE_URL}${pins.api.product}/api/`,
+    },
+  ];
 
   return {
     title: "NGNE Docs",
     tagline: "Documentation for the NGNE engine and editors",
     url: "https://that-webdev-dude.github.io",
-    baseUrl: "/ngne-docs/",
+    baseUrl: BASE_URL,
     organizationName: "that-webdev-dude",
     projectName: "ngne-docs",
     trailingSlash: false,
@@ -100,9 +119,11 @@ export default async function createConfig(): Promise<Config> {
           id: product.id,
           path: path.join("docs", product.id),
           routeBasePath: product.id,
-          sidebarPath: "./sidebars.ts",
+          sidebarPath: product === engine ? "./src/config/engine-sidebars.ts" : "./sidebars.ts",
         },
       ]),
+      // The example pages. Their sidebar is generated from the folder.
+      ["@docusaurus/plugin-content-docs", { id: "examples", path: path.join("docs", "examples"), routeBasePath: "examples" }],
       // One sample of each page layout, with placeholder content. Its sidebar is generated from
       // the folder. It is left out of search.
       [
@@ -196,8 +217,8 @@ export default async function createConfig(): Promise<Config> {
           language: ["en"],
           indexBlog: false,
           indexPages: true,
-          docsRouteBasePath: documented.map((product) => product.id),
-          docsDir: documented.map((product) => path.join("docs", product.id)),
+          docsRouteBasePath: [...documented.map((product) => product.id), "examples"],
+          docsDir: [...documented.map((product) => product.id), "examples"].map((dir) => path.join("docs", dir)),
           docsPluginIdForPreferredVersion: pins.engine.id,
           highlightSearchTermsOnTargetPage: false,
           ignoreFiles: [/^layouts(\/|$)/],
@@ -210,14 +231,7 @@ export default async function createConfig(): Promise<Config> {
       docs: { sidebar: { hideable: false } },
       navbar: {
         title: "NGNE Docs",
-        items: [
-          ...documented.map((product) => ({
-            to: product.route!,
-            label: product.name,
-            position: "left" as const,
-          })),
-          { to: "/examples/first-scene", label: "Example scene", position: "left" },
-        ],
+        items: sections.map((section) => ({ ...section, position: "left" as const })),
       },
       footer: {
         style: "dark",
@@ -230,8 +244,18 @@ export default async function createConfig(): Promise<Config> {
               ...(product.package ? [{ label: "npm package", href: product.package }] : []),
             ],
           })),
-          { title: "This site", items: [{ label: "Layout samples", to: "/layouts" }] },
+          {
+            title: "This site",
+            items: [
+              { label: "Contributing", to: "/contributing" },
+              { label: "Layout samples", to: "/layouts" },
+            ],
+          },
         ],
+        // The short form; README.md states the terms in full.
+        copyright:
+          "Text: CC BY 4.0. Code: MIT. Sample artwork: CC0 1.0. Product documentation, exported code and the " +
+          `Inter font keep their own terms. <a href="${REUSE_TERMS}">Reuse terms in full</a>`,
       },
       prism: { theme: lightCodeTheme, darkTheme: darkCodeTheme },
     } satisfies Preset.ThemeConfig,

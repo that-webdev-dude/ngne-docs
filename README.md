@@ -40,7 +40,7 @@ Checks:
 | `npm run typecheck` | Site, build scripts and examples, then the build scripts again with only the syntax Node can strip (`src/build/tsconfig.json`). |
 | `npm test` | Unit tests of the build scripts (`src/build/*.test.ts`). |
 | `npm run check:links` | Serves `build/` under `/ngne-docs/` and checks every page, link, anchor, image and download, then the search index. Add `-- --external` to fetch links to other sites too. |
-| `npm run test:browser` | After a build: the example scenes (including one drawn frame of the sample exports), their WebGPU fallbacks, search, the layout samples, and the Mermaid diagrams of the engine architecture page (drawn in both themes, at 375 px, and as a note with their source without JavaScript), in installed Google Chrome. It also scans the home page, each layout sample, both example pages (with the fallback, and with the scene's controls where WebGPU is available) and the engine architecture page with its diagrams drawn, in the dark and light themes with [axe-core](https://github.com/dequelabs/axe-core) against the WCAG 2.0, 2.1 and 2.2 level A and AA rules, and fails on any violation; no rule is excluded. The scan does not replace a manual keyboard, focus, zoom and narrow-screen pass. Ends with each project's Chrome version, mode and WebGPU adapter, and every check that did not run. CI runs it after `npm run check`. |
+| `npm run test:browser` | After a build: the example scenes (including one drawn frame of the sample exports), their WebGPU fallbacks, search, the navigation sections and footer, the layout samples, and the Mermaid diagrams of the engine architecture page (drawn in both themes, at 375 px, and as a note with their source without JavaScript), in installed Google Chrome. It also scans the home page, the Contributing page, each layout sample, both example pages (with the fallback, and with the scene's controls where WebGPU is available) and the engine architecture page with its diagrams drawn, in the dark and light themes with [axe-core](https://github.com/dequelabs/axe-core) against the WCAG 2.0, 2.1 and 2.2 level A and AA rules, and fails on any violation; no rule is excluded. The scan does not replace a manual keyboard, focus, zoom and narrow-screen pass. Ends with each project's Chrome version, mode and WebGPU adapter, and every check that did not run. CI runs it after `npm run check`. |
 
 What CI covers: on every push and pull request, CI runs `npm run check`, then
 `npm run test:browser` against the same build in the runner's Google Chrome, with a virtual
@@ -76,7 +76,7 @@ committed.
 
 [`examples/sprite-on-map/`](examples/sprite-on-map/) holds one export from each editor, drawn
 together by [`scene.ts`](examples/sprite-on-map/scene.ts) on the
-[Sprite on a map](src/pages/examples/sprite-on-map.mdx) page:
+[Sprite on a map](docs/examples/sprite-on-map.mdx) page:
 
 - `sprite/`: the NGNE Sprite Editor bundle of the sprite `walker`, with its project file
   `walker.ngsprite`;
@@ -97,9 +97,18 @@ Every change follows the numbered rules in [RULES.md](RULES.md).
 
 ## Licence
 
-Site code and example source are released under the [MIT License](LICENSE).
+Each part of the site has its own reuse terms:
 
-The site serves the Inter typeface from the
-[`@fontsource-variable/inter`](https://www.npmjs.com/package/@fontsource-variable/inter) package,
-under the [SIL Open Font License 1.1](https://openfontlicense.org/). The build puts the font's
-licence text, `inter-LICENSE.txt`, beside the font file in `assets/fonts/`.
+| Part | Terms |
+| --- | --- |
+| Text written for the site | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Pages imported or generated from a product's documentation | That product's own licence, MIT: [`@ngne/core`](https://github.com/that-webdev-dude/ngne/blob/main/LICENSE), [NGNE Sprite Editor](https://github.com/that-webdev-dude/ngne-sprite-editor/blob/main/LICENSE), [NGNE Tilemap Editor](https://github.com/that-webdev-dude/ngne-tilemap-editor/blob/main/LICENSE) |
+| Site code and example source | [MIT License](LICENSE) |
+| Sample artwork | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Code modules written by the editors' exports | The terms in each file's first lines |
+| Inter typeface | [SIL Open Font License 1.1](https://openfontlicense.org/) |
+
+The site serves Inter from the
+[`@fontsource-variable/inter`](https://www.npmjs.com/package/@fontsource-variable/inter) package.
+The build puts the font's licence text, `inter-LICENSE.txt`, beside the font file in
+`assets/fonts/`.

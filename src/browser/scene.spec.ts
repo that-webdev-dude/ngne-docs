@@ -83,7 +83,7 @@ test("leaving the page releases a running scene", async ({ page }) => {
   await expect(page.getByRole("status")).toHaveText(/running/);
   await expectFramesRunning(page);
 
-  await page.getByRole("link", { name: "@ngne/core" }).first().click();
+  await page.getByRole("link", { name: "Engine", exact: true }).click();
   await expect(page).toHaveURL(/\/ngne-docs\/engine\/architecture$/);
   await expect.poll(() => events(page)).toContain("released");
   await expectFramesStopped(page);

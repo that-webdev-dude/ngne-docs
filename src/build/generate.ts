@@ -71,10 +71,6 @@ export async function generate(siteDir: string): Promise<GenerateReport> {
   const groups = parseInventory(inventoryText);
   const contracts = parseContracts(inventoryText);
   const api = await generateApi(path.join(enginePackage, pins.api.entry), pins.api.symbols);
-  write(
-    path.join(docsDir(siteDir, pins.api.product), GENERATED, "api", "_category_.json"),
-    `${JSON.stringify({ label: "API reference", collapsed: false }, null, 2)}\n`,
-  );
   for (const page of api.pages) {
     const text = apiPage(page, pins, engine, groups, contracts);
     const file = path.join(docsDir(siteDir, pins.api.product), GENERATED, "api", `${apiSlug(page.symbol)}.md`);

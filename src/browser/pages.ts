@@ -6,9 +6,18 @@ export interface SitePage {
   path: string;
 }
 
-/** The home page and the layout samples: the parts every reading page shares. */
+/** The navigation sections in their fixed order, each with its pages; the section link opens the first. */
+export const SECTIONS: readonly { label: string; pages: readonly string[] }[] = [
+  { label: "Editors", pages: ["/ngne-docs/sprite-editor/guide"] },
+  { label: "Engine", pages: ["/ngne-docs/engine/architecture"] },
+  { label: "Examples", pages: ["/ngne-docs/examples/first-scene", "/ngne-docs/examples/sprite-on-map"] },
+  { label: "API", pages: ["/ngne-docs/engine/api/browser-game", "/ngne-docs/engine/api/frame"] },
+];
+
+/** The home page, the Contributing page and the layout samples: the parts every reading page shares. */
 export const LAYOUT_PAGES: readonly SitePage[] = [
   { name: "home", path: "/ngne-docs/" },
+  { name: "contributing", path: "/ngne-docs/contributing" },
   { name: "tutorial", path: "/ngne-docs/layouts/tutorial/change-a-setting" },
   { name: "editor guide", path: "/ngne-docs/layouts/editor-guide" },
   { name: "API entry", path: "/ngne-docs/layouts/api-entry" },
