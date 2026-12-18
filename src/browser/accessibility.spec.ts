@@ -1,11 +1,11 @@
 import { expectNoViolations, openInTheme, THEMES } from "./accessibility.ts";
 import { expect, test } from "./environment.ts";
-import { DIAGRAM_PAGES, EXAMPLE_PAGES, LAYOUT_PAGES } from "./pages.ts";
+import { DIAGRAM_PAGES, EDITOR_PAGES, EXAMPLE_PAGES, LAYOUT_PAGES } from "./pages.ts";
 
 // Runs without a WebGPU adapter, so the example pages show their static fallback.
 // accessibility-scene.spec.ts scans them with the scene's controls.
 for (const theme of THEMES) {
-  for (const target of LAYOUT_PAGES) {
+  for (const target of [...LAYOUT_PAGES, ...EDITOR_PAGES]) {
     test(`${target.name}, ${theme} theme: no WCAG 2.2 AA violations`, async ({ page }, testInfo) => {
       await openInTheme(page, target.path, theme);
       await expectNoViolations(page, testInfo);

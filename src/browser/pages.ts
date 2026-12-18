@@ -8,7 +8,17 @@ export interface SitePage {
 
 /** The navigation sections in their fixed order, each with its pages; the section link opens the first. */
 export const SECTIONS: readonly { label: string; pages: readonly string[] }[] = [
-  { label: "Editors", pages: ["/ngne-docs/sprite-editor/guide"] },
+  {
+    label: "Editors",
+    pages: [
+      "/ngne-docs/sprite-editor/overview",
+      "/ngne-docs/sprite-editor/guide",
+      "/ngne-docs/sprite-editor/formats",
+      "/ngne-docs/tilemap-editor/overview",
+      "/ngne-docs/tilemap-editor/guide",
+      "/ngne-docs/tilemap-editor/formats",
+    ],
+  },
   { label: "Engine", pages: ["/ngne-docs/engine/architecture"] },
   { label: "Examples", pages: ["/ngne-docs/examples/first-scene", "/ngne-docs/examples/sprite-on-map"] },
   { label: "API", pages: ["/ngne-docs/engine/api/browser-game", "/ngne-docs/engine/api/frame"] },
@@ -22,6 +32,31 @@ export const LAYOUT_PAGES: readonly SitePage[] = [
   { name: "editor guide", path: "/ngne-docs/layouts/editor-guide" },
   { name: "API entry", path: "/ngne-docs/layouts/api-entry" },
   { name: "interactive example", path: "/ngne-docs/layouts/interactive-example" },
+];
+
+/** Each editor's overview, with the address its "Open app" link leads to. */
+export const EDITOR_OVERVIEWS: readonly (SitePage & { editor: string; app: string })[] = [
+  {
+    name: "Sprite Editor overview",
+    path: "/ngne-docs/sprite-editor/overview",
+    editor: "NGNE Sprite Editor",
+    app: "https://that-webdev-dude.github.io/ngne-sprite-editor/",
+  },
+  {
+    name: "Tilemap Editor overview",
+    path: "/ngne-docs/tilemap-editor/overview",
+    editor: "NGNE Tilemap Editor",
+    app: "https://that-webdev-dude.github.io/ngne-tilemap-editor/",
+  },
+];
+
+/** Every page of the Editors section: the overviews and the pages imported from each editor. */
+export const EDITOR_PAGES: readonly SitePage[] = [
+  ...EDITOR_OVERVIEWS,
+  { name: "Sprite Editor guide", path: "/ngne-docs/sprite-editor/guide" },
+  { name: "Sprite Editor formats", path: "/ngne-docs/sprite-editor/formats" },
+  { name: "Tilemap Editor guide", path: "/ngne-docs/tilemap-editor/guide" },
+  { name: "Tilemap Editor formats", path: "/ngne-docs/tilemap-editor/formats" },
 ];
 
 /** The example pages, each with a WebGPU scene and its static fallback. */

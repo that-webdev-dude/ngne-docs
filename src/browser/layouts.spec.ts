@@ -1,9 +1,9 @@
 import { expect, test, waitForHydration, type Page } from "./environment.ts";
-import { LAYOUT_PAGES } from "./pages.ts";
+import { EDITOR_OVERVIEWS, EDITOR_PAGES, LAYOUT_PAGES } from "./pages.ts";
 
 const pageOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-for (const layout of LAYOUT_PAGES) {
+for (const layout of [...LAYOUT_PAGES, ...EDITOR_PAGES]) {
   test(`${layout.name}: at 375 px the page does not scroll sideways and the navigation collapses`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(layout.path);
@@ -22,6 +22,17 @@ test("the home page names each product's kind and gives each a starting action",
     await expect(page.getByRole("list", { name: `${product} links` }).locator(".button--primary")).toHaveCount(1);
   }
 });
+
+for (const { name, path, editor, app } of EDITOR_OVERVIEWS) {
+  test(`${name}: "Open app" is the page's one primary action and leads to the editor`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1, name: editor })).toBeVisible();
+    const action = page.locator("article .button--primary");
+    await expect(action).toHaveCount(1);
+    await expect(action).toHaveAccessibleName("Open app");
+    await expect(action).toHaveAttribute("href", app);
+  });
+}
 
 test("a code excerpt shows its file, line numbers, a marked line and copy buttons clear of the code", async ({ page }) => {
   await page.goto("/ngne-docs/layouts/tutorial/change-a-setting");

@@ -23,9 +23,9 @@ async function checkLinks(origin: string): Promise<boolean> {
     checkCss: true,
     sitemap: false,
     timeout: 20_000,
-    linksToSkip: async (link) => link.startsWith(PUBLIC_URL) || (!external && !link.startsWith(origin)),
+    linksToSkip: (link) => Promise.resolve(link.startsWith(PUBLIC_URL) || (!external && !link.startsWith(origin))),
     // GitHub adds heading anchors with a script, so anchors on other sites are not checked.
-    fragmentsToSkip: async (_fragment, url) => !url.startsWith(origin),
+    fragmentsToSkip: (_fragment, url) => Promise.resolve(!url.startsWith(origin)),
   });
   const internal = result.links.filter((link) => link.url.startsWith(origin));
   const pages = internal.filter((link) => link.state === LinkState.OK && !/\.\w+$/.test(new URL(link.url).pathname));
@@ -38,7 +38,8 @@ async function checkLinks(origin: string): Promise<boolean> {
   );
   for (const link of broken) {
     const detail = link.failureDetails?.map((item) => (item instanceof Error ? item.message : item.status)).join("; ");
-    console.error(`  BROKEN ${link.status ?? ""} ${link.url}\n    on ${link.parent ?? "(start)"}${detail ? `\n    ${detail}` : ""}`);
+    const cause = detail ? `\n    ${detail}` : "";
+    console.error(`  BROKEN ${link.status ?? ""} ${link.url}\n    on ${link.parent ?? "(start)"}${cause}`);
   }
   return broken.length === 0;
 }
@@ -59,6 +60,9 @@ function checkSearch(): boolean {
   const expectations: { term: string; page: string; where: string; documents: SearchDocument[] }[] = [
     { term: "BrowserGame", page: `${BASE}engine/api/browser-game`, where: "page title", documents: titles },
     { term: "Import and quantize", page: `${BASE}sprite-editor/guide`, where: "heading", documents: headings },
+    { term: "Import a Tiled map", page: `${BASE}tilemap-editor/guide`, where: "heading", documents: headings },
+    { term: "Export folder", page: `${BASE}tilemap-editor/formats`, where: "heading", documents: headings },
+    { term: "Sprite atlas", page: `${BASE}sprite-editor/formats`, where: "heading", documents: headings },
     { term: "fixed-step", page: `${BASE}engine/architecture`, where: "text", documents: contents },
   ];
   let passed = true;

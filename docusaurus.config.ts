@@ -4,6 +4,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
 import { darkCodeTheme, lightCodeTheme } from "./src/config/code-themes.ts";
 import { apiSlug, generate } from "./src/build/generate.ts";
+import { editorSidebar } from "./src/config/editor-sidebar.ts";
 import { loadPins, loadSuite, PINS_PATH, SUITE_PATH } from "./src/build/pins.ts";
 
 // Docusaurus runs from the site folder; it loads this file as CommonJS, without import.meta.
@@ -119,7 +120,9 @@ export default async function createConfig(): Promise<Config> {
           id: product.id,
           path: path.join("docs", product.id),
           routeBasePath: product.id,
-          sidebarPath: product === engine ? "./src/config/engine-sidebars.ts" : "./sidebars.ts",
+          ...(product === engine
+            ? { sidebarPath: "./src/config/engine-sidebars.ts" }
+            : { sidebarPath: "./sidebars.ts", sidebarItemsGenerator: () => editorSidebar(product, editors) }),
         },
       ]),
       // The example pages. Their sidebar is generated from the folder.

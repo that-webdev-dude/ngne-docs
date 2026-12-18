@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -50,6 +50,18 @@ test("every snapshot matches the blob hash the manifest pins", () => {
     const source = productSource(pins, suite, entry.product);
     const content = readFileSync(path.join(snapshotDir(siteDir, source), entry.path));
     assert.equal(gitBlobHash(content), entry.blob, entry.id);
+  }
+});
+
+test("docs/PROVENANCE.md has one row for every file under src/sources, and names the pinned editors", () => {
+  const sources = readdirSync(path.join(siteDir, "src", "sources"), { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => path.relative(siteDir, path.join(entry.parentPath, entry.name)).replaceAll("\\", "/"));
+  const record = readFileSync(path.join(siteDir, "docs", "PROVENANCE.md"), "utf8");
+  const rows = [...record.matchAll(/^\| `(src\/sources\/[^`]+)` \|/gm)].map((match) => match[1]);
+  assert.deepEqual(rows.sort(), sources.sort());
+  for (const { repository, tag, commit } of pins.editors) {
+    assert.ok(record.includes(`| <${repository}> | \`${tag}\` | \`${commit}\` |`), repository);
   }
 });
 

@@ -1,0 +1,46 @@
+---
+title: NGNE Sprite Editor
+description: What NGNE Sprite Editor does, what it exports, which browsers run it, and a link to open the app.
+sidebar_label: Overview
+---
+
+import OpenApp from "@site/src/components/OpenApp";
+import pins from "@site/src/data/pins.json";
+
+# NGNE Sprite Editor
+
+A browser editor for pixel-art sprites and frame animation. It exports a sprite sheet that a game
+built with `@ngne/core` can draw. These pages describe
+version {pins.editors.find((editor) => editor.id === "sprite-editor").release}.
+
+<OpenApp product="sprite-editor" />
+
+## What it does
+
+- Draws and transforms pixels, with layers, frames and animation tags: see the
+  [authoring loop](/sprite-editor/guide#authoring-loop).
+- Turns PNGs into sprites, with fewer colours if you choose: see
+  [Import and quantize](/sprite-editor/guide#import-and-quantize).
+- Keeps [reference images](/sprite-editor/guide#reference-images) beside your work; they are never
+  exported.
+- Saves each project on your device as a `.ngsprite` file.
+
+## What it exports
+
+- A PNG sheet with its frames and animations in an `.atlas.json` file, from one sprite or, as a
+  [combined atlas](/sprite-editor/guide#combined-atlas), from several.
+- Optionally, a TypeScript module that draws the frames in an NGNE game, and a configuration for
+  the `ngne-preview` tool.
+- Single frames and sheets as PNG, a PNG sequence, and GIF.
+
+The guide lists [every file and option](/sprite-editor/guide#export), and shows how to
+[use the bundle in an NGNE game](/sprite-editor/guide#use-the-bundle-in-an-ngne-game).
+[File formats](/sprite-editor/formats) specifies `.ngsprite` and the atlas.
+
+## Browser requirements
+
+- The current stable Chrome or Edge on a desktop computer, with WebGPU and hardware acceleration
+  on. Other browsers are unverified.
+- A window of at least 1280 × 720 CSS pixels.
+
+The app can be installed from the browser and then works offline.

@@ -1,0 +1,45 @@
+---
+title: NGNE Tilemap Editor
+description: What NGNE Tilemap Editor does, what it exports, which browsers run it, and a link to open the app.
+sidebar_label: Overview
+---
+
+import OpenApp from "@site/src/components/OpenApp";
+import pins from "@site/src/data/pins.json";
+
+# NGNE Tilemap Editor
+
+A browser editor for orthogonal tile maps. It exports a folder that a game built with `@ngne/core`
+loads without any editor code. These pages describe
+version {pins.editors.find((editor) => editor.id === "tilemap-editor").release}.
+
+<OpenApp product="tilemap-editor" />
+
+## What it does
+
+- Builds [tilesets](/tilemap-editor/guide#tilesets) from grid PNGs, NGNE Sprite Editor projects
+  and sprite atlases, with collision, animation and properties for each tile.
+- Paints tile layers with stamps, fills and [terrain brushes](/tilemap-editor/guide#terrain).
+- Places [markers](/tilemap-editor/guide#markers) for spawns, zones and paths.
+- Imports [Tiled maps](/tilemap-editor/guide#import-a-tiled-map), with a report of what changed.
+- Saves each project, with all its maps and tilesets, on your device as an `.ngtilemap` file.
+
+## What it exports
+
+One folder for the whole project, which holds:
+
+- a `.tilemap.json` file for each map;
+- a PNG and an `.atlas.json` file for each tileset, and the PNG of each image layer;
+- `ngne-tilemap.ts`, the generated TypeScript module that loads and draws the maps.
+
+The guide describes [the export](/tilemap-editor/guide#export) and how to
+[use `ngne-tilemap.ts` in a game](/tilemap-editor/guide#use-ngne-tilemapts-in-a-game).
+[File formats](/tilemap-editor/formats) specifies `.ngtilemap` and every exported file.
+
+## Browser requirements
+
+- The current stable Chrome or Edge on a desktop computer, with WebGPU and hardware acceleration
+  on. Other browsers are unverified.
+- A window of at least 1280 × 720 CSS pixels.
+
+The app can be installed from the browser and then works offline.

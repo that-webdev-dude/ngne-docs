@@ -58,6 +58,30 @@
       "path": "docs/GUIDE.md",
       "blob": "f99bbb9705536e8a0c904d823344f8230894e98e",
       "slug": "/guide"
+    },
+    {
+      "id": "sprite-editor-formats",
+      "product": "sprite-editor",
+      "from": "snapshot",
+      "path": "docs/FORMAT.md",
+      "blob": "78ed76eb5439d8db1d352cf8c057c51985be2f14",
+      "slug": "/formats"
+    },
+    {
+      "id": "tilemap-editor-guide",
+      "product": "tilemap-editor",
+      "from": "snapshot",
+      "path": "docs/GUIDE.md",
+      "blob": "065e31ed8e42087508f177e6d1e26c207e9f8c25",
+      "slug": "/guide"
+    },
+    {
+      "id": "tilemap-editor-formats",
+      "product": "tilemap-editor",
+      "from": "snapshot",
+      "path": "docs/FORMAT.md",
+      "blob": "7d105772597b42c64b92c0763be9c3145cfbc321",
+      "slug": "/formats"
     }
   ],
   "exports": [

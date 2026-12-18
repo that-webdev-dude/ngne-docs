@@ -4,6 +4,7 @@ import { expect, test } from "./environment.ts";
 const cases = [
   { query: "BrowserGame", page: "/ngne-docs/engine/api/browser-game", title: "BrowserGame" },
   { query: "Import and quantize", page: "/ngne-docs/sprite-editor/guide", title: "User guide" },
+  { query: "Import a Tiled map", page: "/ngne-docs/tilemap-editor/guide", title: "User guide" },
   { query: "fixed-step", page: "/ngne-docs/engine/architecture", title: "Engine Architecture" },
 ];
 
@@ -44,11 +45,12 @@ test("tabbing past the search box while its index loads leaves focus where it we
   await expect(box).not.toBeFocused();
   const focused = await page.evaluate(() => document.activeElement?.outerHTML);
 
-  const loaded = page.waitForResponse(/search-index.*\.json/);
+  // Once the index has loaded, the plugin makes the box a combobox and, in the same step, calls its
+  // focus(). So when the role is there, the late focus() call has been made.
+  const ready = page.getByRole("combobox", { name: "Search" });
+  await expect(ready).toHaveCount(0);
   release();
-  await loaded;
-  // Give the search bar time to read the index and act on it.
-  await page.waitForTimeout(500);
+  await expect(ready).toHaveCount(1);
   await expect(box).not.toBeFocused();
   expect(await page.evaluate(() => document.activeElement?.outerHTML)).toBe(focused);
 
