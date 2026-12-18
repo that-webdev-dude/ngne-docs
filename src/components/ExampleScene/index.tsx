@@ -20,7 +20,7 @@ export interface ExampleSceneProps {
   /** `id` of the section heading. */
   headingId: string;
   /** Starts the scene on the canvas; load the example with a dynamic `import()` in here. */
-  start(canvas: HTMLCanvasElement, diagnostic: (error: unknown) => void): Promise<RunningScene>;
+  start(canvas: HTMLCanvasElement, diagnostic: (report: unknown) => void): Promise<RunningScene>;
   /** Accessible name of the canvas: what it shows and how to use it. */
   canvasLabel: string;
   /** Status text while the scene runs. */
@@ -38,10 +38,20 @@ const STATUS: Record<Exclude<State, "running">, string> = {
   error: "The scene could not start. The message below says why.",
 };
 
+/** An `Error`, or a WebGPU `GPUError`, which has a message but is not an `Error`. */
+function hasMessage(report: unknown): report is { message: unknown } {
+  return typeof report === "object" && report !== null && "message" in report;
+}
+
+/** The engine also reports notices that are not errors, such as `{ type: "overload", droppedTicks }`. */
+function isNotice(report: unknown): boolean {
+  return typeof report === "object" && report !== null && !hasMessage(report);
+}
+
 function describe(error: unknown): string {
   if (error instanceof AggregateError) return [error.message, ...error.errors.map(describe)].join("\n");
   if (error instanceof Error) return error.message + (error.cause ? `\n${describe(error.cause)}` : "");
-  return String(error);
+  return String(hasMessage(error) ? error.message : error);
 }
 
 async function webgpuAvailable(): Promise<boolean> {
@@ -59,13 +69,19 @@ export default function ExampleScene({ headingId, start, canvasLabel, running, f
   const app = useRef<RunningScene | undefined>(undefined);
   const mounted = useRef(true);
   const [state, setState] = useState<State>("checking");
-  const [message, setMessage] = useState("");
+  const [messages, setMessages] = useState<readonly string[]>([]);
   const fallbackSrc = useBaseUrl(fallback.src);
 
   const change = useCallback((next: State) => {
     if (!mounted.current) return;
     setState(next);
     announce(next);
+  }, []);
+
+  /** Adds an error to the alert, below those already shown; one that is shown already is not repeated. */
+  const showError = useCallback((error: unknown) => {
+    const message = describe(error);
+    setMessages((shown) => (shown.includes(message) ? shown : [...shown, message]));
   }, []);
 
   const release = useCallback(async () => {
@@ -88,14 +104,16 @@ export default function ExampleScene({ headingId, start, canvasLabel, running, f
 
   const run = useCallback(async () => {
     if (!canvas.current) return;
-    setMessage("");
+    setMessages([]);
     change("starting");
     if (!(await webgpuAvailable())) {
       change("unavailable");
       return;
     }
     try {
-      app.current = await start(canvas.current, (error) => setMessage(describe(error)));
+      app.current = await start(canvas.current, (report) => {
+        if (!isNotice(report)) showError(report);
+      });
       if (!mounted.current) {
         await release();
         return;
@@ -103,10 +121,10 @@ export default function ExampleScene({ headingId, start, canvasLabel, running, f
       change("running");
       canvas.current.focus();
     } catch (error) {
-      setMessage(describe(error));
+      showError(error);
       change("error");
     }
-  }, [change, release, start]);
+  }, [change, release, showError, start]);
 
   const stop = useCallback(async () => {
     change("stopping");
@@ -153,8 +171,8 @@ export default function ExampleScene({ headingId, start, canvasLabel, running, f
           <p role="status">{status}</p>
         </>
       )}
-      <pre role="alert" className={message ? styles.alert : styles.empty}>
-        {message}
+      <pre role="alert" className={messages.length > 0 ? styles.alert : styles.empty}>
+        {messages.join("\n")}
       </pre>
     </section>
   );

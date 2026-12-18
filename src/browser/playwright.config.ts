@@ -33,7 +33,7 @@ export default defineConfig({
   projects: [
     {
       name: "webgpu",
-      testMatch: ["scene.spec.ts", "sprite-on-map.spec.ts", "search.spec.ts", "accessibility-scene.spec.ts"],
+      testMatch: ["scene.spec.ts", "scene-alert.spec.ts", "sprite-on-map.spec.ts", "search.spec.ts", "accessibility-scene.spec.ts"],
       use: { headless: false },
     },
     {
