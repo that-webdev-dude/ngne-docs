@@ -1,0 +1,227 @@
+---
+title: Is NGNE right for me?
+description: What NGNE is for, what each part provides, what you need, and what is limited or unverified, before you install anything.
+sidebar_position: 1
+pagination_prev: null
+pagination_next: null
+---
+
+import PinnedSource from "@site/src/components/PinnedSource";
+import Screenshot from "@site/src/components/Screenshot";
+import pins from "@site/src/data/pins.json";
+
+export const release = (id) => pins.editors.find((editor) => editor.id === id).release;
+
+# Is NGNE right for me?
+
+`@ngne/core` is a <PinnedSource product="engine" path="README.md">TypeScript engine for retro 2D
+games</PinnedSource> that draws with WebGPU. Two browser editors make files for it:
+[NGNE Sprite Editor](/sprite-editor/overview) for pixel-art sprites and animation, and
+[NGNE Tilemap Editor](/tilemap-editor/overview) for tile maps.
+
+:::warning[Experimental]
+
+The engine is at `0.x`: <PinnedSource product="engine" path="README.md#status-and-platform-support">its
+APIs and behaviour may change between releases</PinnedSource>.
+
+:::
+
+**It may suit you if** you want to write a retro 2D game in TypeScript, and to
+<PinnedSource product="engine" path="README.md#engine-capabilities">own the game logic
+yourself</PinnedSource>, movement and collision included.
+
+**Look elsewhere if** you need any of these:
+
+- a game that runs without WebGPU: the engine has
+  <PinnedSource product="engine" path="docs/guide.md#your-first-scene">no fallback renderer</PinnedSource>;
+- <PinnedSource product="engine" path="README.md#status-and-platform-support">a stable
+  API</PinnedSource>;
+- [networking, save and restore, local multiplayer, or a built-in collision or tilemap
+  system](/engine/architecture#out-of-scope) from the engine;
+- <PinnedSource product="tilemap-editor" path="docs/BRIEF.md#4-feature-scope">isometric, hexagonal or
+  infinite maps</PinnedSource> from the Tilemap Editor.
+
+<Screenshot
+  src="/img/sprite-on-map-fallback.png"
+  width={640}
+  height={360}
+  alt="A grass map crossed by a dirt path, with a small magenta figure standing on the path."
+  caption="Placeholder art: a sprite and a map, one exported from each editor, drawn in one @ngne/core scene."
+/>
+
+Run it on the [Sprite on a map](/examples/sprite-on-map) page.
+
+## Who provides what
+
+| Part of a game | Provided by | You supply |
+| --- | --- | --- |
+| Fixed-step simulation, scenes, entities and components | <PinnedSource product="engine" path="README.md#engine-capabilities">Engine</PinnedSource> | Scene code, data and rules |
+| Drawing sprites, cameras | <PinnedSource product="engine" path="README.md#engine-capabilities">Engine</PinnedSource> | Images, and what to draw in each frame |
+| Loading images, reading input, playing audio | <PinnedSource product="engine" path="README.md#engine-capabilities">Engine</PinnedSource> | Files, controls and when sounds play |
+| Sprites and frame animation | [Sprite Editor](/sprite-editor/guide#authoring-loop) | Artwork, frame timing and export choices |
+| Tile maps, with collision shapes and markers | [Tilemap Editor](/tilemap-editor/guide) | Tilesets, layout and properties |
+| Loading and drawing an exported map | [`ngne-tilemap.ts`](/tilemap-editor/guide#use-ngne-tilemapts-in-a-game), written by the Tilemap Editor | The scene that calls it |
+| Application setup, movement, collision response, progression | <PinnedSource product="engine" path="README.md#engine-capabilities">Your game</PinnedSource> | All of it |
+| Saving progress to storage | [Your game](/engine/architecture#committed-game-state) | All of it |
+
+## What you need
+
+### To read these docs
+
+A web browser. The example scenes also need WebGPU; without it, [an image of the
+scene](/examples/sprite-on-map) is shown instead.
+
+### To use an editor
+
+Nothing to install: each editor opens in the browser. Both state the same requirements
+(<PinnedSource product="sprite-editor" path="README.md#requirements">Sprite Editor</PinnedSource>,
+<PinnedSource product="tilemap-editor" path="README.md#requirements">Tilemap Editor</PinnedSource>):
+
+- the current stable Chrome or Edge on a desktop computer, with WebGPU and hardware acceleration on;
+- a window of at least 1280 × 720 CSS pixels.
+
+The drawing area needs a pointer and cannot be used with a screen reader; the rest of each editor
+works by keyboard and screen reader
+(<PinnedSource product="sprite-editor" path="README.md#accessibility">Sprite Editor</PinnedSource>,
+<PinnedSource product="tilemap-editor" path="README.md#accessibility">Tilemap Editor</PinnedSource>).
+
+### To build a game
+
+- <PinnedSource product="engine" path="README.md#install">Node.js 24 or newer</PinnedSource>, to
+  install the package and run its tools.
+- A browser application in TypeScript. The engine comes as
+  <PinnedSource product="engine" path="README.md#engine-capabilities">an ES module with type
+  declarations</PinnedSource>, and its guide gives
+  <PinnedSource product="engine" path="docs/guide.md#configure-your-application">settings for
+  Vite</PinnedSource>.
+- A browser with WebGPU and hardware acceleration, and a page served
+  <PinnedSource product="engine" path="README.md#status-and-platform-support">over HTTPS or from
+  localhost</PinnedSource>.
+
+To put the game online, see [What does a finished game need for
+distribution?](#what-does-a-finished-game-need-for-distribution)
+
+## Common questions
+
+### Does each editor work on its own?
+
+Yes. Each is a separate app with its own project files, and neither needs files from the other:
+
+- the Sprite Editor also exports [plain image files](/sprite-editor/guide#export): PNG, a PNG sequence
+  and GIF;
+- the Tilemap Editor builds tilesets from [grid PNGs](/tilemap-editor/guide#tilesets). Its export is [made for an NGNE game](/tilemap-editor/guide#use-ngne-tilemapts-in-a-game).
+
+Both editors' file formats ([sprite](/sprite-editor/formats), [tilemap](/tilemap-editor/formats))
+are specified so that other programs can read and write them. The editors' documentation names no
+other game engine tested with their exports.
+
+### Can I use existing art or another pipeline?
+
+- **PNG art:** the Sprite Editor [imports single images and
+  grids](/sprite-editor/guide#import-and-quantize); the Tilemap Editor [imports grid
+  tilesets](/tilemap-editor/guide#tilesets).
+- **Aseprite files:** the Sprite Editor
+  <PinnedSource product="sprite-editor" path="docs/SPEC.md#23-aseprite-parity-matrix">does not import
+  `.aseprite`</PinnedSource>.
+- **Tiled maps:** the Tilemap Editor [imports orthogonal
+  maps](/tilemap-editor/guide#import-a-tiled-map) and reports what it dropped or changed.
+- **No editor:** the engine draws
+  <PinnedSource product="engine" path="docs/guide.md#image-sprites">images loaded from a
+  URL</PinnedSource>. It has
+  <PinnedSource product="engine" path="docs/contracts/browser-and-presentation.md#referenced-consumer-content">no
+  format parser</PinnedSource>, so your game reads and checks any other data itself. The engine's
+  documentation does not list the image formats it accepts; its examples use PNG.
+
+### Which files does each editor export?
+
+| Editor | Files for a game | Other exports |
+| --- | --- | --- |
+| [Sprite Editor](/sprite-editor/guide#export) | `<name>.png`, `<name>.atlas.json`; optionally `<name>.sprites.ts`, `<name>.preview.config.mjs` and `<name>.aseprite.json` | Current frame or sheet as PNG, PNG sequence, GIF |
+| [Tilemap Editor](/tilemap-editor/guide#export) | `<map>.tilemap.json` for each map; `<tileset>.png` and `<tileset>.atlas.json` for each tileset; the PNG of each layer image; `ngne-tilemap.ts`; `ngne-tilemap.export.json` | None listed |
+
+### What does a finished game need for distribution?
+
+- **Files:** your built game and its assets. The engine's shader is
+  <PinnedSource product="engine" path="docs/guide.md#configure-your-application">inside its
+  JavaScript</PinnedSource>, so it adds no separate file to copy.
+- **Hosting:** <PinnedSource product="engine" path="README.md#status-and-platform-support">HTTPS</PinnedSource>.
+  If the game sits in a subfolder, the guide says
+  <PinnedSource product="engine" path="docs/guide.md#configure-your-application">how to write asset
+  URLs</PinnedSource> so that they still resolve.
+- **Players:** a browser with WebGPU and hardware acceleration, and
+  <PinnedSource product="engine" path="README.md#status-and-platform-support">a user gesture,
+  such as a click, before audio plays</PinnedSource>.
+- **Notices:** the <PinnedSource product="engine" path="LICENSE">engine's MIT licence</PinnedSource>
+  asks you to include its copyright and licence text with copies of it. The code modules the editors
+  export ask for no notice: see [What you may reuse](#what-you-may-reuse).
+
+The engine's documentation does not cover choosing a host, or packaging a game as a desktop app, a
+mobile app or a store release.
+
+## Versions and stability
+
+These docs describe exact versions:
+
+| Product | Version | `@ngne/core` versions its export supports |
+| --- | --- | --- |
+| `@ngne/core` | <PinnedSource product="engine" path="README.md#install">{pins.engine.version}</PinnedSource> | Not applicable |
+| NGNE Sprite Editor | <PinnedSource product="sprite-editor" path="CHANGELOG.md">{release("sprite-editor")}</PinnedSource> | [0.3.0 or 0.4.0](/sprite-editor/guide#use-the-bundle-in-an-ngne-game) |
+| NGNE Tilemap Editor | <PinnedSource product="tilemap-editor" path="CHANGELOG.md">{release("tilemap-editor")}</PinnedSource> | [0.4.0 and 0.5.0](/tilemap-editor/guide#use-ngne-tilemapts-in-a-game) |
+
+**The Sprite Editor does not state support for `@ngne/core` 0.5.0 yet.** Checking it is tracked in
+[ngne-sprite-editor#35](https://github.com/that-webdev-dude/ngne-sprite-editor/issues/35).
+
+- **Engine:** <PinnedSource product="engine" path="README.md#install">pin an exact version, commit
+  your lockfile</PinnedSource> and review the changes before you upgrade.
+- **Editor file formats:** frozen since each editor's release 1.0.0
+  ([sprite](/sprite-editor/formats), [tilemap](/tilemap-editor/formats)). Any change gets a new version
+  number and a migration.
+
+## Supported and unverified environments
+
+### Supported or validated
+
+- **Both editors:** the current stable Chrome or Edge on a desktop computer, as listed
+  [above](#to-use-an-editor).
+- **Engine:** its README records
+  <PinnedSource product="engine" path="README.md#status-and-platform-support">one validation on
+  physical devices</PinnedSource>, and says that it does not establish acceptance for later releases:
+
+| Date | Engine revision | Browser and system | Graphics | Input |
+| --- | --- | --- | --- | --- |
+| 2026-09-18 | `5d0a824` | Chrome 152 on Windows 11 | Intel UHD (`gen-12lp`) or NVIDIA RTX 4060 Laptop | Keyboard and mouse |
+
+### Unverified
+
+- **Engine:** <PinnedSource product="engine" path="README.md#status-and-platform-support">other
+  browsers, operating systems and GPUs, and physical touch and gamepad input</PinnedSource>.
+- **Engine {pins.engine.version} itself:** the README records no device validation of this release, only the earlier
+  revision above.
+- **Both editors:** any other browser
+  (<PinnedSource product="sprite-editor" path="README.md#requirements">Sprite Editor</PinnedSource>,
+  <PinnedSource product="tilemap-editor" path="README.md#requirements">Tilemap Editor</PinnedSource>).
+- **Sprite Editor exports with `@ngne/core` 0.5.0:** [not stated yet](#versions-and-stability).
+
+## Limits
+
+- **Engine:** [what it does not provide](/engine/architecture#out-of-scope).
+- **Sprite Editor:** a canvas is [1 to 1024 pixels per side](/sprite-editor/guide#authoring-loop), and
+  an exported atlas [at most 8192](/sprite-editor/guide#export). The formats page lists every limit of
+  [a project](/sprite-editor/formats#18-limits) and [an atlas](/sprite-editor/formats#26-limits).
+- **Tilemap Editor:** maps are [tested up to 65,536 cells per layer, 16 layers and 2,000
+  markers](/tilemap-editor/guide#limits). Larger maps open with a warning. Tiles are 1 to 256 pixels
+  per side.
+
+## What you may reuse
+
+- **The products:** the <PinnedSource product="engine" path="LICENSE">engine</PinnedSource>, the
+  <PinnedSource product="sprite-editor" path="LICENSE">Sprite Editor</PinnedSource> and the
+  <PinnedSource product="tilemap-editor" path="LICENSE">Tilemap Editor</PinnedSource> are under the MIT
+  licence. The editors include third-party code, listed in their notices
+  (<PinnedSource product="sprite-editor" path="THIRD_PARTY_NOTICES.md">Sprite Editor</PinnedSource>,
+  <PinnedSource product="tilemap-editor" path="THIRD_PARTY_NOTICES.md">Tilemap Editor</PinnedSource>).
+- **Code the editors export:** the Sprite Editor's modules are under
+  [0BSD](/sprite-editor/guide#export) and `ngne-tilemap.ts` is under
+  [MIT-0](/tilemap-editor/guide#use-ngne-tilemapts-in-a-game). Neither asks for a notice.
+- **This site:** its text, code and sample art each have their own terms, in [Reuse terms in
+  full](https://github.com/that-webdev-dude/ngne-docs/blob/main/README.md#licence).

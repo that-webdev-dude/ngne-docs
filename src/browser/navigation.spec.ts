@@ -15,10 +15,11 @@ async function open(page: Page, path: string): Promise<void> {
   await waitForHydration(page);
 }
 
-test("the navigation bar shows the sections in order, with no section that has no page", async ({ page }) => {
+test("the navigation bar shows all five sections in order", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await open(page, "/ngne-docs/");
-  // The whole list, in order: Get started is absent until it has a page.
+  // The whole list, in order.
+  expect(LABELS).toEqual(["Get started", "Editors", "Engine", "Examples", "API"]);
   await expect(topLinks(page)).toHaveText(LABELS);
   for (const link of await topLinks(page).all()) await expect(link).toBeVisible();
 });

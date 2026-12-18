@@ -8,6 +8,7 @@ export interface SitePage {
 
 /** The navigation sections in their fixed order, each with its pages; the section link opens the first. */
 export const SECTIONS: readonly { label: string; pages: readonly string[] }[] = [
+  { label: "Get started", pages: ["/ngne-docs/get-started/is-ngne-right-for-me"] },
   {
     label: "Editors",
     pages: [
@@ -32,6 +33,11 @@ export const LAYOUT_PAGES: readonly SitePage[] = [
   { name: "editor guide", path: "/ngne-docs/layouts/editor-guide" },
   { name: "API entry", path: "/ngne-docs/layouts/api-entry" },
   { name: "interactive example", path: "/ngne-docs/layouts/interactive-example" },
+];
+
+/** Every page of the Get started section. */
+export const GET_STARTED_PAGES: readonly SitePage[] = [
+  { name: "Is NGNE right for me?", path: "/ngne-docs/get-started/is-ngne-right-for-me" },
 ];
 
 /** Each editor's overview, with the address its "Open app" link leads to. */

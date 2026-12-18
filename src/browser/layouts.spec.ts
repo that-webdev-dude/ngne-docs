@@ -1,9 +1,9 @@
 import { expect, test, waitForHydration, type Page } from "./environment.ts";
-import { EDITOR_OVERVIEWS, EDITOR_PAGES, LAYOUT_PAGES } from "./pages.ts";
+import { EDITOR_OVERVIEWS, EDITOR_PAGES, GET_STARTED_PAGES, LAYOUT_PAGES } from "./pages.ts";
 
 const pageOverflow = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-for (const layout of [...LAYOUT_PAGES, ...EDITOR_PAGES]) {
+for (const layout of [...LAYOUT_PAGES, ...GET_STARTED_PAGES, ...EDITOR_PAGES]) {
   test(`${layout.name}: at 375 px the page does not scroll sideways and the navigation collapses`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(layout.path);

@@ -68,9 +68,10 @@ export default async function createConfig(): Promise<Config> {
   if (!engine || editors.length === 0) throw new Error(`${SUITE_PATH} needs a route for the engine and for an editor`);
 
   // The sections of the top navigation, in their fixed order: Get started, Editors, Engine,
-  // Examples, API. A section is listed here once it has a page; Get started has none yet. Each
-  // link opens the section's first page and is marked as current on every page of the section.
+  // Examples, API. Each link opens the section's first page and is marked as current on every page
+  // of the section.
   const sections = [
+    { label: "Get started", to: "/get-started/is-ngne-right-for-me", activeBaseRegex: `^${BASE_URL}get-started/` },
     { label: "Editors", to: editors[0].route!, activeBaseRegex: `^${BASE_URL}(${editors.map(({ id }) => id).join("|")})/` },
     { label: "Engine", to: engine.route!, activeBaseRegex: `^${BASE_URL}${engine.id}/(?!api/)` },
     { label: "Examples", to: "/examples/first-scene", activeBaseRegex: `^${BASE_URL}examples/` },
@@ -80,6 +81,9 @@ export default async function createConfig(): Promise<Config> {
       activeBaseRegex: `^${BASE_URL}${pins.api.product}/api/`,
     },
   ];
+
+  // The docs folders that search covers: each is served under its own name.
+  const searchable = ["get-started", ...documented.map((product) => product.id), "examples"];
 
   return {
     title: "NGNE Docs",
@@ -125,7 +129,8 @@ export default async function createConfig(): Promise<Config> {
             : { sidebarPath: "./sidebars.ts", sidebarItemsGenerator: () => editorSidebar(product, editors) }),
         },
       ]),
-      // The example pages. Their sidebar is generated from the folder.
+      // The Get started pages and the example pages. Each sidebar is generated from the folder.
+      ["@docusaurus/plugin-content-docs", { id: "get-started", path: path.join("docs", "get-started"), routeBasePath: "get-started" }],
       ["@docusaurus/plugin-content-docs", { id: "examples", path: path.join("docs", "examples"), routeBasePath: "examples" }],
       // One sample of each page layout, with placeholder content. Its sidebar is generated from
       // the folder. It is left out of search.
@@ -220,8 +225,8 @@ export default async function createConfig(): Promise<Config> {
           language: ["en"],
           indexBlog: false,
           indexPages: true,
-          docsRouteBasePath: [...documented.map((product) => product.id), "examples"],
-          docsDir: [...documented.map((product) => product.id), "examples"].map((dir) => path.join("docs", dir)),
+          docsRouteBasePath: searchable,
+          docsDir: searchable.map((dir) => path.join("docs", dir)),
           docsPluginIdForPreferredVersion: pins.engine.id,
           highlightSearchTermsOnTargetPage: false,
           ignoreFiles: [/^layouts(\/|$)/],
