@@ -42,9 +42,29 @@ export interface ExportPin {
   release: string;
   /** The data format of the export, as its JSON files name it. */
   format: { name: string; version: number };
-  /** The `@ngne/core` version the example compiles and draws it against. */
+  /** The `@ngne/core` version it is compiled against, and drawn with where an example uses it. */
   engine: string;
   /** Folder of the export, relative to the site. */
+  dir: string;
+  /** Every file in the folder, with its Git blob hash. */
+  files: Record<string, string>;
+}
+
+/**
+ * A grid tileset drawn in an editor: its project file and the plain PNG exported from it. Not an
+ * editor bundle, so it has no atlas, data format or engine version.
+ */
+export interface TilesetPin {
+  id: string;
+  /** The `editors` entry of the editor that wrote it. */
+  editor: string;
+  /** The editor release that wrote it. */
+  release: string;
+  /** The PNG to import, one of `files`. */
+  image: string;
+  /** Its grid, in pixels without margin or spacing, and how many tiles that gives. */
+  grid: { tileWidth: number; tileHeight: number; tiles: number };
+  /** Folder of the tileset, relative to the site. */
   dir: string;
   /** Every file in the folder, with its Git blob hash. */
   files: Record<string, string>;
@@ -55,6 +75,7 @@ export interface Pins {
   editors: EditorPin[];
   imports: ImportPin[];
   exports: ExportPin[];
+  tilesets: TilesetPin[];
   api: { product: string; entry: string; inventory: string; symbols: string[] };
 }
 
@@ -141,34 +162,54 @@ export function checkInstalledEngine(siteDir: string, pins: Pins): string {
   return packageDir;
 }
 
+/** Lists how a pin's editor and release differ from the pinned editors. */
+function releaseProblems(pins: Pins, pin: ExportPin | TilesetPin): string[] {
+  const editor = pins.editors.find((entry) => entry.id === pin.editor);
+  if (!editor) return [`${pin.id}: no editor "${pin.editor}" in ${PINS_PATH}`];
+  return editor.release === pin.release ? [] : [`${pin.id}: release ${pin.release}, editor pin ${editor.release}`];
+}
+
+/** Lists how an export's format and engine version differ from the pinned ones. */
+function formatProblems(pins: Pins, pin: ExportPin): string[] {
+  const problems: string[] = [];
+  const editor = pins.editors.find((entry) => entry.id === pin.editor);
+  if (editor) {
+    const pinned = editor.formats.some(({ name, version }) => name === pin.format.name && version === pin.format.version);
+    if (!pinned) problems.push(`${pin.id}: format ${pin.format.name} ${pin.format.version} is not pinned for ${editor.id}`);
+  }
+  if (pin.engine !== pins.engine.version) problems.push(`${pin.id}: engine ${pin.engine}, engine pin ${pins.engine.version}`);
+  return problems;
+}
+
+/** Reads a pin's folder: the content of each pinned file, and every file added, missing or changed. */
+function readPinnedFolder(siteDir: string, pin: ExportPin | TilesetPin): { contents: Map<string, Buffer>; problems: string[] } {
+  const dir = path.join(siteDir, pin.dir);
+  const present = readdirSync(dir);
+  const contents = new Map<string, Buffer>();
+  const problems = present.filter((name) => !(name in pin.files)).map((name) => `${pin.dir}/${name}: not in the pin`);
+  for (const [file, blob] of Object.entries(pin.files)) {
+    if (!present.includes(file)) {
+      problems.push(`${pin.dir}/${file}: missing`);
+      continue;
+    }
+    const content = readFileSync(path.join(dir, file));
+    contents.set(file, content);
+    if (gitBlobHash(content) !== blob) problems.push(`${pin.dir}/${file}: changed since export`);
+  }
+  return { contents, problems };
+}
+
 /**
  * Lists every way a sample export differs from its pin: an editor release, format or engine
  * version other than the pinned ones, a file added, missing or changed, or a JSON file of the
  * export's format at another version. Empty when the export is exactly as pinned.
  */
 export function exportProblems(siteDir: string, pins: Pins, pin: ExportPin): string[] {
-  const problems: string[] = [];
+  const folder = readPinnedFolder(siteDir, pin);
+  const problems = [...releaseProblems(pins, pin), ...formatProblems(pins, pin), ...folder.problems];
   const editor = pins.editors.find((entry) => entry.id === pin.editor);
-  if (!editor) problems.push(`${pin.id}: no editor "${pin.editor}" in ${PINS_PATH}`);
-  else {
-    if (editor.release !== pin.release) problems.push(`${pin.id}: release ${pin.release}, editor pin ${editor.release}`);
-    const pinned = editor.formats.some(({ name, version }) => name === pin.format.name && version === pin.format.version);
-    if (!pinned) problems.push(`${pin.id}: format ${pin.format.name} ${pin.format.version} is not pinned for ${editor.id}`);
-  }
-  if (pin.engine !== pins.engine.version) problems.push(`${pin.id}: engine ${pin.engine}, engine pin ${pins.engine.version}`);
-
-  const dir = path.join(siteDir, pin.dir);
-  const present = readdirSync(dir).sort();
-  const expected = Object.keys(pin.files).sort();
-  for (const file of present.filter((name) => !expected.includes(name))) problems.push(`${pin.dir}/${file}: not in the pin`);
   let formatFiles = 0;
-  for (const file of expected) {
-    if (!present.includes(file)) {
-      problems.push(`${pin.dir}/${file}: missing`);
-      continue;
-    }
-    const content = readFileSync(path.join(dir, file));
-    if (gitBlobHash(content) !== pin.files[file]) problems.push(`${pin.dir}/${file}: changed since export`);
+  for (const [file, content] of folder.contents) {
     if (!file.endsWith(".json")) continue;
     const data = JSON.parse(content.toString("utf8")) as { format?: unknown; version?: unknown; generator?: unknown };
     if (editor && data.generator !== undefined) {
@@ -180,5 +221,26 @@ export function exportProblems(siteDir: string, pins: Pins, pin: ExportPin): str
     if (data.version !== pin.format.version) problems.push(`${pin.dir}/${file}: ${pin.format.name} version ${String(data.version)}`);
   }
   if (formatFiles === 0) problems.push(`${pin.id}: no ${pin.format.name} file in ${pin.dir}`);
+  return problems;
+}
+
+/**
+ * Lists every way a sample tileset differs from its pin: another editor release, a file added,
+ * missing or changed, or a PNG that is not a whole grid of the pinned tiles. Empty when the
+ * tileset is exactly as pinned.
+ */
+export function tilesetProblems(siteDir: string, pins: Pins, pin: TilesetPin): string[] {
+  const { contents, problems } = readPinnedFolder(siteDir, pin);
+  problems.unshift(...releaseProblems(pins, pin));
+  if (!(pin.image in pin.files)) problems.push(`${pin.id}: no PNG "${pin.image}" in the pin`);
+  const image = contents.get(pin.image);
+  if (!image) return problems;
+  // A PNG starts with its 8-byte signature and the IHDR chunk, whose data opens with the size.
+  const [width, height] = [image.readUInt32BE(16), image.readUInt32BE(20)];
+  const { tileWidth, tileHeight, tiles } = pin.grid;
+  const whole = width % tileWidth === 0 && height % tileHeight === 0;
+  if (!whole || (width / tileWidth) * (height / tileHeight) !== tiles) {
+    problems.push(`${pin.dir}/${pin.image}: ${width}×${height} is not a grid of ${tiles} tiles of ${tileWidth}×${tileHeight}`);
+  }
   return problems;
 }

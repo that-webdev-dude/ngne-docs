@@ -96,6 +96,26 @@ modules against the pinned `@ngne/core`. The generated modules state their own l
 first lines. The art is a placeholder. The browser check finds the map and the sprite by their
 colours: grass `#3A8F3A` and path `#8B5A2B` on the map, magenta `#FF00FF` on the sprite.
 
+### Sample art
+
+[`examples/sample-art/`](examples/sample-art/) holds the site's own sample art, drawn by hand in
+the suite's editors, with its editable project files. The terms are
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), stated with the details in
+[its README](examples/sample-art/README.md):
+
+- `hero/`: the NGNE Sprite Editor bundle of the character `hero`, with `hero.ngsprite`;
+- `tileset/`: the grid tileset as a plain PNG to download, with `tileset.ngsprite`. Its tiles are
+  16×16 pixels;
+- `map/`: the NGNE Tilemap Editor export folder of the map `shrine`, with `shrine.ngtilemap`.
+
+**Never edit these files by hand** either: change the project in its editor, export it again and
+record the new hashes. `pins.json` pins the character and the map under `exports`, like the
+placeholders. The tileset is not an editor bundle, so it has its own entry under `tilesets`, with
+the editor release, the tile size and the hash of both files. `npm test` fails if a file in
+`examples/sample-art/` is changed, added or missing, or if the tileset PNG is not a whole grid of
+that tile size. The type check compiles the generated modules against the pinned `@ngne/core`. No
+page uses this art yet.
+
 ## Contributing
 
 Every change follows the numbered rules in [RULES.md](RULES.md).
@@ -109,7 +129,7 @@ Each part of the site has its own reuse terms:
 | Text written for the site | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Pages imported or generated from a product's documentation | That product's own licence, MIT: [`@ngne/core`](https://github.com/that-webdev-dude/ngne/blob/main/LICENSE), [NGNE Sprite Editor](https://github.com/that-webdev-dude/ngne-sprite-editor/blob/main/LICENSE), [NGNE Tilemap Editor](https://github.com/that-webdev-dude/ngne-tilemap-editor/blob/main/LICENSE) |
 | Site code and example source | [MIT License](LICENSE) |
-| Sample artwork | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Sample artwork, including [`examples/sample-art/`](examples/sample-art/README.md) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Code modules written by the editors' exports | The terms in each file's first lines |
 | Inter typeface | [SIL Open Font License 1.1](https://openfontlicense.org/) |
 
