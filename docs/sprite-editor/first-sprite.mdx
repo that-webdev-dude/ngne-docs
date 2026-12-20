@@ -1,0 +1,246 @@
+---
+title: Your first sprite
+description: Draw a small character in NGNE Sprite Editor, animate it with a second frame, save and reopen the project, and export it. Nothing to install.
+---
+
+import CodeBlock from "@theme/CodeBlock";
+import MenuPath from "@site/src/components/MenuPath";
+import OpenApp from "@site/src/components/OpenApp";
+import PinnedSource from "@site/src/components/PinnedSource";
+import Screenshot from "@site/src/components/Screenshot";
+import heroAtlas from "@site/examples/sample-art/hero/hero.atlas.json";
+import pins from "@site/src/data/pins.json";
+
+# Your first sprite
+
+Draw a 16 × 16 character, give it a second frame, and save, reopen and export it. You need no
+account, no code and nothing installed. The labels and screenshots are from NGNE Sprite Editor{" "}
+{pins.editors.find((editor) => editor.id === "sprite-editor").release}.
+
+The artwork in the screenshots is this site's sample character. Draw your own, or open
+[`hero.ngsprite`](@site/examples/sample-art/hero/hero.ngsprite) to see how the sample is made. The
+sample is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): use it as you like.
+
+## 1. Open the app
+
+You need (<PinnedSource product="sprite-editor" path="README.md#requirements">requirements</PinnedSource>):
+
+- the current stable Chrome or Edge on a desktop computer, with WebGPU and hardware acceleration on;
+  other browsers are unverified;
+- a window of at least 1280 × 720 CSS pixels;
+- a mouse, pen or other pointer: the canvas cannot be drawn on with the keyboard.
+
+<OpenApp product="sprite-editor" />
+
+Keep this page open in another tab or window.
+
+## 2. Create the sprite
+
+1. Choose <MenuPath path="File > New Sprite…" />.
+2. In **Name**, type `hero`. The exported files take their names from it.
+3. Under **Size**, select **16**. Width and Height both become 16.
+4. Select **Create**.
+
+<Screenshot
+  src="/img/first-sprite/new-sprite-dialog.png"
+  width={1152}
+  height={422}
+  alt="The New sprite dialog: Name is hero, Width and Height are 16 px, the 16 preset is selected, with Cancel and Create buttons."
+  caption="The New sprite dialog, filled in."
+/>
+
+Then choose a small set of colours. In the **Palette** panel on the right, open the list of presets
+(it shows **DawnBringer 32**) and choose **Sweetie 16**. Plan on three or four of its colours: a dark
+one for the outline, one or two for the body and a light one for the face.
+
+## 3. Draw the character
+
+1. Select a dark colour in the **Palette** panel. It becomes the foreground colour.
+2. With the **Pencil**, the first tool on the left, draw the outline: a large head, a short body and
+   two feet. Leave one empty row above the head, so that the body has room to move.
+3. Select another colour, then the **Paint bucket**, and select inside the outline to fill it. If the
+   colour spills out, the outline has a gap: undo, close it with the Pencil and fill again.
+4. Add the face and one or two details with the Pencil. Remove pixels with the **Eraser**.
+
+<kbd>Ctrl</kbd> + <kbd>Z</kbd> undoes a step. The mouse wheel zooms, and **Fit** in the status bar
+shows the whole sprite again.
+
+**Check the silhouette.** The outer shape alone should say what the character is. Look at it at
+actual size with <MenuPath path="View > 100%" />: if you can't tell the head from the body, make the
+head larger or leave a gap between the arm and the body. Choose <MenuPath path="View > Fit" /> to go on
+drawing.
+
+<Screenshot
+  src="/img/first-sprite/character.png"
+  width={1280}
+  height={800}
+  alt="The editor with the sample character on the canvas: a figure in a red hood with a dark outline. Tools are on the left, the Colour, Palette and Preview panels on the right, and the timeline below shows two frames and a tag named idle."
+  caption="The sample character, finished. Yours has one frame and no tag yet."
+/>
+
+## 4. Add a second frame
+
+1. Choose <MenuPath path="Frame > New Frame" />. The new frame is a copy of the first, and you are now
+   drawing on frame 2: the status bar shows **Frame 2/2**.
+2. Choose <MenuPath path="View > Show Onion Skin" /> to see frame 1 faintly around your drawing.
+3. Change one feature and leave the rest alone. Close the eyes, lower an arm, or move the head down
+   by one pixel.
+4. Choose <MenuPath path="View > Hide Onion Skin" /> when you are done.
+
+Select **1** and **2** at the top of the timeline to go back and forth between the frames. Only the
+feature you changed should move.
+
+<Screenshot
+  src="/img/first-sprite/second-frame.png"
+  width={1280}
+  height={800}
+  alt="Frame 2 of the sample character with onion skin on: the head and body are one pixel lower than in frame 1, which shows faintly above them, and the feet have not moved. The timeline has frame 2 selected."
+  caption="Frame 2 of the sample: the head and body sink by one pixel and the feet stay in place. The faint pixels are frame 1."
+/>
+
+## 5. Name and play the animation
+
+A tag gives a range of frames a name. It becomes the animation's name in the exported files.
+
+1. Choose <MenuPath path="Frame > New Tag…" />.
+2. In **Name**, type `idle`.
+3. Under **Frames**, set **From** to `1` and **To** to `2`.
+4. Keep **Forward**, and keep **Repeat** at `0`, which repeats without end. Select **Create**.
+
+<Screenshot
+  src="/img/first-sprite/new-tag-dialog.png"
+  width={1152}
+  height={638}
+  alt="The New tag dialog: Name is idle, Frames are from 1 to 2, Direction is Forward and Repeat is 0, with Cancel and Create buttons."
+  caption="The New tag dialog for a two-frame animation."
+/>
+
+The **Preview** panel on the right now plays `idle`. To play it on the canvas, choose
+<MenuPath path="Frame > Play" />, and <MenuPath path="Frame > Pause" /> to stop.
+
+Each frame lasts 100 ms, which is fast for a character standing still. Slow it down:
+
+1. In the timeline, select **1**, then hold <kbd>Shift</kbd> and select **2**. Both frames are selected.
+2. In the duration field at the left of the timeline, which shows **100 ms**, type `200` and press
+   <kbd>Enter</kbd>.
+3. Play the animation again. Try other values until it looks right.
+
+<MenuPath path="Frame > Playback Speed" /> changes only how fast the editor plays. The duration is what
+is saved and exported.
+
+## 6. Save, close and reopen the project
+
+1. Choose <MenuPath path="File > Save" />, pick a folder and keep the name `hero.ngsprite`. The editor
+   says **Saved hero.ngsprite**, and the star on the document's tab disappears.
+2. Choose <MenuPath path="File > Close" />.
+3. Choose <MenuPath path="File > Open…" /> and pick `hero.ngsprite`.
+4. Check that the timeline shows frames **1** and **2** and the tag `idle`, then play it.
+
+The `.ngsprite` file is your project: keep it. The files you export in the next step cannot be opened
+as a project again.
+
+:::tip[If the save did not work]
+
+- **The tab still has a star.** The project is not saved, for example because you cancelled the file
+  window. Choose <MenuPath path="File > Save" /> again.
+- **"Could not save" or "No permission to write".** Choose <MenuPath path="File > Save As…" /> and pick
+  another folder.
+- **No window asked where to save.** Your browser has no File System Access, the feature that lets a
+  page write to a file you pick. The project is downloaded instead: look for `hero.ngsprite` in your
+  downloads folder. The editor can't tell whether a download was cancelled, so check that the file is
+  there before you close the project. Every save downloads the file again: open the newest one.
+- **"Discard unsaved changes?" when you close.** Select **Cancel** and save first.
+- **The browser closed before you saved.** Open the app again. If it asks **Recover unsaved work?**,
+  select **Recover**, then save.
+
+:::
+
+## 7. Export
+
+Choose <MenuPath path="File > Export…" />. Nothing is written until you select **Export**.
+
+<Screenshot
+  src="/img/first-sprite/export-dialog.png"
+  width={1952}
+  height={994}
+  alt="The Export dialog. On the left are the Frames, Atlas, Pivot, Files and Destination settings, with No folder chosen. On the right are the sheet with both frames of the sample character, the four files to be written, the frame IDs hero-0 and hero-1 and the animation ID idle."
+  caption="The Export dialog with its default settings."
+/>
+
+### Compare it with the preview
+
+Keep the default settings and check the right-hand side:
+
+- **The sheet** shows both frames side by side, the same drawings that the Preview panel plays.
+- **Frame IDs** lists `hero-0` and `hero-1`. They count from 0, so `hero-0` is frame 1 of the timeline.
+- **Animation IDs** lists `idle`, your tag.
+
+### Choose the files
+
+- `hero.png` is the sheet.
+- `hero.atlas.json` is its metadata: where each frame is on the sheet, and the order and duration of
+  the frames in each animation.
+- `hero.sprites.ts` is an optional helper: code that draws these frames in a game made with
+  `@ngne/core`. Keep it on if the sprite is for such a game, and check [which versions it
+  supports](/sprite-editor/guide#use-the-bundle-in-an-ngne-game). Otherwise select it under **Files** to
+  switch it off.
+- `hero.preview.config.mjs` is optional too. It is for a programmer's preview tool, and you can switch
+  it off the same way.
+
+### Write them to a folder
+
+In Chrome and Edge, **Destination** has a **Choose folder…** button:
+
+1. Select **Choose folder…** and pick or create a folder for the exported files. If the browser asks
+   whether the site may edit files there, allow it.
+2. Select **Export**. With every file on, the editor says **Exported 4 files to** and the folder's name.
+
+After a change to the drawing, <MenuPath path="File > Export Again" /> writes the files to the same
+folder.
+
+### Or download a ZIP
+
+Without File System Access, **Destination** reads **Download hero.zip** and there is no folder to
+choose:
+
+1. Select **Export**. The browser downloads `hero.zip`.
+2. Extract it from your downloads folder. It holds the same files.
+
+<Screenshot
+  src="/img/first-sprite/export-zip-dialog.png"
+  width={1952}
+  height={994}
+  alt="The Export dialog with the same settings and sheet as before, except that Destination reads Download hero.zip and has no Choose folder button."
+  caption="Destination when File System Access is unavailable."
+/>
+
+### Check the exported files
+
+Open `hero.png`: it is the sheet from the dialog. Then open `hero.atlas.json` in any text editor and
+find `animations`. For the sample character it reads:
+
+<CodeBlock language="json" title="hero.atlas.json (excerpt)">
+  {JSON.stringify({ animations: heroAtlas.animations }, null, 4)}
+</CodeBlock>
+
+Complete file: [`hero.atlas.json`](@site/examples/sample-art/hero/hero.atlas.json).
+
+The name is your tag, `entries` lists the frames in playing order, and `ms` is the duration you set.
+
+:::tip[If the export did not work]
+
+- **"Could not write" a file.** The message names the file, the reason and the files already written.
+  Fix the reason, such as a full disk, then choose <MenuPath path="File > Export Again" />. It writes the
+  whole set again.
+- **"No permission to write to the folder".** Export again and allow it when the browser asks, or pick
+  another folder with **Choose folder…**.
+- **"The folder … no longer exists".** It was moved or deleted. Choose{" "}
+  <MenuPath path="File > Export…" /> and pick a folder again.
+- **"Replace files?"** The folder already holds files with these names. Select **Replace** only if they
+  are from an earlier export of this sprite. Otherwise select **Cancel** and pick another folder.
+- **Files seem missing.** Cancelling the folder window writes nothing and shows no message. Otherwise
+  look in the folder you picked, or for `hero.zip` in your downloads folder. A file that is switched off under **Files** is not written.
+
+:::
+
+The guide describes [every export setting](/sprite-editor/guide#export).

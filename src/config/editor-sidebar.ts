@@ -4,12 +4,28 @@ import type { SuiteProduct } from "../build/pins.ts";
 
 type Sidebar = Awaited<ReturnType<PluginOptions["sidebarItemsGenerator"]>>;
 
-/** The pages every editor has, in order: the overview is written here, the others are imported. */
-const PAGES = [
-  { slug: "overview", id: "overview", label: "Overview" },
+interface EditorPage {
+  slug: string;
+  id: string;
+  label: string;
+}
+
+/** The pages written here for each editor, in order: an overview, then its tutorial if it has one. */
+const OVERVIEW: EditorPage = { slug: "overview", id: "overview", label: "Overview" };
+const TUTORIALS: Readonly<Record<string, EditorPage>> = {
+  "sprite-editor": { slug: "first-sprite", id: "first-sprite", label: "Your first sprite" },
+};
+
+/** The pages imported from every editor. They follow the pages written here. */
+const IMPORTED: readonly EditorPage[] = [
   { slug: "guide", id: `${GENERATED}/guide`, label: "Guide" },
   { slug: "formats", id: `${GENERATED}/formats`, label: "File formats" },
 ];
+
+function pagesOf(editor: SuiteProduct): EditorPage[] {
+  const tutorial = TUTORIALS[editor.id];
+  return [OVERVIEW, ...(tutorial ? [tutorial] : []), ...IMPORTED];
+}
 
 /**
  * The sidebar of the Editors section: every editor's pages, grouped by editor, the same on all of
@@ -22,7 +38,7 @@ export function editorSidebar(current: SuiteProduct, editors: readonly SuiteProd
     label: editor.name,
     collapsible: false,
     collapsed: false,
-    items: PAGES.map(({ slug, id, label }) =>
+    items: pagesOf(editor).map(({ slug, id, label }) =>
       editor === current ? { type: "doc", id, label } : { type: "link", href: `/${editor.id}/${slug}`, label },
     ),
   }));

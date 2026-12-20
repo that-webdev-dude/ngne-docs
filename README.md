@@ -113,8 +113,8 @@ record the new hashes. `pins.json` pins the character and the map under `exports
 placeholders. The tileset is not an editor bundle, so it has its own entry under `tilesets`, with
 the editor release, the tile size and the hash of both files. `npm test` fails if a file in
 `examples/sample-art/` is changed, added or missing, or if the tileset PNG is not a whole grid of
-that tile size. The type check compiles the generated modules against the pinned `@ngne/core`. No
-page uses this art yet.
+that tile size. The type check compiles the generated modules against the pinned `@ngne/core`. The
+[Your first sprite](docs/sprite-editor/first-sprite.mdx) tutorial uses the character.
 
 ## Contributing
 
