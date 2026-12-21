@@ -14,6 +14,7 @@ interface EditorPage {
 const OVERVIEW: EditorPage = { slug: "overview", id: "overview", label: "Overview" };
 const TUTORIALS: Readonly<Record<string, EditorPage>> = {
   "sprite-editor": { slug: "first-sprite", id: "first-sprite", label: "Your first sprite" },
+  "tilemap-editor": { slug: "first-tilemap", id: "first-tilemap", label: "Your first tilemap" },
 };
 
 /** The pages imported from every editor. They follow the pages written here. */

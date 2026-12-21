@@ -17,6 +17,7 @@ export const SECTIONS: readonly { label: string; pages: readonly string[] }[] = 
       "/ngne-docs/sprite-editor/guide",
       "/ngne-docs/sprite-editor/formats",
       "/ngne-docs/tilemap-editor/overview",
+      "/ngne-docs/tilemap-editor/first-tilemap",
       "/ngne-docs/tilemap-editor/guide",
       "/ngne-docs/tilemap-editor/formats",
     ],
@@ -63,6 +64,7 @@ export const EDITOR_PAGES: readonly SitePage[] = [
   { name: "Your first sprite", path: "/ngne-docs/sprite-editor/first-sprite" },
   { name: "Sprite Editor guide", path: "/ngne-docs/sprite-editor/guide" },
   { name: "Sprite Editor formats", path: "/ngne-docs/sprite-editor/formats" },
+  { name: "Your first tilemap", path: "/ngne-docs/tilemap-editor/first-tilemap" },
   { name: "Tilemap Editor guide", path: "/ngne-docs/tilemap-editor/guide" },
   { name: "Tilemap Editor formats", path: "/ngne-docs/tilemap-editor/formats" },
 ];

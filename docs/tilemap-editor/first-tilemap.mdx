@@ -1,0 +1,256 @@
+---
+title: Your first tilemap
+description: Import a tileset in NGNE Tilemap Editor, paint a path to a shrine, save and reopen the project, and export the map. Nothing to install.
+---
+
+import Download from "@site/src/components/Download";
+import MenuPath from "@site/src/components/MenuPath";
+import OpenApp from "@site/src/components/OpenApp";
+import PinnedSource from "@site/src/components/PinnedSource";
+import Screenshot from "@site/src/components/Screenshot";
+import pins from "@site/src/data/pins.json";
+
+# Your first tilemap
+
+Load a tileset, paint a small map with a path and a shrine, and save, reopen and export it. You need
+no account, no code and nothing installed. The labels and screenshots are from NGNE Tilemap Editor{" "}
+{pins.editors.find((editor) => editor.id === "tilemap-editor").release}.
+
+The tileset and the map in the screenshots are this site's sample art. Both are
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): use them as you like.
+
+## 1. Open the app
+
+You need (<PinnedSource product="tilemap-editor" path="README.md#requirements">requirements</PinnedSource>):
+
+- the current stable Chrome or Edge on a desktop computer, with WebGPU and hardware acceleration on;
+  other browsers are unverified;
+- a window of at least 1280 × 720 CSS pixels;
+- a mouse, pen or other pointer: the map cannot be painted with the keyboard.
+
+<OpenApp product="tilemap-editor" />
+
+Keep this page open in another tab or window.
+
+## 2. Create a project with a small map
+
+A tileset is imported into a project, so the project comes first. Its first map comes with it.
+
+1. Choose <MenuPath path="File > New Project…" />.
+2. In **Project name**, type `shrine`.
+3. Under **First map**, in **Name**, type `shrine` again. The exported files take their names from
+   these two.
+4. For **Map size**, set **Width** to `20` and **Height** to `12` cells.
+5. For **Tile size**, keep **Width** and **Height** at `16` px, the size of the tiles you are about to
+   import.
+6. Select **Create**.
+
+<Screenshot
+  src="/img/first-tilemap/new-project-dialog.png"
+  width={1114}
+  height={626}
+  alt="The New Project dialog: Project name is shrine. Under First map, Name is shrine, Map size is 20 by 12 cells and Tile size is 16 by 16 px, with Cancel and Create buttons."
+  caption="The New Project dialog, filled in."
+/>
+
+The map is a checkerboard, which means empty, with a line around every cell. If there are no lines,
+choose <MenuPath path="View > Show Grid" />.
+
+## 3. Import the tileset
+
+A tileset is one image that holds the tiles side by side. This one has 20 tiles of **16 × 16 pixels**,
+with no margin around them and no spacing between them.
+
+1. Download <Download name="tileset.png">[`tileset.png`](@site/examples/sample-art/tileset/tileset.png)</Download>.
+2. In the editor, choose <MenuPath path="File > Import Tileset…" /> and pick the file.
+3. Set **Tile width** and **Tile height** to `16`, and **Margin** and **Spacing** to `0`.
+4. Check the picture: every line runs between two tiles, and the tree and the shrine each have a square
+   of their own. Below the picture it says **tileset.png · 64 × 80**, and on the right **20 tiles**.
+5. Select **Import**.
+
+<Screenshot
+  src="/img/first-tilemap/import-tileset-dialog.png"
+  width={1914}
+  height={754}
+  alt="The Import Tileset dialog. On the left is the tileset, 64 by 80 pixels, with grid lines between its 4 columns and 5 rows of tiles. On the right, Tile width and Tile height are 16 px, Margin and Spacing are 0 px, Name and Export name are tileset, and the count reads 20 tiles."
+  caption="The Import Tileset dialog. The lines show where the image is cut into tiles."
+/>
+
+The tiles appear in the **Tilesets** panel under the map. Scroll the panel to see the last row.
+
+**Check that the tiles fit the map.** Select the shrine, the last tile, and select any cell of the map.
+The shrine fills that one cell from line to line. Then choose <MenuPath path="Edit > Undo" /> to take it
+away. The menu also names the step it undoes, such as **Undo Stamp Brush**.
+
+If a tile is cut in half or covers more than one cell, the tile size is wrong. Choose{" "}
+<MenuPath path="Edit > Undo" /> until the tileset is gone, then import it again with `16`. If the map's
+own tile size is wrong, correct it in <MenuPath path="Map > Map Properties…" />.
+
+## 4. Paint the map
+
+The tool you use most is the **Stamp Brush**, the first one on the left. It paints the tile that is
+selected in the Tilesets panel: select a cell to paint it, or drag to paint several.
+
+### Fill the map with grass
+
+1. Select **Bucket Fill**, the third tool on the left.
+2. Select the plain grass tile, the first one in the Tilesets panel.
+3. Select any cell of the map. The whole map turns to grass.
+
+### Paint the path and the shrine
+
+This is the sample map. Paint its path from the lower left up to the shrine. The branch on the right
+and the trees can wait.
+
+<Screenshot
+  src="/img/first-tilemap/sample-map.png"
+  width={1280}
+  height={800}
+  alt="The editor with the sample map: a path on grass starts at the lower left, turns up, right and up again, and ends at a small shrine. A branch leads down on the right, and there are trees and flowers around. Tools are on the left, the Maps, Layers and Properties panels on the right, and the Tilesets panel with the tiles below."
+  caption="The sample map, finished. It also has a marker named player, which yours does not need."
+/>
+
+Select the **Stamp Brush**, then select each tile in turn and paint its cells. The numbers at the left
+of the status bar are the column and row of the cell under the pointer, counted from 0.
+
+| Cells | Tile in the panel | What it is |
+| --- | --- | --- |
+| 1, 9 | Row 1, tile 2 | The start of the path |
+| 2, 9 to 5, 9 | Row 1, tile 3 | Straight across |
+| 6, 9 | Row 4, tile 4 | Turn from right to up |
+| 6, 8 to 6, 7 | Row 3, tile 1 | Straight up |
+| 6, 6 | Row 2, tile 2 | Turn from up to right |
+| 7, 6 to 9, 6 | Row 1, tile 3 | Straight across |
+| 10, 6 | Row 4, tile 4 | Turn from right to up |
+| 10, 5 to 10, 3 | Row 3, tile 1 | Straight up |
+| 10, 2 | Row 2, tile 2 | Turn from up to right |
+| 11, 2 | Row 1, tile 3 | Straight across |
+| 12, 2 | Row 1, tile 4 | The end of the path |
+| 13, 2 | Row 5, tile 4 | The shrine, your landmark |
+
+The path should run without a gap from its start to the shrine. The mouse wheel zooms, and **Fit** in
+the status bar shows the whole map again.
+
+### Correct a misplaced tile
+
+Paint a tree, row 5, tile 3, in the middle of the path, as if by mistake. There are two ways to put it
+right:
+
+- **At once:** choose <MenuPath path="Edit > Undo" />. The path is back.
+- **Later:** paint the right tile over the wrong one. Each cell of a layer holds one tile, so the new one
+  replaces the old.
+
+The **Eraser** empties a cell instead. On this map that leaves a hole in the grass, so paint over
+mistakes.
+
+Now add trees and flowers where you like, with the tiles in row 5. To compare your map with the sample,
+save your project first, then open{" "}
+<Download name="shrine-sample.ngtilemap">[the sample project](@site/examples/sample-art/map/shrine.ngtilemap)</Download>.
+
+## 5. Save, close and reopen the project
+
+1. Choose <MenuPath path="File > Save" />, pick a folder and keep the name `shrine.ngtilemap`. The editor
+   says **Saved shrine.ngtilemap**, and the star next to the project's name at the top disappears.
+2. Choose <MenuPath path="File > Close Project" />.
+3. Choose <MenuPath path="File > Open…" /> and pick `shrine.ngtilemap`.
+4. Check that the path still leads to the shrine, and that `tileset` is in the Tilesets panel.
+
+The `.ngtilemap` file is your project: it holds the map and the tileset. Keep it. The files you export
+in the next step cannot be opened as a project again.
+
+:::tip[If the save did not work]
+
+- **The project's name still has a star.** The project is not saved, for example because you cancelled
+  the file window. Choose <MenuPath path="File > Save" /> again.
+- **"Could not save".** The message gives the reason. Choose <MenuPath path="File > Save As…" /> and pick
+  another folder.
+- **No window asked where to save.** Your browser has no File System Access, the feature that lets a
+  page write to a file you pick. The project is downloaded instead: look for `shrine.ngtilemap` in your
+  downloads folder. The editor can't tell whether a download was cancelled, so check that the file is
+  there before you close the project. Every save downloads the file again: open the newest one.
+- **"Save changes?" when you close.** Select **Save**. **Discard** loses the changes.
+- **The browser closed before you saved.** Open the app again. If it asks **Recover unsaved work?**,
+  select **Recover**, then save.
+
+:::
+
+## 6. Export
+
+Choose <MenuPath path="File > Export…" />. Nothing is written until you select **Export**.
+
+<Screenshot
+  src="/img/first-tilemap/export-dialog.png"
+  width={1914}
+  height={886}
+  alt="The Export dialog. On the left, Destination reads No folder chosen, with a Choose folder button, and Export name is shrine. On the right are the files: shrine.tilemap.json under Tilemaps, tileset.png and tileset.atlas.json with a picture of the packed tiles under Tilesets, and ngne-tilemap.export.json and ngne-tilemap.ts under Runtime."
+  caption="The Export dialog for the sample map. The files on the right are the ones it writes."
+/>
+
+### What the files are
+
+| File | What it is |
+| --- | --- |
+| `shrine.tilemap.json` | The map data: the size of the map and the tile in every cell |
+| `tileset.png` | The image with the tiles |
+| `tileset.atlas.json` | The atlas metadata: where each tile is in that image |
+| `ngne-tilemap.ts` | The generated runtime: code that loads and draws the map in a game made with `@ngne/core` |
+| `ngne-tilemap.export.json` | A note of which project the folder belongs to, so that the editor asks before another project replaces its files |
+
+**Keep the folder together.** The files find each other by name, in the same folder: the runtime loads
+the map and the tileset, and the map names its atlas. Move or copy the whole folder, and don't rename
+or edit a file in it. To change something, change the project and export again.
+
+The exported `tileset.png` is not the image you imported. The editor packs the tiles again with space
+between them, so don't import it as a 16 × 16 tileset.
+
+### Write them to a folder
+
+In Chrome and Edge, **Destination** has a **Choose folder…** button:
+
+1. Select **Choose folder…** and pick or create an empty folder. If the browser asks whether the site
+   may edit files there, allow it.
+2. Select **Export**. The editor says **Exported “shrine” to** and the folder's name, then **5 files
+   written**.
+
+After a change to the map, <MenuPath path="File > Export Again" /> writes to the same folder.
+
+### Or download a ZIP
+
+Without File System Access, **Destination** reads **Download shrine.zip** and there is no folder to
+choose:
+
+1. Select **Export**. The browser downloads `shrine.zip`, and the editor says **Exported 5 files to
+   “shrine.zip”**.
+2. Extract the whole ZIP into a folder of its own. It holds the same five files.
+
+<Screenshot
+  src="/img/first-tilemap/export-zip-dialog.png"
+  width={1914}
+  height={886}
+  alt="The Export dialog with the same files as before, except that Destination reads Download shrine.zip and has no Choose folder button."
+  caption="Destination when File System Access is unavailable."
+/>
+
+### Check the exported files
+
+The folder holds the five files from the table. Open `tileset.png`: all 20 tiles are there, the shrine
+among them.
+
+:::tip[If the export did not work]
+
+- **"writing … failed".** The message names the file, the reason and the files already written. Fix the
+  reason, such as a full disk, then choose <MenuPath path="File > Export Again" />. It writes the files
+  that are missing or have changed.
+- **"No permission to write to the folder".** Export again and allow it when the browser asks, or pick
+  another folder with **Choose folder…**.
+- **The Export dialog opens when you choose Export Again.** The folder was moved or deleted, or the
+  browser did not allow writing to it. Pick a folder with **Choose folder…**, then select **Export**.
+- **"Replace files?"** The folder already holds an export of another project, or files with these names.
+  Select **Replace** only if you no longer need them. Otherwise select **Cancel**, choose{" "}
+  <MenuPath path="File > Export…" /> again and pick an empty folder.
+- **Files seem missing.** Cancelling the folder window writes nothing and shows no message. Otherwise
+  look in the folder you picked, or for `shrine.zip` in your downloads folder.
+
+:::
+
+The guide describes [the export](/tilemap-editor/guide#export) in full.

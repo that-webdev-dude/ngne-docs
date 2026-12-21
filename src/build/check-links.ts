@@ -60,6 +60,7 @@ function checkSearch(): boolean {
   const expectations: { term: string; page: string; where: string; documents: SearchDocument[] }[] = [
     { term: "Is NGNE right for me?", page: `${BASE}get-started/is-ngne-right-for-me`, where: "page title", documents: titles },
     { term: "Your first sprite", page: `${BASE}sprite-editor/first-sprite`, where: "page title", documents: titles },
+    { term: "Your first tilemap", page: `${BASE}tilemap-editor/first-tilemap`, where: "page title", documents: titles },
     { term: "BrowserGame", page: `${BASE}engine/api/browser-game`, where: "page title", documents: titles },
     { term: "Import and quantize", page: `${BASE}sprite-editor/guide`, where: "heading", documents: headings },
     { term: "Import a Tiled map", page: `${BASE}tilemap-editor/guide`, where: "heading", documents: headings },
