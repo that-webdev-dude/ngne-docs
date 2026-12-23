@@ -32,8 +32,8 @@ test("the launch inputs are pinned to full commits", () => {
   const pinned = [pins.engine, ...pins.editors].map(({ tag, commit }) => [tag, commit.length]);
   assert.deepEqual(pinned, [
     ["v0.5.0", 40],
-    ["v1.3.0", 40],
-    ["v1.3.0", 40],
+    ["v1.4.0", 40],
+    ["v1.3.1", 40],
   ]);
   assert.equal(pins.engine.version, "0.5.0");
   for (const editor of pins.editors) assert.ok(editor.formats.length > 0, `${editor.id} formats`);
@@ -115,7 +115,7 @@ test("exportProblems reports a changed, missing or extra file and another format
     writeFileSync(path.join(dir, "a.atlas.json"), '{"format":"ngne-sprite-atlas","version":2,"generator":"ngne-sprite-editor 1.2.0"}\n');
     const later = exportProblems(siteDir, pins, pin).join("\n");
     assert.match(later, /ngne-sprite-atlas version 2/);
-    assert.match(later, /written by ngne-sprite-editor 1\.2\.0, not ngne-sprite-editor 1\.3\.0/);
+    assert.match(later, /written by ngne-sprite-editor 1\.2\.0, not ngne-sprite-editor 1\.4\.0/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

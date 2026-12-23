@@ -165,11 +165,12 @@ These docs describe exact versions:
 | Product | Version | `@ngne/core` versions its export supports |
 | --- | --- | --- |
 | `@ngne/core` | <PinnedSource product="engine" path="README.md#install">{pins.engine.version}</PinnedSource> | Not applicable |
-| NGNE Sprite Editor | <PinnedSource product="sprite-editor" path="CHANGELOG.md">{release("sprite-editor")}</PinnedSource> | [0.3.0 or 0.4.0](/sprite-editor/guide#use-the-bundle-in-an-ngne-game) |
+| NGNE Sprite Editor | <PinnedSource product="sprite-editor" path="CHANGELOG.md">{release("sprite-editor")}</PinnedSource> | [0.4.0 or 0.5.0](/sprite-editor/guide#use-the-bundle-in-an-ngne-game) |
 | NGNE Tilemap Editor | <PinnedSource product="tilemap-editor" path="CHANGELOG.md">{release("tilemap-editor")}</PinnedSource> | [0.4.0 and 0.5.0](/tilemap-editor/guide#use-ngne-tilemapts-in-a-game) |
 
-**The Sprite Editor does not state support for `@ngne/core` 0.5.0 yet.** Checking it is tracked in
-[ngne-sprite-editor#35](https://github.com/that-webdev-dude/ngne-sprite-editor/issues/35).
+**A Sprite Editor export can land up to one pixel apart on `@ngne/core` 0.4.0 and 0.5.0.** This happens
+<PinnedSource product="sprite-editor" path="CHANGELOG.md#140--2026-12-22">only with pixel snapping
+on</PinnedSource>, for sprites drawn at a fractional scale or at a rotation other than a quarter turn.
 
 - **Engine:** <PinnedSource product="engine" path="README.md#install">pin an exact version, commit
   your lockfile</PinnedSource> and review the changes before you upgrade.
@@ -200,7 +201,6 @@ These docs describe exact versions:
 - **Both editors:** any other browser
   (<PinnedSource product="sprite-editor" path="README.md#requirements">Sprite Editor</PinnedSource>,
   <PinnedSource product="tilemap-editor" path="README.md#requirements">Tilemap Editor</PinnedSource>).
-- **Sprite Editor exports with `@ngne/core` 0.5.0:** [not stated yet](#versions-and-stability).
 
 ## Limits
 

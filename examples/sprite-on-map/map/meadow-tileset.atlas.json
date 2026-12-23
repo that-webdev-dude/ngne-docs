@@ -1,7 +1,7 @@
 {
     "format": "ngne-sprite-atlas",
     "version": 1,
-    "generator": "ngne-tilemap-editor 1.3.0",
+    "generator": "ngne-tilemap-editor 1.3.1",
     "image": "meadow-tileset.png",
     "width": 36,
     "height": 18,

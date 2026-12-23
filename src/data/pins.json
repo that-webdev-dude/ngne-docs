@@ -10,10 +10,10 @@
   "editors": [
     {
       "id": "sprite-editor",
-      "release": "1.3.0",
+      "release": "1.4.0",
       "repository": "https://github.com/that-webdev-dude/ngne-sprite-editor",
-      "tag": "v1.3.0",
-      "commit": "2305b8a29c15bfd9a502a5daf4c57a5606e3242e",
+      "tag": "v1.4.0",
+      "commit": "7b9357bc15eb79a2f52a4bba8bb795dd7f6217ca",
       "formats": [
         {
           "name": "ngne-sprite-project",
@@ -27,10 +27,10 @@
     },
     {
       "id": "tilemap-editor",
-      "release": "1.3.0",
+      "release": "1.3.1",
       "repository": "https://github.com/that-webdev-dude/ngne-tilemap-editor",
-      "tag": "v1.3.0",
-      "commit": "75fbbc30a0af16ce08fa3ff2b81638c374461358",
+      "tag": "v1.3.1",
+      "commit": "047b25433a76da676013a78ce0a5b8a2c8682279",
       "formats": [
         {
           "name": "ngne-tilemap-project",
@@ -56,7 +56,7 @@
       "product": "sprite-editor",
       "from": "snapshot",
       "path": "docs/GUIDE.md",
-      "blob": "f99bbb9705536e8a0c904d823344f8230894e98e",
+      "blob": "9c8edb45c6c5f4d1f2832ff7a3393d0bfda18ac1",
       "slug": "/guide"
     },
     {
@@ -72,7 +72,7 @@
       "product": "tilemap-editor",
       "from": "snapshot",
       "path": "docs/GUIDE.md",
-      "blob": "065e31ed8e42087508f177e6d1e26c207e9f8c25",
+      "blob": "ef8fcbf99cae411ecc772d28d86eb9a91cbe6764",
       "slug": "/guide"
     },
     {
@@ -80,7 +80,7 @@
       "product": "tilemap-editor",
       "from": "snapshot",
       "path": "docs/FORMAT.md",
-      "blob": "7d105772597b42c64b92c0763be9c3145cfbc321",
+      "blob": "94d24aae34e022a5842aee44100d960fe6293572",
       "slug": "/formats"
     }
   ],
@@ -88,7 +88,7 @@
     {
       "id": "walker",
       "editor": "sprite-editor",
-      "release": "1.3.0",
+      "release": "1.4.0",
       "format": {
         "name": "ngne-sprite-atlas",
         "version": 1
@@ -96,17 +96,17 @@
       "engine": "0.5.0",
       "dir": "examples/sprite-on-map/sprite",
       "files": {
-        "walker.atlas.json": "e9059bce5729d22dfa7527220687d59c7724c864",
+        "walker.atlas.json": "31b099da44f116b6b6a4bb43b786d4cef541a808",
         "walker.ngsprite": "f5b03dcfd9704ed9c18c2ca0a27c4da3cdc43a6b",
         "walker.png": "e5371c0dc413c57c7784614b81964697bba40384",
-        "walker.preview.config.mjs": "3a0ec37c3e9082201b5c0298ff81e387ce26fd3c",
-        "walker.sprites.ts": "68b6b4ae3279d919cf9bfecee166a4808bf119bb"
+        "walker.preview.config.mjs": "5c6d16f5903eafd51c54580a8961e5839de9c9a2",
+        "walker.sprites.ts": "c2f142704a72f724860247315c7c28fc595579eb"
       }
     },
     {
       "id": "meadow",
       "editor": "tilemap-editor",
-      "release": "1.3.0",
+      "release": "1.3.1",
       "format": {
         "name": "ngne-tilemap",
         "version": 1
@@ -114,18 +114,18 @@
       "engine": "0.5.0",
       "dir": "examples/sprite-on-map/map",
       "files": {
-        "meadow-tileset.atlas.json": "c661aee41179f178580c6a1c268d499d7e243449",
+        "meadow-tileset.atlas.json": "f1d0d67e14ec2dfb5e8e890104c1dfcaad3f3646",
         "meadow-tileset.png": "a2eced617eb10eb89dbb4279336e7a2f34810242",
         "meadow.ngtilemap": "c9daeccb2978a99bbdf09ca12f3c1cedc8c41c2d",
-        "meadow.tilemap.json": "735973cd8ea21f463b22692b19a617f4d5e694fe",
-        "ngne-tilemap.export.json": "a5039dc3235734d7edbe8c4573a4001ee8d2ea61",
-        "ngne-tilemap.ts": "e2e15c63d06a304a9cf55c7f9ad2cc980a69c5d3"
+        "meadow.tilemap.json": "c854ef45b9c1d6bc400b9d19e4c4d4195d38208d",
+        "ngne-tilemap.export.json": "1222a1fd5ff3f9cd31e3ca34ac6c4386fba34e12",
+        "ngne-tilemap.ts": "5e9279ee901ff73a373c55c5e73299603a2b158e"
       }
     },
     {
       "id": "hero",
       "editor": "sprite-editor",
-      "release": "1.3.0",
+      "release": "1.4.0",
       "format": {
         "name": "ngne-sprite-atlas",
         "version": 1
@@ -133,17 +133,17 @@
       "engine": "0.5.0",
       "dir": "examples/sample-art/hero",
       "files": {
-        "hero.atlas.json": "91980e9b78ee1e695b098940c889bf3be8e75250",
+        "hero.atlas.json": "e68ee53c933de5f7af28d0ae005d25abf734760b",
         "hero.ngsprite": "cb83f766771931fa21e9c72cd21b456788447924",
         "hero.png": "c285afee0f03815d6d228ca57296023020fbf9c1",
-        "hero.preview.config.mjs": "b87f9b493dffc966da7026fdf8b40ca4f0ceeb66",
-        "hero.sprites.ts": "4b8b6a491c490fe64f82169463872380907e787d"
+        "hero.preview.config.mjs": "7868b52eebd468cdbae786ba4f1825621fc6fd4f",
+        "hero.sprites.ts": "f431be21faa81a180ea8c4050089e9f3f8ffb4bb"
       }
     },
     {
       "id": "shrine",
       "editor": "tilemap-editor",
-      "release": "1.3.0",
+      "release": "1.3.1",
       "format": {
         "name": "ngne-tilemap",
         "version": 1
@@ -151,11 +151,11 @@
       "engine": "0.5.0",
       "dir": "examples/sample-art/map",
       "files": {
-        "ngne-tilemap.export.json": "368c5db0d0c9489120e126a6c34e7d6a8271632e",
-        "ngne-tilemap.ts": "a3649fb838a947a969b9ed83b4af1f19d8d8d784",
+        "ngne-tilemap.export.json": "37da6289a717b209f1fc26133457c03143b62ad3",
+        "ngne-tilemap.ts": "f78d7f41c55514aaa6def974efcef7fbe8557282",
         "shrine.ngtilemap": "eb1aa4e3b03efd4759ea8e8499d40e964bbbc4c3",
-        "shrine.tilemap.json": "9b15fc1bc0b4e03b7ffbfe42198e3e633a251112",
-        "tileset.atlas.json": "d2f5008b67db7f76128e52ca81b7dfe46d353165",
+        "shrine.tilemap.json": "4c8440ef2f32f7bcc2ad00c625c3ab98bde052eb",
+        "tileset.atlas.json": "647525b90db485c23f793ad9246e3c983a2d960a",
         "tileset.png": "e1d8f4e0ce205ff7e5e589bc38e684fcc6c75edf"
       }
     }
@@ -164,7 +164,7 @@
     {
       "id": "tileset",
       "editor": "sprite-editor",
-      "release": "1.3.0",
+      "release": "1.4.0",
       "image": "tileset.png",
       "grid": {
         "tileWidth": 16,

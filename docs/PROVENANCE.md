@@ -11,8 +11,8 @@ those records at the release named here; the editor's record is authoritative.
 
 | Source | Repository | Tag | Commit | Licence | Its record |
 | --- | --- | --- | --- | --- | --- |
-| NGNE Sprite Editor | <https://github.com/that-webdev-dude/ngne-sprite-editor> | `v1.3.0` | `2305b8a29c15bfd9a502a5daf4c57a5606e3242e` | MIT, Copyright (c) 2026 Fabio Barracano | [`docs/PROVENANCE.md`](https://github.com/that-webdev-dude/ngne-sprite-editor/blob/2305b8a29c15bfd9a502a5daf4c57a5606e3242e/docs/PROVENANCE.md) |
-| NGNE Tilemap Editor | <https://github.com/that-webdev-dude/ngne-tilemap-editor> | `v1.3.0` | `75fbbc30a0af16ce08fa3ff2b81638c374461358` | MIT, Copyright (c) 2026 Fabio Barracano | [`docs/PROVENANCE.md`](https://github.com/that-webdev-dude/ngne-tilemap-editor/blob/75fbbc30a0af16ce08fa3ff2b81638c374461358/docs/PROVENANCE.md) |
+| NGNE Sprite Editor | <https://github.com/that-webdev-dude/ngne-sprite-editor> | `v1.4.0` | `7b9357bc15eb79a2f52a4bba8bb795dd7f6217ca` | MIT, Copyright (c) 2026 Fabio Barracano | [`docs/PROVENANCE.md`](https://github.com/that-webdev-dude/ngne-sprite-editor/blob/7b9357bc15eb79a2f52a4bba8bb795dd7f6217ca/docs/PROVENANCE.md) |
+| NGNE Tilemap Editor | <https://github.com/that-webdev-dude/ngne-tilemap-editor> | `v1.3.1` | `047b25433a76da676013a78ce0a5b8a2c8682279` | MIT, Copyright (c) 2026 Fabio Barracano | [`docs/PROVENANCE.md`](https://github.com/that-webdev-dude/ngne-tilemap-editor/blob/047b25433a76da676013a78ce0a5b8a2c8682279/docs/PROVENANCE.md) |
 
 The Git blob hash of every copied page is in [`src/data/pins.json`](../src/data/pins.json), under
 `imports`, and that of every sample file the editors wrote under `exports` and `tilesets`. They are
