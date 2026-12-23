@@ -43,7 +43,7 @@ test.beforeEach(async ({ page }, testInfo) => {
 test("the scene waits for Start, runs, and Stop releases it, all by keyboard", async ({ page }) => {
   const start = page.getByRole("button", { name: "Start" });
   const stop = page.getByRole("button", { name: "Stop" });
-  const canvas = page.getByRole("img", { name: /Example scene/ }).or(page.locator("canvas"));
+  const canvas = page.getByRole("img", { name: /First scene/ }).or(page.locator("canvas"));
   await expect(start).toBeEnabled();
   await expect(stop).toBeDisabled();
   await expect(page.getByRole("status")).toHaveText(/stopped/);

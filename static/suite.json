@@ -3,7 +3,7 @@
     {
       "id": "engine",
       "name": "@ngne/core",
-      "description": "TypeScript engine for retro 2D games, with WebGPU rendering.",
+      "description": "Scenes, sprites, input and audio for retro 2D games, drawn with WebGPU.",
       "app": null,
       "source": "https://github.com/that-webdev-dude/ngne",
       "package": "https://www.npmjs.com/package/@ngne/core",
@@ -12,7 +12,7 @@
     {
       "id": "sprite-editor",
       "name": "NGNE Sprite Editor",
-      "description": "Browser editor for pixel-art sprites and frame animation.",
+      "description": "Draw pixel-art sprites, animate them frame by frame and export them for your game.",
       "app": "https://that-webdev-dude.github.io/ngne-sprite-editor/",
       "source": "https://github.com/that-webdev-dude/ngne-sprite-editor",
       "package": null,
@@ -21,7 +21,7 @@
     {
       "id": "tilemap-editor",
       "name": "NGNE Tilemap Editor",
-      "description": "Browser editor for orthogonal tile maps.",
+      "description": "Paint maps from your own tilesets, mark spawns and zones, and export them for your game.",
       "app": "https://that-webdev-dude.github.io/ngne-tilemap-editor/",
       "source": "https://github.com/that-webdev-dude/ngne-tilemap-editor",
       "package": null,

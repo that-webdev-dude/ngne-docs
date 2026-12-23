@@ -1,6 +1,7 @@
 import Link from "@docusaurus/Link";
 import Layout from "@theme/Layout";
 import type { ReactNode } from "react";
+import Screenshot from "@site/src/components/Screenshot";
 import suite from "@site/static/suite.json";
 import styles from "./index.module.css";
 
@@ -13,20 +14,45 @@ function kind(product: Product): string {
   return "Product";
 }
 
-/** The product's actions, most useful first: its docs on this site, then the app or package, then the source. */
-function actions(product: Product): { label: string; to: string; primary: boolean }[] {
-  const list: { label: string; to: string; primary: boolean }[] = [];
-  if (product.route) list.push({ label: "Read the docs", to: product.route, primary: true });
-  if (product.app) list.push({ label: "Open the app", to: product.app, primary: !product.route });
-  if (product.package) list.push({ label: "npm package", to: product.package, primary: false });
-  list.push({ label: "Source", to: product.source, primary: false });
-  return list;
+interface Action {
+  label: string;
+  to: string;
 }
 
-const EXAMPLES = [
+/** Each product's two first actions, by product ID. The primary defaults to the editor's app, from suite.json. */
+const ACTIONS: Record<string, { primary: string; primaryTo?: string; secondary: Action }> = {
+  engine: {
+    primary: "Read the engine architecture",
+    primaryTo: "/engine/architecture",
+    secondary: { label: "Run the first scene", to: "/examples/first-scene" },
+  },
+  "sprite-editor": {
+    primary: "Open Sprite Editor",
+    secondary: { label: "Create an animation", to: "/sprite-editor/first-sprite" },
+  },
+  "tilemap-editor": {
+    primary: "Open Tilemap Editor",
+    secondary: { label: "Build a map", to: "/tilemap-editor/first-tilemap" },
+  },
+};
+
+function actions(product: Product): { primary: Action; secondary: Action } {
+  const entry = ACTIONS[product.id];
+  const to = entry?.primaryTo ?? product.app;
+  if (!entry || !to) throw new Error(`The home page has no actions for "${product.id}"`);
+  return { primary: { label: entry.primary, to }, secondary: entry.secondary };
+}
+
+interface PageLink {
+  to: string;
+  title: string;
+  text: string;
+}
+
+const EXAMPLES: PageLink[] = [
   {
     to: "/examples/first-scene",
-    title: "Example scene",
+    title: "First scene",
     text: "A minimal scene that runs in the browser with WebGPU.",
   },
   {
@@ -36,17 +62,89 @@ const EXAMPLES = [
   },
 ];
 
+const BEFORE_YOU_START: PageLink[] = [
+  {
+    to: "/get-started/is-ngne-right-for-me",
+    title: "Is NGNE right for me?",
+    text: "What each part provides, what you supply, and when to look elsewhere.",
+  },
+  {
+    to: "/get-started/is-ngne-right-for-me#versions-and-stability",
+    title: "Experimental status",
+    text: "The engine is at 0.x: its APIs and behaviour may change between releases.",
+  },
+  {
+    to: "/get-started/is-ngne-right-for-me#what-you-need",
+    title: "Requirements",
+    text: "The editors need the current stable Chrome or Edge on a desktop computer, with WebGPU. Building a game also needs Node.js 24 or newer.",
+  },
+];
+
+function PageLinks({ links }: Readonly<{ links: PageLink[] }>): ReactNode {
+  return (
+    <ul className={styles.pageLinks}>
+      {links.map((link) => (
+        <li key={link.to}>
+          <Link to={link.to} className={styles.pageLink}>
+            <span className={styles.pageLinkTitle}>{link.title}</span>
+            <span className={styles.pageLinkText}>{link.text}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ProductCard({ product }: Readonly<{ product: Product }>): ReactNode {
+  const { primary, secondary } = actions(product);
+  return (
+    <li className={styles.product}>
+      <p className={styles.kind}>{kind(product)}</p>
+      <h3 className={styles.productName}>{product.name}</h3>
+      <p className={styles.description}>{product.description}</p>
+      <ul className={styles.actions} aria-label={`${product.name} links`}>
+        <li>
+          <Link to={primary.to} className="button button--primary">
+            {primary.label}
+          </Link>
+        </li>
+        <li>
+          <Link to={secondary.to} className={styles.secondary}>
+            {secondary.label}
+          </Link>
+        </li>
+      </ul>
+    </li>
+  );
+}
+
 export default function Home(): ReactNode {
   return (
     <Layout title="Home" description="Documentation for the NGNE engine and editors">
       <main className={styles.home}>
         <header className={styles.hero}>
           <div className="container">
-            <h1 className={styles.title}>NGNE Docs</h1>
+            <h1 className={styles.title}>Build retro 2D games with TypeScript</h1>
             <p className={styles.lead}>
-              Documentation for <code>@ngne/core</code>, a TypeScript engine for retro 2D games, and for the two
-              browser editors that make its sprites and maps.
+              Draw sprites in NGNE Sprite Editor, build maps in NGNE Tilemap Editor, then use both in a game you
+              write with the <code>@ngne/core</code> engine.
             </p>
+            <div className={styles.captures}>
+              <Screenshot
+                src="/img/first-sprite/character.png"
+                width={1280}
+                height={800}
+                alt="NGNE Sprite Editor with the sample character on the canvas: a figure in a red hood with a dark outline. Drawing tools are on the left, the Colour, Palette and Preview panels on the right, and a timeline with two frames below."
+                caption="The sample character in NGNE Sprite Editor."
+              />
+              <Screenshot
+                src="/img/first-tilemap/sample-map.png"
+                width={1280}
+                height={800}
+                alt="NGNE Tilemap Editor with the sample map: a path across grass, with trees and flowers around it, leads to a small shrine. Tools are on the left, the Maps, Layers and Properties panels on the right, and the tileset below."
+                caption="The sample map in NGNE Tilemap Editor."
+              />
+            </div>
           </div>
         </header>
 
@@ -56,24 +154,7 @@ export default function Home(): ReactNode {
           </h2>
           <ul className={styles.products}>
             {suite.products.map((product) => (
-              <li key={product.id} className={styles.product}>
-                <p className={styles.kind}>{kind(product)}</p>
-                <h3 className={styles.productName}>{product.name}</h3>
-                <p className={styles.description}>{product.description}</p>
-                <ul className={styles.actions} aria-label={`${product.name} links`}>
-                  {actions(product).map((action) => (
-                    <li key={action.label}>
-                      <Link
-                        to={action.to}
-                        className={action.primary ? "button button--primary" : "button button--secondary button--outline"}
-                      >
-                        {action.label}
-                        <span className="ngne-visually-hidden">: {product.name}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
+              <ProductCard key={product.id} product={product} />
             ))}
           </ul>
         </section>
@@ -82,16 +163,14 @@ export default function Home(): ReactNode {
           <h2 id="examples-heading" className={styles.sectionTitle}>
             See it run
           </h2>
-          <ul className={styles.examples}>
-            {EXAMPLES.map((example) => (
-              <li key={example.to}>
-                <Link to={example.to} className={styles.example}>
-                  <span className={styles.exampleTitle}>{example.title}</span>
-                  <span className={styles.exampleText}>{example.text}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <PageLinks links={EXAMPLES} />
+        </section>
+
+        <section className="container" aria-labelledby="before-heading">
+          <h2 id="before-heading" className={styles.sectionTitle}>
+            Before you start
+          </h2>
+          <PageLinks links={BEFORE_YOU_START} />
         </section>
       </main>
     </Layout>

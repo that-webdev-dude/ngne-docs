@@ -20,13 +20,24 @@
   color: var(--ifm-color-content-secondary);
 }
 
+.captures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.captures figure {
+  margin: 0;
+}
+
 .sectionTitle {
   margin: 2.5rem 0 1rem;
   font-size: 1.4rem;
 }
 
 .products,
-.examples,
+.pageLinks,
 .actions {
   margin: 0;
   padding: 0;
@@ -35,8 +46,14 @@
 
 .products {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1rem;
+}
+
+/* One column until all three cards fit side by side. */
+@media (min-width: 997px) {
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .product {
@@ -70,25 +87,37 @@
 
 .actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
 }
 
 .actions li {
   margin: 0;
 }
 
-.examples {
+.secondary {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ngne-accent);
+  text-underline-offset: 0.2em;
+}
+
+.secondary:hover {
+  color: var(--ngne-accent);
+}
+
+.pageLinks {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 1rem;
 }
 
-.examples li {
+.pageLinks li {
   margin: 0;
 }
 
-.example {
+.pageLink {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -98,20 +127,20 @@
   border-radius: var(--ifm-global-radius);
 }
 
-.example:hover {
+.pageLink:hover {
   color: inherit;
   text-decoration: none;
   border-color: var(--ngne-accent);
 }
 
-.exampleTitle {
+.pageLinkTitle {
   font-weight: 650;
   text-decoration: underline;
   text-decoration-color: var(--ngne-accent);
   text-underline-offset: 0.2em;
 }
 
-.exampleText {
+.pageLinkText {
   margin-top: 0.25rem;
   color: var(--ifm-color-content-secondary);
 }

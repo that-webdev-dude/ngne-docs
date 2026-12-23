@@ -23,6 +23,64 @@ test("the home page names each product's kind and gives each a starting action",
   }
 });
 
+/** Each home page card's two actions, the primary first, with the address each leads to. */
+const HOME_ACTIONS = [
+  {
+    product: "@ngne/core",
+    actions: [
+      { label: "Read the engine architecture", href: "/ngne-docs/engine/architecture" },
+      { label: "Run the first scene", href: "/ngne-docs/examples/first-scene" },
+    ],
+  },
+  {
+    product: "NGNE Sprite Editor",
+    actions: [
+      { label: "Open Sprite Editor", href: "https://that-webdev-dude.github.io/ngne-sprite-editor/" },
+      { label: "Create an animation", href: "/ngne-docs/sprite-editor/first-sprite" },
+    ],
+  },
+  {
+    product: "NGNE Tilemap Editor",
+    actions: [
+      { label: "Open Tilemap Editor", href: "https://that-webdev-dude.github.io/ngne-tilemap-editor/" },
+      { label: "Build a map", href: "/ngne-docs/tilemap-editor/first-tilemap" },
+    ],
+  },
+];
+
+for (const width of [1280, 375]) {
+  test(`the home page at ${width} px: the lead, both captures, then two actions on each product card`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.goto("/ngne-docs/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Build retro 2D games with TypeScript");
+    for (const name of [/sample character/, /sample map/]) {
+      const capture = page.getByRole("main").getByRole("img", { name });
+      await capture.scrollIntoViewIfNeeded();
+      await expect(capture).toBeVisible();
+      await expect.poll(() => capture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+    }
+
+    const rows: { primary: number; secondary: number }[] = [];
+    for (const { product, actions } of HOME_ACTIONS) {
+      const links = page.getByRole("list", { name: `${product} links` }).getByRole("link");
+      await expect(links).toHaveText(actions.map(({ label }) => label));
+      for (const [index, { href }] of actions.entries()) await expect(links.nth(index)).toHaveAttribute("href", href);
+      await expect(links.nth(0)).toHaveClass(/button--primary/);
+      await expect(links.nth(1)).not.toHaveClass(/button/);
+      const [primary, secondary] = await Promise.all([links.nth(0).boundingBox(), links.nth(1).boundingBox()]);
+      expect(secondary!.y, `${product}: the text link is below the button`).toBeGreaterThanOrEqual(primary!.y + primary!.height);
+      rows.push({ primary: primary!.y, secondary: secondary!.y });
+    }
+    // Side by side, the cards' actions share two lines.
+    if (width === 1280) {
+      for (const row of rows) {
+        expect(Math.abs(row.primary - rows[0].primary)).toBeLessThan(1);
+        expect(Math.abs(row.secondary - rows[0].secondary)).toBeLessThan(1);
+      }
+    }
+  });
+}
+
 for (const { name, path, editor, app } of EDITOR_OVERVIEWS) {
   test(`${name}: "Open app" is the page's one primary action and leads to the editor`, async ({ page }) => {
     await page.goto(path);

@@ -11,7 +11,7 @@ export default function FirstScene(): ReactNode {
     <ExampleScene
       headingId="first-scene-heading"
       start={start}
-      canvasLabel="Example scene: a turquoise square drifting across a dark canvas. The arrow keys steer it."
+      canvasLabel="First scene: a turquoise square drifting across a dark canvas. The arrow keys steer it."
       running="The scene is running. The arrow keys steer the square while the canvas has focus."
       fallback={{
         src: "/img/first-scene-fallback.svg",
