@@ -27,10 +27,11 @@ export const SECTIONS: readonly { label: string; pages: readonly string[] }[] = 
   { label: "API", pages: ["/ngne-docs/engine/api/browser-game", "/ngne-docs/engine/api/frame"] },
 ];
 
-/** The home page, the Contributing page and the layout samples: the parts every reading page shares. */
+/** The home page, the Contributing and Help pages and the layout samples: the parts every reading page shares. */
 export const LAYOUT_PAGES: readonly SitePage[] = [
   { name: "home", path: "/ngne-docs/" },
   { name: "contributing", path: "/ngne-docs/contributing" },
+  { name: "help", path: "/ngne-docs/help" },
   { name: "tutorial", path: "/ngne-docs/layouts/tutorial/change-a-setting" },
   { name: "editor guide", path: "/ngne-docs/layouts/editor-guide" },
   { name: "API entry", path: "/ngne-docs/layouts/api-entry" },

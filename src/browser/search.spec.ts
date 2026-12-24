@@ -6,6 +6,7 @@ const cases = [
   { query: "Import and quantize", page: "/ngne-docs/sprite-editor/guide", title: "User guide" },
   { query: "Import a Tiled map", page: "/ngne-docs/tilemap-editor/guide", title: "User guide" },
   { query: "fixed-step", page: "/ngne-docs/engine/architecture", title: "Engine Architecture" },
+  { query: "black screen", page: "/ngne-docs/help", title: "Help" },
 ];
 
 for (const { query, page: target, title } of cases) {

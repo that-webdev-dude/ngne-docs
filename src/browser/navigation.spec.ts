@@ -1,5 +1,5 @@
 // The site's navigation: its sections in their fixed order, the pages each one leads to, and the
-// footer's Contributing link and reuse terms.
+// footer's Help and Contributing links and reuse terms.
 import { expect, test, waitForHydration, type Page } from "./environment.ts";
 import { SECTIONS } from "./pages.ts";
 
@@ -63,6 +63,30 @@ for (const width of [1280, 997, 996, 375]) {
     await expect(searchBox(page)).toBeInViewport({ ratio: 1 });
   });
 }
+
+test("the footer of every page links to the Help page", async ({ page }) => {
+  await open(page, "/ngne-docs/");
+  // The sitemap lists every page of the build; read each one's own HTML.
+  const footers = await page.evaluate(async () => {
+    const parse = async (url: string, type: DOMParserSupportedType) =>
+      new DOMParser().parseFromString(await (await fetch(url)).text(), type);
+    const sitemap = await parse("/ngne-docs/sitemap.xml", "text/xml");
+    const paths = [...sitemap.querySelectorAll("loc")].map((loc) => new URL(loc.textContent).pathname);
+    return Promise.all(
+      paths.map(async (path) => {
+        const links = (await parse(path, "text/html")).querySelectorAll('footer a[href="/ngne-docs/help"]');
+        return { path, links: [...links].map((link) => link.textContent) };
+      }),
+    );
+  });
+  const paths = footers.map(({ path }) => path);
+  expect(paths).toEqual(expect.arrayContaining(["/ngne-docs/", "/ngne-docs/help", ...SECTIONS.flatMap(({ pages }) => pages)]));
+  expect(footers).toEqual(paths.map((path) => ({ path, links: ["Help"] })));
+
+  await page.getByRole("contentinfo").getByRole("link", { name: "Help" }).click();
+  await expect(page).toHaveURL(/\/ngne-docs\/help$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Help" })).toBeVisible();
+});
 
 test("the footer links to the Contributing page and to the reuse terms", async ({ page }) => {
   await open(page, "/ngne-docs/");

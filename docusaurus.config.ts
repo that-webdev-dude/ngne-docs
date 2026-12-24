@@ -261,6 +261,7 @@ export default async function createConfig(): Promise<Config> {
           {
             title: "This site",
             items: [
+              { label: "Help", to: "/help" },
               { label: "Contributing", to: "/contributing" },
               { label: "Layout samples", to: "/layouts" },
             ],

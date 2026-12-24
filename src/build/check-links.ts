@@ -63,11 +63,13 @@ function checkSearch(): boolean {
     { term: "Your first tilemap", page: `${BASE}tilemap-editor/first-tilemap`, where: "page title", documents: titles },
     { term: "Controllable sprite", page: `${BASE}examples/controllable-sprite`, where: "page title", documents: titles },
     { term: "BrowserGame", page: `${BASE}engine/api/browser-game`, where: "page title", documents: titles },
+    { term: "Help", page: `${BASE}help`, where: "page title", documents: titles },
     { term: "Import and quantize", page: `${BASE}sprite-editor/guide`, where: "heading", documents: headings },
     { term: "Import a Tiled map", page: `${BASE}tilemap-editor/guide`, where: "heading", documents: headings },
     { term: "Export folder", page: `${BASE}tilemap-editor/formats`, where: "heading", documents: headings },
     { term: "Sprite atlas", page: `${BASE}sprite-editor/formats`, where: "heading", documents: headings },
     { term: "fixed-step", page: `${BASE}engine/architecture`, where: "text", documents: contents },
+    { term: "Black screen", page: `${BASE}help`, where: "text", documents: contents },
   ];
   let passed = true;
   for (const { term, page, where, documents } of expectations) {

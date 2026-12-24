@@ -1,0 +1,191 @@
+---
+title: Help
+description: Fix a first @ngne/core game that does not run, from a black screen to missing sound, or report a problem.
+---
+
+import PinnedSource from "@site/src/components/PinnedSource";
+
+# Help
+
+Find what you see, fix it and check the fix. The steps use the first project, which you can download
+from [Controllable sprite](/examples/controllable-sprite#download-the-project), and Chrome.
+
+## Read the error first {#read-the-error}
+
+The first project shows the errors of the running game **below the canvas**. The first line is often only
+"Scene preparation failed". It doesn't say why: **the cause is on the next line**.
+
+| Message | Go to |
+| --- | --- |
+| "WebGPU adapter unavailable. Enable browser hardware acceleration" | [WebGPU is unavailable](#webgpu-unavailable) |
+| "NGNE requires WebGPU. Use a supported browser with hardware acceleration enabled" | [The address is not secure](#insecure-address), then [WebGPU is unavailable](#webgpu-unavailable) |
+| "The source image could not be decoded." or "Image load failed: 404" | [An image does not load](#image-does-not-load) |
+| "Texture is not ready: character" | [Black screen or empty canvas](#black-screen) |
+| "The game is not running", above the canvas | [The game is not running](#not-running) |
+
+In your own project, unwrap the error the same way:
+[`src/errors.ts`](@site/examples/first-project/src/errors.ts) reads the errors inside an error, and
+[`src/main.ts`](@site/examples/first-project/src/main.ts) passes it every error of the game.
+
+## WebGPU is unavailable {#webgpu-unavailable}
+
+- **You see:** no picture, and one of the two WebGPU messages above.
+- **Check:** open `chrome://gpu` and find **WebGPU** in the list at the top. It should say **Hardware
+  accelerated**.
+- **Fix:** in Chrome, open `chrome://settings/system`, turn on **Use graphics acceleration when
+  available** and restart the browser. If the browser has no WebGPU, use the current Chrome or Edge on a
+  desktop computer.
+- **Confirm:** reload the game. The message is gone and the character appears.
+
+The engine <PinnedSource product="engine" path="README.md#status-and-platform-support">draws only with
+WebGPU and hardware acceleration</PinnedSource>.
+
+## The address is not secure {#insecure-address}
+
+- **You see:** "NGNE requires WebGPU…" at a network address over HTTP, such as
+  `http://192.168.1.20:5173`, while the same browser runs the game at `localhost`.
+- **Check:** open the browser's console (F12) and enter `isSecureContext`. If it answers `false`, the
+  address is the problem.
+- **Fix:** on the computer that runs the game, open the `http://localhost` address that `npm run dev`
+  prints. For another device, serve the game over HTTPS.
+- **Confirm:** `isSecureContext` answers `true` and the game starts.
+
+Browsers offer WebGPU only on <PinnedSource product="engine" path="docs/contracts/browser-and-presentation.md#platform-and-lifecycle">a
+secure origin: HTTPS or localhost</PinnedSource>.
+
+## The game is not running {#not-running}
+
+- **You see:** "The game is not running", and no picture.
+- **Check:** look at how the address starts.
+- **Fix:**
+  - **`file://`:** the page was opened from disk. Open a terminal in the project folder, run `npm ci`, then
+    `npm run dev`, and open the address it prints. The built `dist/index.html` needs a server too: run
+    `npm run preview`.
+  - **`http://localhost`:** the code has a mistake. Read the error over the page or in the browser's console
+    (F12), and correct the code. "does not provide an export named" means that a name in an `import` is
+    wrong; the link beside the error opens the file with that `import`.
+- **Confirm:** reload the `http://localhost` address. The text is gone and the character appears.
+
+## Black screen or empty canvas {#black-screen}
+
+- **You see:** a canvas without your sprites.
+- **Check:** first, [read the error](#read-the-error) below the canvas. If there is none, look at the
+  canvas colour:
+  - **The background colour of the game** (`clear` in `src/main.ts`): the game runs, but draws nothing
+    that you can see.
+  - **The colour of the page:** the game has not started. Look for an `await` in `src/main.ts` that never
+    finishes, such as [`unlock()` while the page loads](#no-sound).
+- **Fix:** in `src/scene.ts`, check these in order:
+  1. `scene.render` calls `frame.sprite` or `frame.rect`.
+  2. `x` and `y` are inside the canvas. They are the <PinnedSource product="engine" path="docs/guide.md#your-first-scene">centre
+     of what you draw, in the game's own pixels</PinnedSource>: 0 to 320 and 0 to 180 in the first project.
+  3. `width` and `height` are more than 0.
+  4. For "Texture is not ready: character", the image is in the scene's `assets` list. The engine
+     <PinnedSource product="engine" path="docs/guide.md#image-sprites">loads the images listed
+     there</PinnedSource>.
+- **Confirm:** in `frame.sprite`, set `x` to `160` and `y` to `90` for a moment. The sprite appears in the
+  middle; then put your own values back.
+
+## An image does not load {#image-does-not-load}
+
+- **You see:** one of these. For a wrong path, it depends on the server:
+  - "The source image could not be decoded.", with `npm run dev` or `npm run preview`. For a missing file,
+    Vite answers with the HTML page instead of a 404, and a page is not an image.
+  - "Image load failed: 404", on a server that reports missing files.
+- **Check:** run the game with `npm run dev`: a built game can hold a small image inside its JavaScript, and
+  **Network** doesn't list it then. Open the browser's developer tools (F12), select **Network** and
+  reload. Select the image: its **Content-Type** should be an image type, such as `image/png`.
+- **Fix:**
+  - **The type is `text/html`:** the path is wrong. Correct it in
+    `new URL("../assets/character.png", import.meta.url)`. It starts from the folder of the file that
+    contains it, here `src/`. Match the file's name exactly, capitals included.
+  - **The type is right:** the file is damaged or is not a real image. Export it again.
+- **Confirm:** reload. The message is gone and the image appears.
+
+`npm run build` succeeds even when an image is missing. Look for "doesn't exist at build time" in what it
+prints.
+
+## Keys do nothing {#keys-do-nothing}
+
+- **You see:** the game runs, but the character does not move.
+- **Check:** click the canvas, then press an arrow key.
+- **Fix:** if the character moves now, the canvas did not have focus: the engine <PinnedSource product="engine" path="docs/guide.md#browser-input">reads
+  the keyboard only while the canvas has it</PinnedSource>. In your own project, give the canvas
+  `tabindex="0"`, and call `canvas.focus()` once the game has started. Without `tabindex`, a click does
+  not help either.
+- **Confirm:** reload and press an arrow key without clicking first.
+
+If the canvas has focus and a key still does nothing, check its name in the code. It is the name of the
+physical key, such as `ArrowRight`, `Space` or `KeyA`.
+
+## Blurry pixels {#blurry-pixels}
+
+- **You see:** soft edges on pixel art.
+- **Check:** in the page's CSS, look for `image-rendering: pixelated` on the canvas. The browser smooths
+  the picture when it enlarges the canvas without it.
+- **Fix:** add `image-rendering: pixelated` to the canvas. If only one image is blurry, remove
+  `filter: "linear"` from its `imageAsset`: images are <PinnedSource product="engine" path="docs/contracts/browser-and-presentation.md#texture-sampling">sharp
+  by default</PinnedSource>.
+- **Confirm:** reload. Each pixel of the character is a block with hard edges.
+
+## Stretched or wrongly sized picture {#wrong-size}
+
+The game has two sizes. The **logical size** is `width` and `height` in `new BrowserGame`: 320 × 180 in the
+first project. The **CSS size** is how large the page shows it, and <PinnedSource product="engine" path="docs/guide.md#your-first-scene">does
+not change the logical size</PinnedSource>.
+
+- **You see:** a character that is too wide, too tall, too small or too large.
+- **Check:** in the developer tools (F12), select **Elements** and point at the canvas to see its CSS size.
+  Divide its width by its height, and do the same with the logical size.
+- **Fix:**
+  - **Stretched:** the two results differ. Set only the width in CSS and keep `height: auto`.
+  - **The whole canvas is too small or too large:** change its CSS width.
+  - **The canvas is right, but everything in it is too small or too large:** change the logical size. A
+    smaller one makes everything look larger.
+- **Confirm:** the two results are the same, and the character has the same proportions as in its image.
+
+## No sound {#no-sound}
+
+The first project has no sound; this is for a game that you added it to.
+
+- **You see:** the game runs without an error, but is silent.
+- **Check:** look for `app.audio.unlock()` in your code. Until it runs, the engine drops every sound
+  without a message. Check too that the browser tab is not muted.
+- **Fix:** call `app.audio.unlock()` when the player first clicks or presses a key: browsers
+  <PinnedSource product="engine" path="README.md#status-and-platform-support">allow sound only after
+  that</PinnedSource>. Don't `await` it while the page loads: it waits for the player, and the game
+  doesn't start.
+- **Confirm:** reload, click the canvas and do what plays the sound.
+
+The engine's guide has <PinnedSource product="engine" path="docs/guide.md#audio-example">an audio
+example</PinnedSource>.
+
+## Editor problems {#editor-problems}
+
+The tutorials say what to do when a save or an export does not work:
+
+- **NGNE Sprite Editor:** [saving](/sprite-editor/first-sprite#6-save-close-and-reopen-the-project) and
+  [exporting](/sprite-editor/first-sprite#check-the-exported-files).
+- **NGNE Tilemap Editor:** [saving](/tilemap-editor/first-tilemap#5-save-close-and-reopen-the-project) and
+  [exporting](/tilemap-editor/first-tilemap#check-the-exported-files).
+
+## Known limits and requirements {#limits-and-requirements}
+
+[Is NGNE right for me?](/get-started/is-ngne-right-for-me) lists [what you
+need](/get-started/is-ngne-right-for-me#what-you-need), [which browsers and systems are
+unverified](/get-started/is-ngne-right-for-me#supported-and-unverified-environments) and [the
+limits](/get-started/is-ngne-right-for-me#limits).
+
+## Report a problem {#report-a-problem}
+
+If nothing here helps, report it with:
+
+- **The product and its version.** For the engine, run `npm ls @ngne/core` in the project folder. In an
+  editor, open **Help**, then **About**, and select **Copy version info**
+  ([Sprite Editor](/sprite-editor/guide), [Tilemap Editor](/tilemap-editor/guide)).
+- **The browser and its version**, from `chrome://version` in Chrome.
+- **The system:** its name and version, and the graphics card.
+- **The steps** that lead to the problem, from the start.
+- **What you expected**, and **what happened**, with the whole error message.
+
+Then open an issue in [the repository of the product it is about](/contributing).
