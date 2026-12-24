@@ -23,7 +23,7 @@ export const SECTIONS: readonly { label: string; pages: readonly string[] }[] = 
     ],
   },
   { label: "Engine", pages: ["/ngne-docs/engine/architecture"] },
-  { label: "Examples", pages: ["/ngne-docs/examples/first-scene", "/ngne-docs/examples/sprite-on-map"] },
+  { label: "Examples", pages: ["/ngne-docs/examples/first-scene", "/ngne-docs/examples/sprite-on-map", "/ngne-docs/examples/controllable-sprite"] },
   { label: "API", pages: ["/ngne-docs/engine/api/browser-game", "/ngne-docs/engine/api/frame"] },
 ];
 
@@ -73,6 +73,7 @@ export const EDITOR_PAGES: readonly SitePage[] = [
 export const EXAMPLE_PAGES: readonly SitePage[] = [
   { name: "first scene", path: "/ngne-docs/examples/first-scene" },
   { name: "sprite on a map", path: "/ngne-docs/examples/sprite-on-map" },
+  { name: "controllable sprite", path: "/ngne-docs/examples/controllable-sprite" },
 ];
 
 /** Imported pages with Mermaid diagrams: how many each draws, and the generated Markdown it is built from. */

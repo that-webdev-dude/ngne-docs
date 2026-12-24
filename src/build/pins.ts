@@ -1,7 +1,7 @@
 // Reads the pin manifest (src/data/pins.json) and the public suite description
 // (static/suite.json). Every build input is taken from these two files.
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 export interface EnginePin {
@@ -70,12 +70,30 @@ export interface TilesetPin {
   files: Record<string, string>;
 }
 
+/** A plain PNG exported from an editor, used by an example. Not an editor bundle, so it has no data format. */
+export interface ImagePin {
+  id: string;
+  /** The `editors` entry of the editor that wrote it. */
+  editor: string;
+  /** The editor release that wrote it. */
+  release: string;
+  /** The PNG, one of `files`. */
+  image: string;
+  /** Its size in pixels. */
+  size: { width: number; height: number };
+  /** Folder of the image, relative to the site. */
+  dir: string;
+  /** Every file in the folder, with its Git blob hash. */
+  files: Record<string, string>;
+}
+
 export interface Pins {
   engine: EnginePin;
   editors: EditorPin[];
   imports: ImportPin[];
   exports: ExportPin[];
   tilesets: TilesetPin[];
+  images: ImagePin[];
   api: { product: string; entry: string; inventory: string; symbols: string[] };
 }
 
@@ -137,7 +155,7 @@ export function snapshotDir(siteDir: string, source: ProductSource): string {
 }
 
 export function repositoryName(repository: string): string {
-  const name = new URL(repository).pathname.split("/").filter(Boolean).pop();
+  const name = new URL(repository).pathname.split("/").filter(Boolean).at(-1);
   if (!name) throw new Error(`Cannot read a repository name from ${repository}`);
   return name;
 }
@@ -163,7 +181,7 @@ export function checkInstalledEngine(siteDir: string, pins: Pins): string {
 }
 
 /** Lists how a pin's editor and release differ from the pinned editors. */
-function releaseProblems(pins: Pins, pin: ExportPin | TilesetPin): string[] {
+function releaseProblems(pins: Pins, pin: ExportPin | TilesetPin | ImagePin): string[] {
   const editor = pins.editors.find((entry) => entry.id === pin.editor);
   if (!editor) return [`${pin.id}: no editor "${pin.editor}" in ${PINS_PATH}`];
   return editor.release === pin.release ? [] : [`${pin.id}: release ${pin.release}, editor pin ${editor.release}`];
@@ -182,9 +200,9 @@ function formatProblems(pins: Pins, pin: ExportPin): string[] {
 }
 
 /** Reads a pin's folder: the content of each pinned file, and every file added, missing or changed. */
-function readPinnedFolder(siteDir: string, pin: ExportPin | TilesetPin): { contents: Map<string, Buffer>; problems: string[] } {
+function readPinnedFolder(siteDir: string, pin: Pick<ExportPin, "dir" | "files">): { contents: Map<string, Buffer>; problems: string[] } {
   const dir = path.join(siteDir, pin.dir);
-  const present = readdirSync(dir);
+  const present = existsSync(dir) ? readdirSync(dir) : [];
   const contents = new Map<string, Buffer>();
   const problems = present.filter((name) => !(name in pin.files)).map((name) => `${pin.dir}/${name}: not in the pin`);
   for (const [file, blob] of Object.entries(pin.files)) {
@@ -214,7 +232,8 @@ export function exportProblems(siteDir: string, pins: Pins, pin: ExportPin): str
     const data = JSON.parse(content.toString("utf8")) as { format?: unknown; version?: unknown; generator?: unknown };
     if (editor && data.generator !== undefined) {
       const generator = `${repositoryName(editor.repository)} ${pin.release}`;
-      if (data.generator !== generator) problems.push(`${pin.dir}/${file}: written by ${String(data.generator)}, not ${generator}`);
+      const writer = typeof data.generator === "string" ? data.generator : JSON.stringify(data.generator);
+      if (writer !== generator) problems.push(`${pin.dir}/${file}: written by ${writer}, not ${generator}`);
     }
     if (data.format !== pin.format.name) continue;
     formatFiles++;
@@ -222,6 +241,11 @@ export function exportProblems(siteDir: string, pins: Pins, pin: ExportPin): str
   }
   if (formatFiles === 0) problems.push(`${pin.id}: no ${pin.format.name} file in ${pin.dir}`);
   return problems;
+}
+
+/** Reads a PNG's size: it starts with its 8-byte signature and the IHDR chunk, whose data opens with the size. */
+function pngSize(image: Buffer): { width: number; height: number } {
+  return { width: image.readUInt32BE(16), height: image.readUInt32BE(20) };
 }
 
 /**
@@ -235,12 +259,28 @@ export function tilesetProblems(siteDir: string, pins: Pins, pin: TilesetPin): s
   if (!(pin.image in pin.files)) problems.push(`${pin.id}: no PNG "${pin.image}" in the pin`);
   const image = contents.get(pin.image);
   if (!image) return problems;
-  // A PNG starts with its 8-byte signature and the IHDR chunk, whose data opens with the size.
-  const [width, height] = [image.readUInt32BE(16), image.readUInt32BE(20)];
+  const { width, height } = pngSize(image);
   const { tileWidth, tileHeight, tiles } = pin.grid;
   const whole = width % tileWidth === 0 && height % tileHeight === 0;
   if (!whole || (width / tileWidth) * (height / tileHeight) !== tiles) {
     problems.push(`${pin.dir}/${pin.image}: ${width}×${height} is not a grid of ${tiles} tiles of ${tileWidth}×${tileHeight}`);
+  }
+  return problems;
+}
+
+/**
+ * Lists every way an example's image differs from its pin: another editor release, a file added,
+ * missing or changed, or another size. Empty when the image is exactly as exported.
+ */
+export function imageProblems(siteDir: string, pins: Pins, pin: ImagePin): string[] {
+  const { contents, problems } = readPinnedFolder(siteDir, pin);
+  problems.unshift(...releaseProblems(pins, pin));
+  if (!(pin.image in pin.files)) problems.push(`${pin.id}: no PNG "${pin.image}" in the pin`);
+  const image = contents.get(pin.image);
+  if (!image) return problems;
+  const { width, height } = pngSize(image);
+  if (width !== pin.size.width || height !== pin.size.height) {
+    problems.push(`${pin.dir}/${pin.image}: ${width}×${height}, not ${pin.size.width}×${pin.size.height}`);
   }
   return problems;
 }

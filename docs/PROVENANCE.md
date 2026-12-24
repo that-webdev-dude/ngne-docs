@@ -15,8 +15,8 @@ those records at the release named here; the editor's record is authoritative.
 | NGNE Tilemap Editor | <https://github.com/that-webdev-dude/ngne-tilemap-editor> | `v1.3.1` | `047b25433a76da676013a78ce0a5b8a2c8682279` | MIT, Copyright (c) 2026 Fabio Barracano | [`docs/PROVENANCE.md`](https://github.com/that-webdev-dude/ngne-tilemap-editor/blob/047b25433a76da676013a78ce0a5b8a2c8682279/docs/PROVENANCE.md) |
 
 The Git blob hash of every copied page is in [`src/data/pins.json`](../src/data/pins.json), under
-`imports`, and that of every sample file the editors wrote under `exports` and `tilesets`. They are
-not repeated here.
+`imports`, and that of every sample file the editors wrote under `exports`, `tilesets` and
+`images`. They are not repeated here.
 
 ## Files
 

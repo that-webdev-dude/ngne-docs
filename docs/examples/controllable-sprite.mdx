@@ -1,0 +1,50 @@
+---
+title: Controllable sprite
+description: A character that the arrow keys move, in one @ngne/core scene, with the complete project to download.
+sidebar_position: 3
+pagination_prev: null
+pagination_next: null
+---
+
+import ControllableSprite from "@site/src/components/ControllableSprite";
+import Download from "@site/src/components/Download";
+import PinnedSource from "@site/src/components/PinnedSource";
+import pins from "@site/src/data/pins.json";
+
+# Controllable sprite
+
+One `@ngne/core` {pins.engine.version} scene that draws a character and moves it with the arrow
+keys, inside the canvas. The scene starts only when you press **Start**, and **Stop** or leaving
+the page releases it. Where WebGPU is unavailable, an image of the scene is shown instead.
+
+<ControllableSprite />
+
+## Source
+
+The scene is [`examples/first-project/src/scene.ts`](@site/examples/first-project/src/scene.ts).
+Its constants set where the character starts and how fast it moves. The other files of the
+project's own code are:
+
+- [`src/main.ts`](@site/examples/first-project/src/main.ts), which runs the scene on the project's
+  own page;
+- [`src/errors.ts`](@site/examples/first-project/src/errors.ts), which shows errors on that page.
+
+The engine's guide explains <PinnedSource product="engine" path="docs/guide.md#image-sprites">image
+sprites</PinnedSource>, <PinnedSource product="engine" path="docs/guide.md#browser-input">keyboard
+input</PinnedSource> and <PinnedSource product="engine" path="docs/guide.md#interpolation">interpolation</PinnedSource>.
+
+## Download the project
+
+<Download name="first-project.zip">[first-project.zip](pathname:///ngne-docs/downloads/first-project.zip)</Download>
+holds the complete project: the scene, its page, the character's image and the build
+configuration. It needs Node.js 24 or later. Extract it, open a terminal in the `first-project`
+folder and run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Then open the address it prints. The code is under the MIT License and the image under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); the project's `README.md` states
+both.

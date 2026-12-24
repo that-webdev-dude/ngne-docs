@@ -7,6 +7,7 @@ import {
   checkInstalledEngine,
   exportProblems,
   gitBlobHash,
+  imageProblems,
   loadPins,
   loadSuite,
   productSource,
@@ -179,6 +180,40 @@ test("tilesetProblems reports a changed, missing or extra file, another release 
     assert.match(problems.join("\n"), /extra\.txt: not in the pin/);
     assert.match(problems.join("\n"), /b\.png: missing/);
     assert.match(problems.join("\n"), /a\.ngsprite: changed since export/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("the first project's image is exactly as exported, 16×16 pixels", () => {
+  assert.deepEqual(
+    pins.images.map(({ id, editor, dir, image, size }) => [id, editor, `${dir}/${image}`, size]),
+    [["character", "sprite-editor", "examples/first-project/assets/character.png", { width: 16, height: 16 }]],
+  );
+  for (const pin of pins.images) assert.deepEqual(imageProblems(siteDir, pins, pin), [], pin.id);
+});
+
+test("imageProblems reports a changed or missing image, an extra file, another release and another size", () => {
+  const [pin] = pins.images;
+  const dir = mkdtempSync(path.join(os.tmpdir(), "ngne-docs-image-"));
+  try {
+    const copy = { ...pin, dir: path.relative(siteDir, dir) };
+    assert.match(imageProblems(siteDir, pins, copy).join("\n"), /character\.png: missing/);
+
+    const content = readFileSync(path.join(siteDir, pin.dir, pin.image));
+    writeFileSync(path.join(dir, pin.image), content);
+    assert.deepEqual(imageProblems(siteDir, pins, copy), []);
+    const size = imageProblems(siteDir, pins, { ...copy, release: "0.0.0", size: { width: 32, height: 16 } });
+    assert.equal(size.length, 2, size.join("\n"));
+    assert.match(size.join("\n"), /release 0\.0\.0/);
+    assert.match(size.join("\n"), /character\.png: 16×16, not 32×16/);
+
+    writeFileSync(path.join(dir, pin.image), Buffer.concat([content, Buffer.from([0])]));
+    writeFileSync(path.join(dir, "extra.txt"), "");
+    const problems = imageProblems(siteDir, pins, copy);
+    assert.equal(problems.length, 2, problems.join("\n"));
+    assert.match(problems.join("\n"), /extra\.txt: not in the pin/);
+    assert.match(problems.join("\n"), /character\.png: changed since export/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

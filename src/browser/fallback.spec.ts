@@ -12,6 +12,11 @@ const SCENES = [
     image: /A grass map crossed by a dirt path, with a small magenta figure/,
     source: "examples/sprite-on-map/scene.ts",
   },
+  {
+    path: "/ngne-docs/examples/controllable-sprite",
+    image: /A blue-grey background with a small figure in a red hood/,
+    source: "examples/first-project/src/scene.ts",
+  },
 ];
 
 for (const scene of SCENES) {

@@ -3,6 +3,7 @@ import path from "node:path";
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
 import { darkCodeTheme, lightCodeTheme } from "./src/config/code-themes.ts";
+import { writeDownloads } from "./src/build/first-project.ts";
 import { apiSlug, generate } from "./src/build/generate.ts";
 import { editorSidebar } from "./src/config/editor-sidebar.ts";
 import { loadPins, loadSuite, PINS_PATH, SUITE_PATH } from "./src/build/pins.ts";
@@ -213,6 +214,11 @@ export default async function createConfig(): Promise<Config> {
             path.join(fonts, "inter-LICENSE.txt"),
           );
         },
+      }),
+      // The first project's two ZIPs, written from the files in examples/ and not committed.
+      () => ({
+        name: "ngne-docs-project-downloads",
+        postBuild: ({ outDir }) => writeDownloads(siteDir, outDir),
       }),
     ],
 

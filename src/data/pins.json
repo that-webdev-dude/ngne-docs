@@ -178,6 +178,22 @@
       }
     }
   ],
+  "images": [
+    {
+      "id": "character",
+      "editor": "sprite-editor",
+      "release": "1.4.0",
+      "image": "character.png",
+      "size": {
+        "width": 16,
+        "height": 16
+      },
+      "dir": "examples/first-project/assets",
+      "files": {
+        "character.png": "824435a6a5dcfe18cba038788affae58e5db18f8"
+      }
+    }
+  ],
   "api": {
     "product": "engine",
     "entry": "dist/engine/index.d.ts",

@@ -6,9 +6,10 @@
     "moduleResolution": "bundler",
     "jsx": "preserve",
     "allowJs": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "paths": { "@site/*": ["./*"] },
+    // The starter's main.ts takes the place of the finished one, beside the project's other files.
+    "rootDirs": ["examples/first-project/src", "examples/first-project-steps/starter"],
     "strict": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,

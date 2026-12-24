@@ -1,38 +1,7 @@
-import { expect, requireAdapter, test, type Page } from "./environment.ts";
+import { expect, requireAdapter, test } from "./environment.ts";
+import { events, expectFramesRunning, expectFramesStopped, instrument, waitForFrames } from "./scene-probe.ts";
 
 const SCENE = "/ngne-docs/examples/first-scene";
-
-/** Counts animation frame requests and records the scene's state events on window. */
-async function instrument(page: Page): Promise<void> {
-  await page.addInitScript(() => {
-    const record = window as unknown as { frames: number; sceneEvents: string[] };
-    record.frames = 0;
-    record.sceneEvents = [];
-    const request = window.requestAnimationFrame.bind(window);
-    window.requestAnimationFrame = (callback) => {
-      record.frames++;
-      return request(callback);
-    };
-    window.addEventListener("ngne-docs:scene", (event) => {
-      record.sceneEvents.push((event as CustomEvent<{ state: string }>).detail.state);
-    });
-  });
-}
-
-const frames = (page: Page) => page.evaluate(() => (window as unknown as { frames: number }).frames);
-const events = (page: Page) => page.evaluate(() => (window as unknown as { sceneEvents: string[] }).sceneEvents);
-
-async function expectFramesStopped(page: Page): Promise<void> {
-  const before = await frames(page);
-  await page.waitForTimeout(500);
-  expect(await frames(page), "no frames are requested after release").toBeLessThanOrEqual(before + 1);
-}
-
-async function expectFramesRunning(page: Page): Promise<void> {
-  const before = await frames(page);
-  await page.waitForTimeout(500);
-  expect(await frames(page), "frames are requested while running").toBeGreaterThan(before + 10);
-}
 
 test.beforeEach(async ({ page }, testInfo) => {
   await instrument(page);
@@ -64,7 +33,7 @@ test("the scene waits for Start, runs, and Stop releases it, all by keyboard", a
   // The arrow keys belong to the scene while the canvas has focus: the page does not scroll.
   const scroll = await page.evaluate(() => window.scrollY);
   await page.keyboard.down("ArrowDown");
-  await page.waitForTimeout(300);
+  await waitForFrames(page, 20);
   await page.keyboard.up("ArrowDown");
   expect(await page.evaluate(() => window.scrollY)).toBe(scroll);
 

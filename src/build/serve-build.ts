@@ -18,6 +18,7 @@ const TYPES: Record<string, string> = {
   ".txt": "text/plain",
   ".ts": "text/plain",
   ".woff2": "font/woff2",
+  ".zip": "application/zip",
 };
 
 /** Maps a URL path to a build file as GitHub Pages does: the exact file, then .html, then index.html. */

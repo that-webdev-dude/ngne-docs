@@ -36,11 +36,12 @@ Checks:
 
 | Command | What it checks |
 | --- | --- |
-| `npm run check` | Type check, unit tests, build, then the link and search check below. CI runs it on every push and pull request. |
+| `npm run check` | Type check, unit tests, build, then the link and search check and the project check below. CI runs it on every push and pull request. |
 | `npm run typecheck` | Site, build scripts and examples, then the build scripts again with only the syntax Node can strip (`src/build/tsconfig.json`). |
-| `npm test` | Unit tests of the build scripts (`src/build/*.test.ts`). |
+| `npm test` | Unit tests (`src/**/*.test.ts`): the build scripts, the pinned files, and the first project's scene, run without a browser. |
 | `npm run check:links` | Serves `build/` under `/ngne-docs/` and checks every page, link, anchor, image and download, then the search index. Add `-- --external` to fetch links to other sites too. |
-| `npm run test:browser` | After a build: the example scenes (including one drawn frame of the sample exports), their WebGPU fallbacks, search, the navigation sections and footer, the layout samples, the files the tilemap tutorial offers to download, and the Mermaid diagrams of the engine architecture page (drawn in both themes, at 375 px, and as a note with their source without JavaScript), in installed Google Chrome. It also scans the home page, the Contributing page, each layout sample, every page of the Get started and Editors sections, both example pages (with the fallback, and with the scene's controls where WebGPU is available) and the engine architecture page with its diagrams drawn, in the dark and light themes with [axe-core](https://github.com/dequelabs/axe-core) against the WCAG 2.0, 2.1 and 2.2 level A and AA rules, and fails on any violation; no rule is excluded. The scan does not replace a manual keyboard, focus, zoom and narrow-screen pass. Ends with each project's Chrome version, mode and WebGPU adapter, and every check that did not run. CI runs it after `npm run check`. |
+| `npm run check:projects` | After a build: extracts the first project's two ZIPs in a temporary folder outside the repository, installs each with `npm ci`, and builds the starter, both middle steps and the finished project. Fails if a build that draws the character does not hold its image. Needs the npm registry, and `unzip` on Linux and macOS. |
+| `npm run test:browser` | After a build: the example scenes (including one drawn frame of the sample exports, and the character moved with the arrow keys), their WebGPU fallbacks, search, the navigation sections and footer, the layout samples, the files the tilemap tutorial and the Controllable sprite page offer to download, and the Mermaid diagrams of the engine architecture page (drawn in both themes, at 375 px, and as a note with their source without JavaScript), in installed Google Chrome. It also scans the home page, the Contributing page, each layout sample, every page of the Get started and Editors sections, every example page (with the fallback, and with the scene's controls where WebGPU is available) and the engine architecture page with its diagrams drawn, in the dark and light themes with [axe-core](https://github.com/dequelabs/axe-core) against the WCAG 2.0, 2.1 and 2.2 level A and AA rules, and fails on any violation; no rule is excluded. The scan does not replace a manual keyboard, focus, zoom and narrow-screen pass. Ends with each project's Chrome version, mode and WebGPU adapter, and every check that did not run. CI runs it after `npm run check`. |
 
 What CI covers: on every push and pull request, CI runs `npm run check`, then
 `npm run test:browser` against the same build in the runner's Google Chrome, with a virtual
@@ -117,6 +118,36 @@ that tile size. The type check compiles the generated modules against the pinned
 [Your first sprite](docs/sprite-editor/first-sprite.mdx) tutorial uses the character, and
 [Your first tilemap](docs/tilemap-editor/first-tilemap.mdx) the tileset and the map.
 
+### First project
+
+[`examples/first-project/`](examples/first-project/) is a complete small game with its own
+`package.json` and lockfile: a character that the arrow keys move. Its
+[`src/scene.ts`](examples/first-project/src/scene.ts) also runs on the
+[Controllable sprite](docs/examples/controllable-sprite.mdx) page.
+[`examples/first-project-steps/`](examples/first-project-steps/) holds only the files that differ
+on the way there:
+
+- `starter/main.ts`: the starter's `src/main.ts`, without engine code. It reports whether the
+  browser gives a WebGPU adapter;
+- `rectangle/scene.ts`: a `src/scene.ts` that draws a coloured rectangle;
+- `image/scene.ts`: a `src/scene.ts` that draws the character without movement.
+
+The build writes two ZIPs into `build/downloads/`; they are not committed:
+
+- `first-project-starter.zip`: the project without `src/scene.ts`, with the starter's `src/main.ts`;
+- `first-project.zip`: the finished project.
+
+[`src/build/first-project.ts`](src/build/first-project.ts) lists the files of each, and both also hold
+this repository's `LICENSE`. `npm run check:projects` installs and builds them. The project's
+`@ngne/core` and TypeScript versions are the site's: `npm test` fails if they differ. After changing
+its `package.json`, run `npm install --package-lock-only` in its folder.
+
+The character, `assets/character.png`, is the first frame of the sample art's `hero`, exported from
+NGNE Sprite Editor as a 16×16 PNG. Its terms are CC0 1.0, and the code's are MIT; the project's
+[README](examples/first-project/README.md) states both. **Never edit the image by hand**: the
+`images` entry in `pins.json` records the editor release, the size and the hash, and `npm test`
+fails if the image is changed or missing.
+
 ## Contributing
 
 Every change follows the numbered rules in [RULES.md](RULES.md).
@@ -130,7 +161,7 @@ Each part of the site has its own reuse terms:
 | Text written for the site | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Pages imported or generated from a product's documentation | That product's own licence, MIT: [`@ngne/core`](https://github.com/that-webdev-dude/ngne/blob/main/LICENSE), [NGNE Sprite Editor](https://github.com/that-webdev-dude/ngne-sprite-editor/blob/main/LICENSE), [NGNE Tilemap Editor](https://github.com/that-webdev-dude/ngne-tilemap-editor/blob/main/LICENSE) |
 | Site code and example source | [MIT License](LICENSE) |
-| Sample artwork, including [`examples/sample-art/`](examples/sample-art/README.md) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Sample artwork, including [`examples/sample-art/`](examples/sample-art/README.md) and the first project's `character.png` | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | Code modules written by the editors' exports | The terms in each file's first lines |
 | Inter typeface | [SIL Open Font License 1.1](https://openfontlicense.org/) |
 

@@ -14,8 +14,9 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p src/build",
     "test": "node --test \"src/**/*.test.ts\"",
     "check:links": "node src/build/check-links.ts",
+    "check:projects": "node src/build/check-projects.ts",
     "test:browser": "playwright test --config src/browser/playwright.config.ts",
-    "check": "npm run typecheck && npm test && npm run build && npm run check:links"
+    "check": "npm run typecheck && npm test && npm run build && npm run check:links && npm run check:projects"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

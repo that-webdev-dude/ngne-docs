@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>First project</title>
+    <style>
+      body {
+        margin: 1rem;
+        font-family: system-ui, sans-serif;
+        color: #f4f4f4;
+        background: #1a1c2c;
+      }
+
+      /* The game draws 320 × 180 pixels; the page shows them larger, without blur. */
+      canvas {
+        display: block;
+        width: 100%;
+        max-width: 960px;
+        height: auto;
+        image-rendering: pixelated;
+      }
+
+      canvas:focus-visible {
+        outline: 3px solid #ffcd75;
+        outline-offset: 3px;
+      }
+
+      pre {
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>First project</h1>
+    <!-- src/main.ts removes this text. It stays when the script cannot run. -->
+    <p id="not-running">
+      The game is not running. This page does not work when it is opened from disk: in the project
+      folder, run <code>npm ci</code>, then <code>npm run dev</code>, and open the address it prints.
+    </p>
+    <canvas width="320" height="180" tabindex="0" aria-label="Game"></canvas>
+    <!-- src/errors.ts shows errors here. -->
+    <pre role="alert"></pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
