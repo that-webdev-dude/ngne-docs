@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { excerpt } from "./excerpt.ts";
+import { excerpt, lineList } from "./excerpt.ts";
 
 const source = [
   "// header",
@@ -30,6 +30,24 @@ test("highlighted text marks its line in file numbers and in excerpt numbers", (
   const result = excerpt(source, { region: "settings", highlight: "colour" });
   assert.deepEqual(result.highlighted, [4]);
   assert.equal(result.highlightRange, "{2}");
+});
+
+test("a previous version marks the lines that are new or changed since, and not the ones it repeats", () => {
+  const before = "a\nend\nb\nend\n";
+  // The old closing line is the last one, so the new block before it is marked whole.
+  assert.deepEqual(excerpt("open\nnew\n});\ny\n});\n", { previous: "open\nx\n});\n" }).highlighted, [2, 3, 4]);
+  assert.deepEqual(excerpt("a\nend\nb2\nend\n", { previous: before }).highlighted, [3]);
+  assert.deepEqual(excerpt("a\r\nend\r\nb\r\nx\r\nend\r\n", { previous: before }).highlighted, [4]);
+  assert.deepEqual(excerpt("b\nend\nx\n", { previous: before }).highlighted, [3]);
+  const region = excerpt(source, { region: "settings", previous: source.replace("0x83e8e1", "0xffb000").replace("// header", "// old") });
+  assert.deepEqual([region.highlighted, region.highlightRange], [[4], "{2}"]);
+  assert.throws(() => excerpt(before, { previous: before }), /no line that is new or changed/);
+});
+
+test("a caption names marked lines, with runs as ranges", () => {
+  assert.equal(lineList([9]), "Line 9");
+  assert.equal(lineList([4, 5]), "Lines 4–5");
+  assert.equal(lineList([2, 5, 6, 7, 12]), "Lines 2, 5–7 and 12");
 });
 
 test("a missing region, missing text or nested markers fail the build", () => {

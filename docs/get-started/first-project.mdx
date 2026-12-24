@@ -1,0 +1,312 @@
+---
+title: Your first project
+description: Build a small @ngne/core game in five steps, from an empty folder to a character that you move with the arrow keys, then change it on your own.
+sidebar_position: 2
+pagination_prev: null
+pagination_next: null
+---
+
+import CodeExcerpt from "@site/src/components/CodeExcerpt";
+import Download from "@site/src/components/Download";
+import PinnedSource from "@site/src/components/PinnedSource";
+import Screenshot from "@site/src/components/Screenshot";
+import project from "@site/examples/first-project/package.json";
+import packageJson from "@site/examples/first-project/package.json?raw";
+import tsconfigJson from "@site/examples/first-project/tsconfig.json?raw";
+import indexHtml from "@site/examples/first-project/index.html?raw";
+import errorsTs from "@site/examples/first-project/src/errors.ts?raw";
+import mainTs from "@site/examples/first-project/src/main.ts?raw";
+import sceneTs from "@site/examples/first-project/src/scene.ts?raw";
+import starterMainTs from "@site/examples/first-project-steps/starter/main.ts?raw";
+import rectangleSceneTs from "@site/examples/first-project-steps/rectangle/scene.ts?raw";
+import imageSceneTs from "@site/examples/first-project-steps/image/scene.ts?raw";
+
+# Your first project
+
+Build a small game in five steps: set up the project, draw a shape, draw a character, move the
+character with the arrow keys, then change the game on your own. You need to know TypeScript, but
+nothing about NGNE.
+
+## Before you start
+
+You need:
+
+- <PinnedSource product="engine" path="README.md#install">Node.js 24 or later</PinnedSource>, which
+  includes npm. To see your version, run `node --version` in a terminal;
+- the current Chrome or Edge on a desktop computer, with <PinnedSource product="engine" path="README.md#status-and-platform-support">WebGPU
+  and hardware acceleration</PinnedSource>. [Which browsers and systems are
+  unverified](/get-started/is-ngne-right-for-me#supported-and-unverified-environments);
+- a text editor and an internet connection.
+
+The project uses these exact versions: `@ngne/core` {project.dependencies["@ngne/core"]}, TypeScript{" "}
+{project.devDependencies.typescript} and [Vite](https://vite.dev/) {project.devDependencies.vite}, which
+serves the game while you write it and builds it.
+
+### The files
+
+These are the files of the finished game. You write only `src/main.ts` and `src/scene.ts`; the
+rest are ready in step 1.
+
+- `index.html`: the page, with the canvas and the area where errors appear
+- `package.json`: the versions and the commands
+- `tsconfig.json`: the TypeScript settings
+- `assets/`
+  - `character.png`: the character, 16 × 16 pixels
+- `src/`
+  - `errors.ts`: shows errors on the page
+  - `main.ts`: the script that the page starts. You replace it in step 2
+  - `scene.ts`: the game's scene. You create it in step 2
+
+The starter also holds a `README.md`, the `LICENSE` of the code and `package-lock.json`, which records the
+exact version of every package. The code is under the MIT License, and `character.png` is
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+## 1. Set up the project
+
+1. Download <Download name="first-project-starter.zip">[first-project-starter.zip](pathname:///ngne-docs/downloads/first-project-starter.zip)</Download>
+   and extract it.
+2. Open a terminal in the extracted folder that holds `package.json`, and install the packages:
+
+   ```sh
+   npm ci
+   ```
+
+3. Start the development server:
+
+   ```sh
+   npm run dev
+   ```
+
+4. Open the address it prints, such as `http://localhost:5173/`.
+
+Leave the server running: the page reloads each time you save a file. To stop it, press
+<kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal.
+
+<details>
+<summary>**Set up by hand**, from an empty folder, instead of the starter</summary>
+
+Create these five files in an empty folder, with the paths in their titles.
+
+<CodeExcerpt source={packageJson} file="package.json" />
+
+<CodeExcerpt source={tsconfigJson} file="tsconfig.json" />
+
+<CodeExcerpt source={indexHtml} file="index.html" />
+
+<CodeExcerpt source={errorsTs} file="src/errors.ts" />
+
+<CodeExcerpt source={starterMainTs} file="src/main.ts" />
+
+Then download <Download name="character.png">[character.png](@site/examples/first-project/assets/character.png)</Download>
+into a folder named `assets`, beside `src`.
+
+Open a terminal in the project folder and run:
+
+```sh
+npm install
+npm run dev
+```
+
+Open the address it prints.
+
+This leaves out the starter's `package-lock.json`. Only the versions in `package.json` are exact here:
+the packages that those need can be newer than the starter's. `npm install` writes a
+`package-lock.json` of your own; keep it.
+
+</details>
+
+**Checkpoint:** the page says "WebGPU is available. The project is ready for its first scene." The canvas
+below is still empty.
+
+<Screenshot
+  src="/img/first-project/ready.png"
+  width={1024}
+  height={240}
+  alt="A dark page with the title First project and the text: WebGPU is available. The project is ready for its first scene."
+  caption="The project after step 1."
+/>
+
+:::tip[If this didn't work]
+
+- **"No WebGPU adapter: this browser cannot run the game."** See [WebGPU is
+  unavailable](/help#webgpu-unavailable). If the address doesn't start with `http://localhost`, see [The
+  address is not secure](/help#insecure-address).
+- **"The game is not running."** See [The game is not running](/help#not-running).
+- **PowerShell says that running scripts is disabled.** Type `npm.cmd` <PinnedSource product="engine" path="README.md#install">in
+  place of `npm`</PinnedSource>.
+
+:::
+
+## 2. Draw a shape
+
+A game needs two parts: a **scene**, which says what to draw and what happens, and a **host**, which runs
+the scene on the page's canvas.
+
+Create `src/scene.ts`:
+
+<CodeExcerpt source={rectangleSceneTs} file="src/scene.ts" />
+
+`scene.render` registers the function that draws each frame. [`frame.rect`](/engine/api/frame#rect) takes
+the <PinnedSource product="engine" path="docs/guide.md#your-first-scene">position of the rectangle's
+centre, in the game's own pixels</PinnedSource>, then its width, its height and its colour. The canvas is
+320 × 180 of those pixels, so 160, 90 is the middle.
+
+Then replace everything in `src/main.ts`:
+
+<CodeExcerpt source={mainTs} file="src/main.ts" />
+
+[`BrowserGame`](/engine/api/browser-game) is the host. `prepare` gets the scene ready, and `start` runs it.
+`clear` is the background colour. Your own game would keep its progress in `state`; this one has none.
+
+**Checkpoint:** a small turquoise rectangle in the middle of a grey-blue canvas.
+
+<Screenshot
+  src="/img/first-project/rectangle.png"
+  width={1024}
+  height={720}
+  alt="The First project page with a grey-blue canvas in a yellow frame. A small turquoise square is in the middle."
+  caption="The game after step 2. The yellow frame means that the canvas has the keyboard's focus."
+/>
+
+:::tip[If this didn't work]
+
+- **The canvas is empty.** See [Black screen or empty canvas](/help#black-screen).
+- **There is an error over the page or "The game is not running."** See [The game is not
+  running](/help#not-running).
+- **There is a message below the canvas.** See [Read the error first](/help#read-the-error).
+
+:::
+
+## 3. Draw the character
+
+Replace the rectangle with the image in `assets/character.png`. Change `src/scene.ts` to this:
+
+<CodeExcerpt source={imageSceneTs} file="src/scene.ts" previous={rectangleSceneTs} highlightNote="new or changed in this step" />
+
+- `imageAsset` describes an image: a name of your choice and its address. It doesn't load anything yet.
+- `assets` lists the images that the scene needs. The engine <PinnedSource product="engine" path="docs/guide.md#image-sprites">loads
+  them while it prepares the scene</PinnedSource>, so they are ready before the first frame.
+- [`frame.sprite`](/engine/api/frame#sprite) draws the image whose name is in `texture`.
+
+**Who owns the image?** The engine does, not your scene. [The scene holds a claim on
+it](/engine/architecture#assets) while it needs it, and several scenes can share one image. Your code keeps
+only the description and its `id`, so there is nothing for you to load, copy to the graphics card or free.
+
+**Checkpoint:** the character stands where the rectangle was.
+
+<Screenshot
+  src="/img/first-project/character.png"
+  width={1024}
+  height={720}
+  alt="The First project page. A small figure in a red hood stands in the middle of the grey-blue canvas, in place of the square."
+  caption="The game after step 3."
+/>
+
+:::tip[If this didn't work]
+
+- **"The source image could not be decoded."** The path to the image is wrong, or the file is not where the
+  path says. See [An image does not load](/help#image-does-not-load).
+- **"Texture is not ready: character".** The image is not in `assets`. See [Black screen or empty
+  canvas](/help#black-screen).
+
+:::
+
+## 4. Move the character
+
+Now read the arrow keys and update the position. Change `src/scene.ts` to this:
+
+<CodeExcerpt source={sceneTs} file="src/scene.ts" previous={imageSceneTs} highlightNote="new or changed in this step" />
+
+### Update on ticks
+
+`scene.system` registers a function that runs on every **tick**. A tick is [a simulation step of a fixed
+length](/engine/architecture#main-terms), <PinnedSource product="engine" path="src/scene.ts#L254">1/60 of a
+second unless you set another</PinnedSource>, and `dt` is that length in seconds.
+
+- `down` says whether <PinnedSource product="engine" path="docs/guide.md#browser-input">a key is
+  held</PinnedSource>. Right minus left gives 1, −1 or 0.
+- `SPEED * dt` is the distance for one tick, so the speed is the same on a fast and on a slow screen.
+- `clamp` keeps the whole character inside the canvas. The position is its centre, so it stops half its
+  size from each edge.
+- `scene.resource` makes the position [belong to the scene](/engine/architecture#scene-resources).
+
+### Draw between ticks
+
+The screen has its own rhythm: [one frame can follow no tick, one tick or
+several](/engine/architecture#platform-frame-and-tick-commit). If each frame drew the latest position, the
+movement could look uneven.
+
+So the scene keeps the position before the last tick too. `alpha` says how far the frame is between the
+two, and `lerp` gives the point in between. This is <PinnedSource product="engine" path="docs/guide.md#interpolation">interpolation</PinnedSource>.
+It changes only what you see, never the position itself. The engine calls the `resetInterpolation` function
+when there is no earlier position to draw from, such as when the scene starts.
+
+**Checkpoint:** hold an arrow key and the character moves; release it and the character stops. It also
+stops at the edges of the canvas.
+
+To compare your files with the finished project, download{" "}
+<Download name="first-project.zip">[first-project.zip](pathname:///ngne-docs/downloads/first-project.zip)</Download>.
+You don't need it for the next step.
+
+:::tip[If this didn't work]
+
+- **The character is there but doesn't move.** Click the canvas and try again. See [Keys do
+  nothing](/help#keys-do-nothing).
+- **The character is gone.** See [Black screen or empty canvas](/help#black-screen).
+
+:::
+
+## 5. Change the game
+
+Make one change at a time, in the constants near the top of `src/scene.ts`. Before you save, say what you
+expect to see.
+
+### The speed
+
+`SPEED` is `80`: the character moves 80 pixels in a second. From the start to the right edge it moves 152
+pixels, which takes about two seconds. **What happens if you change it to `160`?**
+
+Save, then hold the right arrow key.
+
+<details>
+<summary>Result with `SPEED` at `160`</summary>
+
+The character reaches the right edge in about one second, half the time. It starts in the same place and
+stops at the same edge.
+
+</details>
+
+### The starting position
+
+`START_X` is `160`, the middle of the canvas's 320 pixels. **Where does the character start if you change it
+to `40`?**
+
+Save, and look before you press a key.
+
+<details>
+<summary>Result with `START_X` at `40`</summary>
+
+The character starts near the left edge, an eighth of the way across. Its height is the same, because
+`START_Y` did not change, and it moves at the speed you set before.
+
+</details>
+
+**Checkpoint:** both results match what the page describes. You can now change the game without a file to
+copy.
+
+:::tip[If this didn't work]
+
+- **Nothing changed.** Check that you saved `src/scene.ts` and that `npm run dev` still runs.
+- **There is an error over the page or "The game is not running."** The edit left a mistake in the code. See
+  [The game is not running](/help#not-running).
+
+:::
+
+## Next steps
+
+- [Controllable sprite](/examples/controllable-sprite): the same scene, running on this site.
+- [Your first sprite](/sprite-editor/first-sprite): draw and animate a character of your own.
+- [Your first tilemap](/tilemap-editor/first-tilemap): build a map for it to walk on.
+- [Sprite on a map](/examples/sprite-on-map): a sprite and a map from the two editors in one scene.
+- [Engine architecture](/engine/architecture): how scenes, ticks and rendering fit together.
+- [Help](/help): fix a game that doesn't run.

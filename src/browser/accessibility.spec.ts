@@ -1,4 +1,4 @@
-import { expectNoViolations, openInTheme, THEMES } from "./accessibility.ts";
+import { expectNoViolations, openCollapsedSections, openInTheme, THEMES } from "./accessibility.ts";
 import { expect, test } from "./environment.ts";
 import { DIAGRAM_PAGES, EDITOR_PAGES, EXAMPLE_PAGES, GET_STARTED_PAGES, LAYOUT_PAGES } from "./pages.ts";
 
@@ -8,6 +8,7 @@ for (const theme of THEMES) {
   for (const target of [...LAYOUT_PAGES, ...GET_STARTED_PAGES, ...EDITOR_PAGES]) {
     test(`${target.name}, ${theme} theme: no WCAG 2.2 AA violations`, async ({ page }, testInfo) => {
       await openInTheme(page, target.path, theme);
+      await openCollapsedSections(page);
       await expectNoViolations(page, testInfo);
     });
   }

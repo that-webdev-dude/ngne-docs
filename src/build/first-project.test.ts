@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { afterEach, test } from "node:test";
 import { showError } from "../../examples/first-project/src/errors.ts";
-import { downloadFiles, FINISHED, PROJECT_DIR, STARTER, type ProjectDownload } from "./first-project.ts";
+import { downloadFiles, FINISHED, IMAGE, PROJECT_DIR, STARTER, STEPS_DIR, type ProjectDownload } from "./first-project.ts";
 import { loadPins } from "./pins.ts";
 
 const siteDir = process.cwd();
@@ -54,6 +54,27 @@ test("the project pins exact versions, with the site's engine and TypeScript", (
   assert.equal(project.dependencies["@ngne/core"], loadPins(siteDir).engine.version);
   assert.equal(project.devDependencies.typescript, site.devDependencies.typescript);
   for (const version of Object.values({ ...project.dependencies, ...project.devDependencies })) assert.match(version, /^\d+\.\d+\.\d+$/);
+});
+
+const tutorial = readFileSync(path.join(siteDir, "docs/get-started/first-project.mdx"), "utf8");
+
+test("the tutorial's code comes from the first project and its steps, and shows in full every file the starter needs to run", () => {
+  const imports = new Map([...tutorial.matchAll(/^import (\w+) from "@site\/([^"]+)\?raw";$/gm)].map(([, name, file]) => [name, file]));
+  for (const file of imports.values()) {
+    assert.ok(file.startsWith(`${PROJECT_DIR}/`) || file.startsWith(`${STEPS_DIR}/`), file);
+  }
+  // Every fenced block is a shell command: the code is in the excerpts.
+  for (const [, language] of tutorial.matchAll(/^ *```(\S*)\r?\n[^]*?^ *```$/gm)) assert.equal(language, "sh");
+
+  const [, byHand] = /<summary>\*\*Set up by hand\*\*([^]*?)<\/details>/.exec(tutorial)!;
+  const shown = Object.fromEntries(
+    [...byHand.matchAll(/<CodeExcerpt source=\{(\w+)\} file="([^"]+)" \/>/g)].map(([, name, file]) => [file, imports.get(name)]),
+  );
+  // The page offers the image as a download and says that it leaves out the lockfile.
+  const { LICENSE, "README.md": readme, "package-lock.json": lockfile, [IMAGE]: image, ...needed } = STARTER.files;
+  assert.deepEqual(shown, needed);
+  assert.ok(byHand.includes(`](@site/${image})`));
+  assert.match(byHand, /leaves out the starter's `package-lock\.json`/);
 });
 
 const originalDocument = globalThis.document;

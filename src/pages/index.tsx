@@ -19,11 +19,17 @@ interface Action {
   to: string;
 }
 
+/** The two actions under the lead, the primary first. */
+const LEAD_ACTIONS: { primary: Action; secondary: Action } = {
+  primary: { label: "Build your first project", to: "/get-started/first-project" },
+  secondary: { label: "Explore examples", to: "/examples/first-scene" },
+};
+
 /** Each product's two first actions, by product ID. The primary defaults to the editor's app, from suite.json. */
 const ACTIONS: Record<string, { primary: string; primaryTo?: string; secondary: Action }> = {
   engine: {
-    primary: "Read the engine architecture",
-    primaryTo: "/engine/architecture",
+    primary: "Start a project",
+    primaryTo: "/get-started/first-project",
     secondary: { label: "Run the first scene", to: "/examples/first-scene" },
   },
   "sprite-editor": {
@@ -59,6 +65,11 @@ const EXAMPLES: PageLink[] = [
     to: "/examples/sprite-on-map",
     title: "Sprite on a map",
     text: "A sprite and a map exported by the two editors, drawn together in one scene.",
+  },
+  {
+    to: "/examples/controllable-sprite",
+    title: "Controllable sprite",
+    text: "A character that you move with the arrow keys, with the complete project to download.",
   },
 ];
 
@@ -129,6 +140,18 @@ export default function Home(): ReactNode {
               Draw sprites in NGNE Sprite Editor, build maps in NGNE Tilemap Editor, then use both in a game you
               write with the <code>@ngne/core</code> engine.
             </p>
+            <ul className={styles.leadActions} aria-label="Start here">
+              <li>
+                <Link to={LEAD_ACTIONS.primary.to} className="button button--primary">
+                  {LEAD_ACTIONS.primary.label}
+                </Link>
+              </li>
+              <li>
+                <Link to={LEAD_ACTIONS.secondary.to} className="button button--secondary button--outline">
+                  {LEAD_ACTIONS.secondary.label}
+                </Link>
+              </li>
+            </ul>
             <div className={styles.captures}>
               <Screenshot
                 src="/img/first-sprite/character.png"

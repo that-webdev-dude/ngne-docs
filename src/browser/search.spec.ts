@@ -1,15 +1,17 @@
 import { expect, test } from "./environment.ts";
 
-// Each query, the page it must find, and that page's title as the search results show it.
-const cases = [
+// Each query, the page it must find, and that page's title as the search results show it. `result` is
+// the text of the result where it does not repeat the query word for word.
+const cases: { query: string; page: string; title: string; result?: RegExp }[] = [
   { query: "BrowserGame", page: "/ngne-docs/engine/api/browser-game", title: "BrowserGame" },
   { query: "Import and quantize", page: "/ngne-docs/sprite-editor/guide", title: "User guide" },
   { query: "Import a Tiled map", page: "/ngne-docs/tilemap-editor/guide", title: "User guide" },
   { query: "fixed-step", page: "/ngne-docs/engine/architecture", title: "Engine Architecture" },
+  { query: "move a character", page: "/ngne-docs/get-started/first-project", title: "Your first project", result: /Move the character/ },
   { query: "black screen", page: "/ngne-docs/help", title: "Help" },
 ];
 
-for (const { query, page: target, title } of cases) {
+for (const { query, page: target, title, result } of cases) {
   test(`search finds "${query}"`, async ({ page }) => {
     await page.goto("/ngne-docs/");
     const box = page.getByRole("combobox", { name: "Search" }).or(page.getByRole("textbox", { name: "Search" }));
@@ -17,7 +19,7 @@ for (const { query, page: target, title } of cases) {
     await box.fill(query);
     const option = page
       .getByRole("option")
-      .filter({ hasText: new RegExp(query, "i") })
+      .filter({ hasText: result ?? new RegExp(query, "i") })
       .filter({ hasText: title });
     await expect(option.first()).toBeVisible();
     await option.first().click();

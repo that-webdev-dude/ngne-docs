@@ -22,6 +22,17 @@ export async function openInTheme(page: Page, path: string, theme: Theme): Promi
   await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 }
 
+/** Opens the page's collapsed sections: axe does not scan what a closed one hides. */
+export async function openCollapsedSections(page: Page): Promise<void> {
+  const closed = page.locator("main details:not([open])");
+  for (let left = await closed.count(); left > 0; left--) {
+    await closed.first().locator("> summary").click();
+    await expect(closed).toHaveCount(left - 1);
+  }
+  // While a section opens, its content is cut off at a growing height.
+  await expect(page.locator('main details > div[style*="hidden"]')).toHaveCount(0);
+}
+
 /** Scans the page as it is now against WCAG 2.2 AA and fails on any violation. */
 export async function expectNoViolations(page: Page, testInfo: TestInfo): Promise<void> {
   const results = await new AxeBuilder({ page }).withTags(WCAG_22_AA).analyze();

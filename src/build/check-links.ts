@@ -59,6 +59,7 @@ function checkSearch(): boolean {
   const [titles, headings, contents] = [index[0].documents, index[1].documents, index.slice(2).flatMap((part) => part.documents)];
   const expectations: { term: string; page: string; where: string; documents: SearchDocument[] }[] = [
     { term: "Is NGNE right for me?", page: `${BASE}get-started/is-ngne-right-for-me`, where: "page title", documents: titles },
+    { term: "Your first project", page: `${BASE}get-started/first-project`, where: "page title", documents: titles },
     { term: "Your first sprite", page: `${BASE}sprite-editor/first-sprite`, where: "page title", documents: titles },
     { term: "Your first tilemap", page: `${BASE}tilemap-editor/first-tilemap`, where: "page title", documents: titles },
     { term: "Controllable sprite", page: `${BASE}examples/controllable-sprite`, where: "page title", documents: titles },

@@ -23,12 +23,18 @@ test("the home page names each product's kind and gives each a starting action",
   }
 });
 
+/** The home page's two actions under the lead, with the address each leads to. */
+const LEAD_ACTIONS = [
+  { label: "Build your first project", href: "/ngne-docs/get-started/first-project" },
+  { label: "Explore examples", href: "/ngne-docs/examples/first-scene" },
+];
+
 /** Each home page card's two actions, the primary first, with the address each leads to. */
 const HOME_ACTIONS = [
   {
     product: "@ngne/core",
     actions: [
-      { label: "Read the engine architecture", href: "/ngne-docs/engine/architecture" },
+      { label: "Start a project", href: "/ngne-docs/get-started/first-project" },
       { label: "Run the first scene", href: "/ngne-docs/examples/first-scene" },
     ],
   },
@@ -49,10 +55,18 @@ const HOME_ACTIONS = [
 ];
 
 for (const width of [1280, 375]) {
-  test(`the home page at ${width} px: the lead, both captures, then two actions on each product card`, async ({ page }) => {
+  test(`the home page at ${width} px: the lead with two actions, both captures, then two actions on each product card`, async ({ page }) => {
     await page.setViewportSize({ width, height: 812 });
     await page.goto("/ngne-docs/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Build retro 2D games with TypeScript");
+    const lead = page.getByRole("list", { name: "Start here" }).getByRole("link");
+    await expect(lead).toHaveText(LEAD_ACTIONS.map(({ label }) => label));
+    for (const [index, { href }] of LEAD_ACTIONS.entries()) {
+      await expect(lead.nth(index)).toHaveAttribute("href", href);
+      await expect(lead.nth(index)).toBeInViewport({ ratio: 1 });
+    }
+    await expect(lead.nth(0)).toHaveClass(/button--primary/);
+    await expect(lead.nth(1)).toHaveClass(/button--outline/);
     for (const name of [/sample character/, /sample map/]) {
       const capture = page.getByRole("main").getByRole("img", { name });
       await capture.scrollIntoViewIfNeeded();
@@ -80,6 +94,22 @@ for (const width of [1280, 375]) {
     }
   });
 }
+
+test("the home page lists the examples, and its links to this site open a page", async ({ page }) => {
+  await page.goto("/ngne-docs/");
+  await expect(page.getByRole("region", { name: "See it run" }).getByRole("link")).toHaveText([
+    /^First scene/,
+    /^Sprite on a map/,
+    /^Controllable sprite/,
+  ]);
+  const links = page.getByRole("main").locator('a[href^="/ngne-docs/"]:not([href*="/img/"])');
+  const hrefs = await links.evaluateAll((elements) => elements.map((element) => element.getAttribute("href")!.split("#")[0]));
+  expect(hrefs).toEqual(expect.arrayContaining(LEAD_ACTIONS.map(({ href }) => href)));
+  for (const href of new Set(hrefs)) {
+    expect((await page.goto(href))?.status(), href).toBe(200);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+});
 
 for (const { name, path, editor, app } of EDITOR_OVERVIEWS) {
   test(`${name}: "Open app" is the page's one primary action and leads to the editor`, async ({ page }) => {
