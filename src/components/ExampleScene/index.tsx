@@ -25,8 +25,8 @@ export interface ExampleSceneProps {
   canvasLabel: string;
   /** Status text while the scene runs. */
   running: string;
-  /** Static image shown without JavaScript or WebGPU, 640 × 360, under static/. */
-  fallback: { src: string; alt: string };
+  /** Static image shown without JavaScript or WebGPU, under static/. The canvas has its shape too. */
+  fallback: { src: string; alt: string; /** In pixels; 640 × 360 by default. */ width?: number; height?: number };
 }
 
 const STATUS: Record<Exclude<State, "running">, string> = {
@@ -64,13 +64,15 @@ async function webgpuAvailable(): Promise<boolean> {
 }
 
 /** An example scene that starts on request, stops on request or when the page goes, with a static fallback. */
-export default function ExampleScene({ headingId, start, canvasLabel, running, fallback }: ExampleSceneProps): ReactNode {
+export default function ExampleScene({ headingId, start, canvasLabel, running, fallback }: Readonly<ExampleSceneProps>): ReactNode {
   const canvas = useRef<HTMLCanvasElement>(null);
   const app = useRef<RunningScene | undefined>(undefined);
   const mounted = useRef(true);
   const [state, setState] = useState<State>("checking");
   const [messages, setMessages] = useState<readonly string[]>([]);
   const fallbackSrc = useBaseUrl(fallback.src);
+  const { width = 640, height = 360 } = fallback;
+  const shape = { aspectRatio: `${width} / ${height}` };
 
   const change = useCallback((next: State) => {
     if (!mounted.current) return;
@@ -139,7 +141,7 @@ export default function ExampleScene({ headingId, start, canvasLabel, running, f
       <h2 id={headingId}>Run the scene</h2>
       {unsupported ? (
         <figure className={styles.figure}>
-          <img src={fallbackSrc} width={640} height={360} alt={fallback.alt} />
+          <img src={fallbackSrc} width={width} height={height} style={shape} alt={fallback.alt} />
           <figcaption>{status}</figcaption>
         </figure>
       ) : (
@@ -147,6 +149,7 @@ export default function ExampleScene({ headingId, start, canvasLabel, running, f
           <canvas
             ref={canvas}
             className={styles.canvas}
+            style={shape}
             tabIndex={state === "running" ? 0 : -1}
             aria-label={canvasLabel}
           />

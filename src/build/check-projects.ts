@@ -1,12 +1,14 @@
-// Checks the first project the way a reader uses it: extracts both ZIPs of the built site into a
-// temporary folder outside the repository, installs them with `npm ci`, and builds the starter,
-// each step and the finished project. Run after the build: npm run check:projects
+// Checks the projects the way a reader uses them: extracts the ZIPs of the built site into a
+// temporary folder outside the repository, installs them with `npm ci`, and builds the first
+// project's starter, each of its steps, the finished project and the connected project. Run after
+// the build: npm run check:projects
 import { execFileSync, execSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { connectedProject, loadedFiles, missingFromBuild } from "./connected-project.ts";
 import { downloadPath, FINISHED, IMAGE, PROJECT_DIR, STARTER, STEPS_DIR, type ProjectDownload } from "./first-project.ts";
-import { gitBlobHash, loadPins } from "./pins.ts";
+import { loadPins } from "./pins.ts";
 
 const siteDir = process.cwd();
 const buildDir = path.join(siteDir, "build");
@@ -45,28 +47,19 @@ function npm(command: string, cwd: string): void {
   }
 }
 
-/** True when a built project holds the pinned image, as a file or inlined in another one. */
-function holdsImage(distDir: string, blob: string): boolean {
-  return readdirSync(distDir, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => readFileSync(path.join(entry.parentPath, entry.name)))
-    .some((content) => {
-      const inlined = [...content.toString("latin1").matchAll(/data:image\/png;base64,([\w+/=]+)/g)];
-      return [content, ...inlined.map(([, data]) => Buffer.from(data, "base64"))].some((image) => gitBlobHash(image) === blob);
-    });
-}
-
-const pin = loadPins(siteDir).images.find(({ dir, image }) => `${dir}/${image}` === `${PROJECT_DIR}/${IMAGE}`);
+const pins = loadPins(siteDir);
+const pin = pins.images.find(({ dir, image }) => `${dir}/${image}` === `${PROJECT_DIR}/${IMAGE}`);
 if (!pin) throw new Error(`${PROJECT_DIR}/${IMAGE} is not pinned`);
-const imageBlob = pin.files[pin.image];
+/** The character's image, with its pinned hash. */
+const character = { [IMAGE]: pin.files[pin.image] };
 
-/** Builds a project. Vite builds without an error when an image is missing, so look for it. */
-function build(name: string, dir: string, drawsImage: boolean): void {
+/** Builds a project. Vite builds without an error when a file it loads is missing, so look for each one. */
+function build(name: string, dir: string, loaded: Record<string, string> = {}): void {
   npm("run build", dir);
-  if (drawsImage && !holdsImage(path.join(dir, "dist"), imageBlob)) {
-    throw new Error(`${name}: the build does not hold the pinned ${IMAGE}`);
-  }
-  console.log(`projects: ${name} builds${drawsImage ? ", with the character's image" : ""}`);
+  const missing = missingFromBuild(path.join(dir, "dist"), loaded);
+  if (missing.length > 0) throw new Error(`${name}: the build does not hold the pinned ${missing.join(", ")}`);
+  const held = Object.keys(loaded).join(", ");
+  console.log(`projects: ${name} builds${held && ", with "}${held}`);
 }
 
 const started = performance.now();
@@ -85,18 +78,22 @@ function install(download: ProjectDownload): string {
 try {
   // The starter, then the files each step replaces in it.
   const project = install(STARTER);
-  build("starter", project, false);
+  build("starter", project);
   copyFileSync(path.join(siteDir, PROJECT_DIR, "src/main.ts"), path.join(project, "src/main.ts"));
-  for (const { step, drawsImage } of [
-    { step: "rectangle", drawsImage: false },
-    { step: "image", drawsImage: true },
+  for (const { step, loaded } of [
+    { step: "rectangle", loaded: {} },
+    { step: "image", loaded: character },
   ]) {
     copyFileSync(path.join(siteDir, STEPS_DIR, step, "scene.ts"), path.join(project, "src/scene.ts"));
-    build(`${step} step`, project, drawsImage);
+    build(`${step} step`, project, loaded);
   }
 
-  build("finished project", install(FINISHED), true);
-  console.log(`projects: 4 builds passed in ${Math.round((performance.now() - started) / 1000)} s`);
+  build("finished project", install(FINISHED), character);
+
+  const connectedStarted = performance.now();
+  build("connected project", install(connectedProject(pins)), loadedFiles(pins));
+  console.log(`projects: the connected project took ${Math.round((performance.now() - connectedStarted) / 1000)} s`);
+  console.log(`projects: 5 builds passed in ${Math.round((performance.now() - started) / 1000)} s`);
 } catch (error) {
   console.error(`projects: ${error instanceof Error ? error.message : String(error)}`);
   process.exitCode = 1;

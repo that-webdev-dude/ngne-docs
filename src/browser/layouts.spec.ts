@@ -99,8 +99,8 @@ test("the home page lists the examples, and its links to this site open a page",
   await page.goto("/ngne-docs/");
   await expect(page.getByRole("region", { name: "See it run" }).getByRole("link")).toHaveText([
     /^First scene/,
-    /^Sprite on a map/,
     /^Controllable sprite/,
+    /^Connected project/,
   ]);
   const links = page.getByRole("main").locator('a[href^="/ngne-docs/"]:not([href*="/img/"])');
   const hrefs = await links.evaluateAll((elements) => elements.map((element) => element.getAttribute("href")!.split("#")[0]));

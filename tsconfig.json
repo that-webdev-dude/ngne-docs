@@ -9,7 +9,13 @@
     "skipLibCheck": true,
     "paths": { "@site/*": ["./*"] },
     // The starter's main.ts takes the place of the finished one, beside the project's other files.
-    "rootDirs": ["examples/first-project/src", "examples/first-project-steps/starter"],
+    // The connected project uses the first project's errors.ts, and the sample art's hero/ and map/.
+    "rootDirs": [
+      "examples/first-project/src",
+      "examples/first-project-steps/starter",
+      "examples/connected-project/src",
+      "examples/sample-art"
+    ],
     "strict": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,

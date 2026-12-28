@@ -69,12 +69,10 @@ test("docs/PROVENANCE.md has one row for every file under src/sources, and names
   }
 });
 
-test("the placeholder and sample art exports are pinned to their editor, format and the pinned engine", () => {
+test("the sample art exports are pinned to their editor, format and the pinned engine", () => {
   assert.deepEqual(
     pins.exports.map(({ id, editor, format }) => [id, editor, format.name]),
     [
-      ["walker", "sprite-editor", "ngne-sprite-atlas"],
-      ["meadow", "tilemap-editor", "ngne-tilemap"],
       ["hero", "sprite-editor", "ngne-sprite-atlas"],
       ["shrine", "tilemap-editor", "ngne-tilemap"],
     ],

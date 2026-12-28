@@ -8,14 +8,14 @@ const SCENES = [
     source: "examples/first-scene/scene.ts",
   },
   {
-    path: "/ngne-docs/examples/sprite-on-map",
-    image: /A grass map crossed by a dirt path, with a small magenta figure/,
-    source: "examples/sprite-on-map/scene.ts",
-  },
-  {
     path: "/ngne-docs/examples/controllable-sprite",
     image: /A blue-grey background with a small figure in a red hood/,
     source: "examples/first-project/src/scene.ts",
+  },
+  {
+    path: "/ngne-docs/examples/connected-project",
+    image: /A grass map with trees and flowers, where a path leads to a small shrine/,
+    source: "examples/connected-project/src/scene.ts",
   },
 ];
 

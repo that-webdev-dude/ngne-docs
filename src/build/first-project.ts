@@ -1,5 +1,6 @@
 // The first project's downloads: a starter without a scene, and the finished project. The build
-// writes both ZIPs into build/downloads/, and check-projects.ts installs and builds them.
+// writes their ZIPs, and the connected project's (connected-project.ts), into build/downloads/, and
+// check-projects.ts installs and builds them.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { zip, type ZipFile } from "./zip.ts";
@@ -14,7 +15,7 @@ export const DOWNLOADS_DIR = "downloads";
 export const IMAGE = "assets/character.png";
 
 /** The files both downloads share, as they are in the finished project. */
-const SHARED = ["README.md", "package.json", "package-lock.json", "tsconfig.json", "index.html", IMAGE, "src/errors.ts"];
+const SHARED = ["README.md", "package.json", "package-lock.json", "tsconfig.json", ".gitignore", "index.html", IMAGE, "src/errors.ts"];
 
 export interface ProjectDownload {
   /** Name of the ZIP, without `.zip`, and of its one top folder. */
@@ -56,8 +57,8 @@ export function downloadPath(outDir: string, { name }: ProjectDownload): string 
   return path.join(outDir, DOWNLOADS_DIR, `${name}.zip`);
 }
 
-/** Writes both ZIPs into the built site. */
-export function writeDownloads(siteDir: string, outDir: string): void {
+/** Writes the downloads' ZIPs into the built site. */
+export function writeDownloads(siteDir: string, outDir: string, downloads: readonly ProjectDownload[]): void {
   mkdirSync(path.join(outDir, DOWNLOADS_DIR), { recursive: true });
-  for (const download of [STARTER, FINISHED]) writeFileSync(downloadPath(outDir, download), zip(downloadFiles(siteDir, download)));
+  for (const download of downloads) writeFileSync(downloadPath(outDir, download), zip(downloadFiles(siteDir, download)));
 }

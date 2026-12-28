@@ -13,6 +13,7 @@ import Screenshot from "@site/src/components/Screenshot";
 import project from "@site/examples/first-project/package.json";
 import packageJson from "@site/examples/first-project/package.json?raw";
 import tsconfigJson from "@site/examples/first-project/tsconfig.json?raw";
+import gitignore from "@site/examples/first-project/.gitignore?raw";
 import indexHtml from "@site/examples/first-project/index.html?raw";
 import errorsTs from "@site/examples/first-project/src/errors.ts?raw";
 import mainTs from "@site/examples/first-project/src/main.ts?raw";
@@ -50,6 +51,7 @@ rest are ready in step 1.
 - `index.html`: the page, with the canvas and the area where errors appear
 - `package.json`: the versions and the commands
 - `tsconfig.json`: the TypeScript settings
+- `.gitignore`: the folders that Git leaves out
 - `assets/`
   - `character.png`: the character, 16 × 16 pixels
 - `src/`
@@ -85,11 +87,13 @@ Leave the server running: the page reloads each time you save a file. To stop it
 <details>
 <summary>**Set up by hand**, from an empty folder, instead of the starter</summary>
 
-Create these five files in an empty folder, with the paths in their titles.
+Create these six files in an empty folder, with the paths in their titles.
 
 <CodeExcerpt source={packageJson} file="package.json" />
 
 <CodeExcerpt source={tsconfigJson} file="tsconfig.json" />
+
+<CodeExcerpt source={gitignore} file=".gitignore" />
 
 <CodeExcerpt source={indexHtml} file="index.html" />
 
@@ -307,6 +311,6 @@ copy.
 - [Controllable sprite](/examples/controllable-sprite): the same scene, running on this site.
 - [Your first sprite](/sprite-editor/first-sprite): draw and animate a character of your own.
 - [Your first tilemap](/tilemap-editor/first-tilemap): build a map for it to walk on.
-- [Sprite on a map](/examples/sprite-on-map): a sprite and a map from the two editors in one scene.
+- [Connected project](/examples/connected-project): a character and a map from the two editors in one game.
 - [Engine architecture](/engine/architecture): how scenes, ticks and rendering fit together.
 - [Help](/help): fix a game that doesn't run.

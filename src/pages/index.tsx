@@ -62,14 +62,14 @@ const EXAMPLES: PageLink[] = [
     text: "A minimal scene that runs in the browser with WebGPU.",
   },
   {
-    to: "/examples/sprite-on-map",
-    title: "Sprite on a map",
-    text: "A sprite and a map exported by the two editors, drawn together in one scene.",
-  },
-  {
     to: "/examples/controllable-sprite",
     title: "Controllable sprite",
     text: "A character that you move with the arrow keys, with the complete project to download.",
+  },
+  {
+    to: "/examples/connected-project",
+    title: "Connected project",
+    text: "A character and a map exported by the two editors, in one small game to run and download.",
   },
 ];
 

@@ -18,6 +18,12 @@ const DOWNLOADS: { page: typeof TILEMAP; link: string; name: string; file: strin
     name: "first-project.zip",
     file: "build/downloads/first-project.zip",
   },
+  {
+    page: { name: "Connected project", path: "/ngne-docs/examples/connected-project" },
+    link: "connected-project.zip",
+    name: "connected-project.zip",
+    file: "build/downloads/connected-project.zip",
+  },
   { page: PROJECT, link: "first-project-starter.zip", name: "first-project-starter.zip", file: "build/downloads/first-project-starter.zip" },
   { page: PROJECT, link: "first-project.zip", name: "first-project.zip", file: "build/downloads/first-project.zip" },
   {

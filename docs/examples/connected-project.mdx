@@ -1,0 +1,82 @@
+---
+title: Connected project
+description: A small @ngne/core game in which a character from NGNE Sprite Editor walks on a map from NGNE Tilemap Editor, with the complete project to download.
+sidebar_position: 4
+pagination_prev: null
+pagination_next: null
+---
+
+import ConnectedProject from "@site/src/components/ConnectedProject";
+import Download from "@site/src/components/Download";
+import pins from "@site/src/data/pins.json";
+
+export const release = (id) => pins.editors.find((entry) => entry.id === id).release;
+
+# Connected project
+
+One small `@ngne/core` {pins.engine.version} game that uses both editors: a character exported by NGNE
+Sprite Editor {release("sprite-editor")} walks on a map exported by NGNE Tilemap
+Editor {release("tilemap-editor")}. The arrow keys move it and the edges of the map stop it; trees and the
+shrine don't. The scene starts only when you press **Start**, and **Stop** or leaving the page releases it.
+Where WebGPU is unavailable, an image of the scene is shown instead.
+
+<ConnectedProject />
+
+## Where the files go
+
+Each editor exports into a folder of its own inside `src/`, and the game's code is beside them:
+
+- `index.html`: the page, with the canvas and the area where errors appear
+- `src/`
+  - `main.ts`: loads the scene and runs it
+  - `scene.ts`: draws the map, and the character above it
+  - `movement.ts`: the arrow keys, the speed and the limits
+  - `errors.ts`: shows errors on the page
+  - `hero/`: **exported by NGNE Sprite Editor**
+    - `hero.sprites.ts`: the code that draws the character. `scene.ts` imports it
+    - `hero.png`: the image it draws from
+    - `hero.atlas.json` and `hero.preview.config.mjs`: not used by this game
+    - `hero.ngsprite`: the editable project
+  - `map/`: **exported by NGNE Tilemap Editor**
+    - `ngne-tilemap.ts`: the code that loads and draws the map. `scene.ts` imports it
+    - `shrine.tilemap.json`: the map
+    - `tileset.png` and `tileset.atlas.json`: its tiles
+    - `ngne-tilemap.export.json`: not used by this game
+    - `shrine.ngtilemap`: the editable project
+
+Edit the game's code, and open the two editable projects in their editors. Don't edit the other files in
+`hero/` and `map/`: the next export overwrites them.
+
+## Source
+
+The scene is
+[`examples/connected-project/src/scene.ts`](@site/examples/connected-project/src/scene.ts). The project's
+other code is:
+
+- [`src/movement.ts`](@site/examples/connected-project/src/movement.ts), which moves the character;
+- [`src/main.ts`](@site/examples/connected-project/src/main.ts), which runs the scene on the project's own
+  page;
+- [`src/errors.ts`](@site/examples/first-project/src/errors.ts), which shows errors on that page. It is the
+  [first project](/get-started/first-project)'s.
+
+The two generated modules are unchanged from the exports:
+
+- [`src/hero/hero.sprites.ts`](@site/examples/sample-art/hero/hero.sprites.ts): see [Use the bundle in an
+  NGNE game](/sprite-editor/guide#use-the-bundle-in-an-ngne-game);
+- [`src/map/ngne-tilemap.ts`](@site/examples/sample-art/map/ngne-tilemap.ts): see [Use `ngne-tilemap.ts` in a
+  game](/tilemap-editor/guide#use-ngne-tilemapts-in-a-game).
+
+## Download the project
+
+<Download name="connected-project.zip">[connected-project.zip](pathname:///ngne-docs/downloads/connected-project.zip)</Download>
+holds the complete project, with both exports and their editable projects. It needs Node.js 24 or later.
+Extract it, open a terminal in the `connected-project` folder and run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Then open the address it prints. The code is under the MIT License and the art under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The generated modules state their own terms in
+their first lines. The project's `README.md` lists all three.

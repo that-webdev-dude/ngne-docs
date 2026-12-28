@@ -3,7 +3,8 @@ import path from "node:path";
 import type * as Preset from "@docusaurus/preset-classic";
 import type { Config } from "@docusaurus/types";
 import { darkCodeTheme, lightCodeTheme } from "./src/config/code-themes.ts";
-import { writeDownloads } from "./src/build/first-project.ts";
+import { CONNECTED_DIR, connectedProject } from "./src/build/connected-project.ts";
+import { FINISHED, STARTER, writeDownloads } from "./src/build/first-project.ts";
 import { apiSlug, generate } from "./src/build/generate.ts";
 import { editorSidebar } from "./src/config/editor-sidebar.ts";
 import { loadPins, loadSuite, PINS_PATH, SUITE_PATH } from "./src/build/pins.ts";
@@ -215,10 +216,23 @@ export default async function createConfig(): Promise<Config> {
           );
         },
       }),
-      // The first project's two ZIPs, written from the files in examples/ and not committed.
+      // The connected project's export folders are the sample art's, which its ZIP puts in place. The
+      // same folders are joined for the type check by `rootDirs` in tsconfig.json.
+      () => ({
+        name: "ngne-docs-connected-project-exports",
+        configureWebpack: () => ({
+          resolve: {
+            alias: {
+              [path.join(siteDir, CONNECTED_DIR, "src", "hero")]: path.join(siteDir, "examples", "sample-art", "hero"),
+              [path.join(siteDir, CONNECTED_DIR, "src", "map")]: path.join(siteDir, "examples", "sample-art", "map"),
+            },
+          },
+        }),
+      }),
+      // The projects' ZIPs, written from the files in examples/ and not committed.
       () => ({
         name: "ngne-docs-project-downloads",
-        postBuild: ({ outDir }) => writeDownloads(siteDir, outDir),
+        postBuild: ({ outDir }) => writeDownloads(siteDir, outDir, [STARTER, FINISHED, connectedProject(pins)]),
       }),
     ],
 
