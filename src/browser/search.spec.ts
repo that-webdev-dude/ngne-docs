@@ -9,6 +9,8 @@ const cases: { query: string; page: string; title: string; result?: RegExp }[] =
   { query: "fixed-step", page: "/ngne-docs/engine/architecture", title: "Engine Architecture" },
   { query: "move a character", page: "/ngne-docs/get-started/first-project", title: "Your first project", result: /Move the character/ },
   { query: "black screen", page: "/ngne-docs/help", title: "Help" },
+  { query: "export does not work", page: "/ngne-docs/help", title: "Help", result: /An export does not/ },
+  { query: "compatibility", page: "/ngne-docs/engine/compatibility", title: "Compatibility" },
 ];
 
 for (const { query, page: target, title, result } of cases) {

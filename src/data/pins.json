@@ -23,7 +23,11 @@
           "name": "ngne-sprite-atlas",
           "version": 1
         }
-      ]
+      ],
+      "supports": {
+        "engine": ["0.4.0", "0.5.0"],
+        "section": "use-the-bundle-in-an-ngne-game"
+      }
     },
     {
       "id": "tilemap-editor",
@@ -40,7 +44,11 @@
           "name": "ngne-tilemap",
           "version": 1
         }
-      ]
+      ],
+      "supports": {
+        "engine": ["0.4.0", "0.5.0"],
+        "section": "use-ngne-tilemapts-in-a-game"
+      }
     }
   ],
   "imports": [
@@ -155,6 +163,70 @@
       "files": {
         "character.png": "824435a6a5dcfe18cba038788affae58e5db18f8"
       }
+    }
+  ],
+  "runs": [
+    {
+      "id": "connected-project",
+      "page": "/examples/connected-project",
+      "date": "2027-01-01",
+      "browser": "Chrome 159",
+      "system": "Windows 11",
+      "graphics": "NVIDIA RTX 4060 Laptop",
+      "engine": "0.5.0",
+      "exports": [
+        { "editor": "sprite-editor", "release": "1.4.0", "format": { "name": "ngne-sprite-atlas", "version": 1 } },
+        { "editor": "tilemap-editor", "release": "1.3.1", "format": { "name": "ngne-tilemap", "version": 1 } }
+      ]
+    }
+  ],
+  "combinations": [
+    {
+      "engine": "0.5.0",
+      "exports": [
+        { "editor": "sprite-editor", "release": "1.4.0", "format": { "name": "ngne-sprite-atlas", "version": 1 } }
+      ],
+      "status": "verified",
+      "run": "connected-project"
+    },
+    {
+      "engine": "0.5.0",
+      "exports": [
+        { "editor": "tilemap-editor", "release": "1.3.1", "format": { "name": "ngne-tilemap", "version": 1 } }
+      ],
+      "status": "verified",
+      "run": "connected-project"
+    },
+    {
+      "engine": "0.5.0",
+      "exports": [
+        { "editor": "sprite-editor", "release": "1.4.0", "format": { "name": "ngne-sprite-atlas", "version": 1 } },
+        { "editor": "tilemap-editor", "release": "1.3.1", "format": { "name": "ngne-tilemap", "version": 1 } }
+      ],
+      "status": "verified",
+      "run": "connected-project"
+    },
+    {
+      "engine": "0.4.0",
+      "exports": [
+        { "editor": "sprite-editor", "release": "1.4.0", "format": { "name": "ngne-sprite-atlas", "version": 1 } }
+      ],
+      "status": "unverified"
+    },
+    {
+      "engine": "0.4.0",
+      "exports": [
+        { "editor": "tilemap-editor", "release": "1.3.1", "format": { "name": "ngne-tilemap", "version": 1 } }
+      ],
+      "status": "unverified"
+    },
+    {
+      "engine": "0.4.0",
+      "exports": [
+        { "editor": "sprite-editor", "release": "1.4.0", "format": { "name": "ngne-sprite-atlas", "version": 1 } },
+        { "editor": "tilemap-editor", "release": "1.3.1", "format": { "name": "ngne-tilemap", "version": 1 } }
+      ],
+      "status": "unverified"
     }
   ],
   "api": {

@@ -1,0 +1,55 @@
+---
+title: Compatibility
+description: Which versions of @ngne/core, NGNE Sprite Editor and NGNE Tilemap Editor work together, what each product supports and what this site has run.
+pagination_prev: null
+pagination_next: null
+---
+
+import { Combinations, SupportedEngines } from "@site/src/components/Compatibility";
+import pins from "@site/src/data/pins.json";
+
+export const release = (id) => pins.editors.find((editor) => editor.id === id).release;
+
+# Compatibility
+
+Find your versions of `@ngne/core` and of the editors whose exports you use. What a product says it
+supports and what this site has run are two separate facts, so each has its own table.
+
+## What each product supports {#supported}
+
+Each editor's guide names the `@ngne/core` versions that its export supports:
+
+| Editor | Release | `@ngne/core` versions it supports |
+| --- | --- | --- |
+| NGNE Sprite Editor | {release("sprite-editor")} | <SupportedEngines editor="sprite-editor" /> |
+| NGNE Tilemap Editor | {release("tilemap-editor")} | <SupportedEngines editor="tilemap-editor" /> |
+
+## What this site has run {#tested}
+
+Every verified row comes from one game, the [Connected project](/examples/connected-project). It draws an
+export from each editor in the same scene, on `@ngne/core` {pins.engine.version}.
+
+<Combinations />
+
+- **Verified:** this site compiles and builds the combination on every change, and drew it in a browser on
+  the date in the row.
+- **Unverified:** this site has not run it. That doesn't mean that it fails: see [what each product
+  supports](#supported).
+- **Known incompatible:** it was run and failed, and the failure was reproduced.
+
+A version that isn't in the table is unverified too.
+
+## Find your versions {#find-your-versions}
+
+- **`@ngne/core`:** run `npm ls @ngne/core` in your game's folder.
+- **Exports:** open the `.atlas.json` or `.tilemap.json` file in a text editor. Near the top, `generator` names
+  the editor and its release, and `format` and `version` are the format and its version.
+
+A Tilemap Editor export also holds an atlas for each tileset, in [the Sprite Editor's atlas
+format](/tilemap-editor/formats#4-tileset-atlas).
+
+**Only the map file, `<map>.tilemap.json`, gives a version error in a game.** A changed atlas version gives
+none, so a game that runs doesn't prove that the versions match: compare them with the table.
+
+If an exported file is missing or doesn't match the others, see [An export does not
+work](/help#export-does-not-work).

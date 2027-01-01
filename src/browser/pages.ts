@@ -22,7 +22,7 @@ export const SECTIONS: readonly { label: string; pages: readonly string[] }[] = 
       "/ngne-docs/tilemap-editor/formats",
     ],
   },
-  { label: "Engine", pages: ["/ngne-docs/engine/architecture"] },
+  { label: "Engine", pages: ["/ngne-docs/engine/architecture", "/ngne-docs/engine/compatibility"] },
   { label: "Examples", pages: ["/ngne-docs/examples/first-scene", "/ngne-docs/examples/controllable-sprite", "/ngne-docs/examples/connected-project"] },
   { label: "API", pages: ["/ngne-docs/engine/api/browser-game", "/ngne-docs/engine/api/frame"] },
 ];
@@ -77,6 +77,9 @@ export const EXAMPLE_PAGES: readonly SitePage[] = [
   { name: "controllable sprite", path: "/ngne-docs/examples/controllable-sprite" },
   { name: "connected project", path: "/ngne-docs/examples/connected-project" },
 ];
+
+/** The pages of the Engine section written here. The imported one is in DIAGRAM_PAGES. */
+export const ENGINE_PAGES: readonly SitePage[] = [{ name: "Compatibility", path: "/ngne-docs/engine/compatibility" }];
 
 /** Imported pages with Mermaid diagrams: how many each draws, and the generated Markdown it is built from. */
 export const DIAGRAM_PAGES: readonly (SitePage & { diagrams: number; source: string })[] = [

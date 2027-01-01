@@ -20,6 +20,8 @@ export interface EditorPin {
   tag: string;
   commit: string;
   formats: { name: string; version: number }[];
+  /** The `@ngne/core` versions the editor's guide says its export supports, and the guide section that says so. */
+  supports: { engine: string[]; section: string };
 }
 
 export interface ImportPin {
@@ -87,6 +89,42 @@ export interface ImagePin {
   files: Record<string, string>;
 }
 
+/** What one editor contributes to a combination: the release that wrote the export, and its data format. */
+export interface CombinedExport {
+  /** The `editors` entry of the editor. */
+  editor: string;
+  release: string;
+  format: { name: string; version: number };
+}
+
+/** A run of this site's own example in a browser, with the exact versions it drew. */
+export interface RunPin {
+  id: string;
+  /** Route of the example that was run. */
+  page: string;
+  /** Day of the run, as YYYY-MM-DD. */
+  date: string;
+  browser: string;
+  system: string;
+  graphics: string;
+  /** The `@ngne/core` version it ran on. */
+  engine: string;
+  /** The exports it drew. */
+  exports: CombinedExport[];
+}
+
+/** A row of the Compatibility page: exports of one or more editors on one engine version. */
+export interface CombinationPin {
+  engine: string;
+  exports: CombinedExport[];
+  /** `known incompatible` is only for a failure that was reproduced. */
+  status: "verified" | "unverified" | "known incompatible";
+  /** The `runs` entry that verified it. */
+  run?: string;
+  /** What failed, for a known incompatible combination. */
+  failure?: string;
+}
+
 export interface Pins {
   engine: EnginePin;
   editors: EditorPin[];
@@ -94,6 +132,8 @@ export interface Pins {
   exports: ExportPin[];
   tilesets: TilesetPin[];
   images: ImagePin[];
+  runs: RunPin[];
+  combinations: CombinationPin[];
   api: { product: string; entry: string; inventory: string; symbols: string[] };
 }
 

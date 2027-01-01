@@ -38,10 +38,10 @@ Checks:
 | --- | --- |
 | `npm run check` | Type check, unit tests, build, then the link and search check and the project check below. CI runs it on every push and pull request. |
 | `npm run typecheck` | Site, build scripts and examples, then the build scripts again with only the syntax Node can strip (`src/build/tsconfig.json`). |
-| `npm test` | Unit tests (`src/**/*.test.ts`): the build scripts, the pinned files, the engine messages quoted on the Help page, the files the first project tutorial shows, the first project's scene and the connected project's movement, run without a browser, and the files of the connected project's ZIP. |
+| `npm test` | Unit tests (`src/**/*.test.ts`): the build scripts, the pinned files, the combinations on the Compatibility page, the messages of the engine and of the sample exports quoted on the Help page, the files the first project tutorial shows, the first project's scene and the connected project's movement, run without a browser, and the files of the connected project's ZIP. |
 | `npm run check:links` | Serves `build/` under `/ngne-docs/` and checks every page, link, anchor, image and download, then the search index. Add `-- --external` to fetch links to other sites too. |
 | `npm run check:projects` | After a build: extracts the first project's two ZIPs and the connected project's in a temporary folder outside the repository, installs each with `npm ci`, and builds the starter, both middle steps, the finished project and the connected project. Fails if a build does not hold the exact bytes of an image, map or atlas that its game loads. Needs the npm registry, and `unzip` on Linux and macOS. |
-| `npm run test:browser` | After a build: the example scenes (including one drawn frame of the connected project, and the characters moved with the arrow keys), their WebGPU fallbacks, search, the navigation sections and footer, the layout samples, the files the tilemap and first project tutorials and the Controllable sprite and Connected project pages offer to download, and the Mermaid diagrams of the engine architecture page (drawn in both themes, at 375 px, and as a note with their source without JavaScript), in installed Google Chrome. It also scans the home page, the Contributing and Help pages, each layout sample, every page of the Get started and Editors sections, every example page (with the fallback, and with the scene's controls where WebGPU is available) and the engine architecture page with its diagrams drawn, in the dark and light themes with [axe-core](https://github.com/dequelabs/axe-core) against the WCAG 2.0, 2.1 and 2.2 level A and AA rules, and fails on any violation; no rule is excluded. The scan does not replace a manual keyboard, focus, zoom and narrow-screen pass. Ends with each project's Chrome version, mode and WebGPU adapter, and every check that did not run. CI runs it after `npm run check`. |
+| `npm run test:browser` | After a build: the example scenes (including one drawn frame of the connected project, and the characters moved with the arrow keys), their WebGPU fallbacks, search, the navigation sections and footer, the layout samples, the files the tilemap and first project tutorials and the Controllable sprite and Connected project pages offer to download, and the Mermaid diagrams of the engine architecture page (drawn in both themes, at 375 px, and as a note with their source without JavaScript), in installed Google Chrome. It also scans the home page, the Contributing and Help pages, each layout sample, every page of the Get started and Editors sections, the Compatibility page, every example page (with the fallback, and with the scene's controls where WebGPU is available) and the engine architecture page with its diagrams drawn, in the dark and light themes with [axe-core](https://github.com/dequelabs/axe-core) against the WCAG 2.0, 2.1 and 2.2 level A and AA rules, and fails on any violation; no rule is excluded. The scan does not replace a manual keyboard, focus, zoom and narrow-screen pass. Ends with each project's Chrome version, mode and WebGPU adapter, and every check that did not run. CI runs it after `npm run check`. |
 
 What CI covers: on every push and pull request, CI runs `npm run check`, then
 `npm run test:browser` against the same build in the runner's Google Chrome, with a virtual
@@ -56,8 +56,9 @@ on a device, stay local, manual checks.
 Every build input is recorded in two files:
 
 - [`src/data/pins.json`](src/data/pins.json): the `@ngne/core` version with its tag and commit,
-  each editor's release with its tag, commit and file-format versions, the imported pages and
-  the API entries to generate.
+  each editor's release with its tag, commit, file-format versions and supported engine versions,
+  the imported pages, the combinations on the Compatibility page with the runs behind them, and the
+  API entries to generate.
 - [`static/suite.json`](static/suite.json): each product's public name, description, app and
   source URLs, and its route on this site. It is published with the site.
 
@@ -77,6 +78,24 @@ from, with what each editor's own provenance record says about them. Update it w
 
 Generated pages are written to `docs/<product>/generated/` on every build and are not
 committed.
+
+### Compatibility
+
+The [Compatibility](docs/engine/compatibility.mdx) page shows three fields of `pins.json`:
+
+- `supports`, in each editor's entry: the `@ngne/core` versions the editor's guide says its export supports,
+  and the anchor of the guide section that says so. `npm test` fails if they differ from the pinned guide. [Is
+  NGNE right for me?](docs/get-started/is-ngne-right-for-me.mdx) shows them too;
+- `runs`: each run of an example in a browser, with its date, browser, system, graphics, engine version and
+  exports;
+- `combinations`: the rows of the page. Each has an engine version, one or more exports with their editor
+  release and format version, and a status: `verified`, `unverified` or `known incompatible`.
+
+A `verified` row names the `run` that drew it. `npm test` fails if the row or its run has a version other than
+the pinned ones. After moving a pin, run the [Connected project](docs/examples/connected-project.mdx) page in a
+browser, record that run, then update the rows. A `known incompatible` row needs a `failure`: what went wrong
+when it was reproduced. `npm test` also fails if a supported engine version has no row for each editor's export
+and for both together.
 
 ### Sample art
 

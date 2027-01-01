@@ -20,8 +20,14 @@ The first project shows the errors of the running game **below the canvas**. The
 | --- | --- |
 | "WebGPU adapter unavailable. Enable browser hardware acceleration" | [WebGPU is unavailable](#webgpu-unavailable) |
 | "NGNE requires WebGPU. Use a supported browser with hardware acceleration enabled" | [The address is not secure](#insecure-address), then [WebGPU is unavailable](#webgpu-unavailable) |
-| "The source image could not be decoded." or "Image load failed: 404" | [An image does not load](#image-does-not-load) |
+| "The source image could not be decoded." or "Image load failed: 404" | [An image does not load](#image-does-not-load); for an image that an editor exported, [An export does not work](#export-does-not-work) |
+| "The tilemap is not JSON." | [An export does not work](#export-does-not-work) |
+| "`tilesets[0].atlas` names an atlas that is not an object." | [An export does not work](#export-does-not-work) |
+| "Loading … failed with HTTP status 404." | [An export does not work](#export-does-not-work) |
+| "`version` is 2; this reader reads versions 1 to 1." | [An export does not work](#export-does-not-work) |
+| "The atlas has no animation "idle"." | [An export does not work](#export-does-not-work) |
 | "Texture is not ready: character" | [Black screen or empty canvas](#black-screen) |
+| "Failed to resolve import", over the page, for a `.ts` file that an editor exported | [An export does not work](#export-does-not-work) |
 | "The game is not running", above the canvas | [The game is not running](#not-running) |
 
 In your own project, unwrap the error the same way:
@@ -105,6 +111,37 @@ secure origin: HTTPS or localhost</PinnedSource>.
 
 `npm run build` succeeds even when an image is missing. Look for "doesn't exist at build time" in what it
 prints.
+
+## An export does not work {#export-does-not-work}
+
+This is for files from NGNE Sprite Editor or NGNE Tilemap Editor in a game, such as the [Connected
+project](/examples/connected-project). If the editor itself doesn't save or export, see [Editor
+problems](#editor-problems).
+
+- **You see:** one of the messages in the table, or no error at all.
+- **Check:** find the message, then look in the export's folder inside `src/` for the file it is about.
+
+  | You see | Cause | Fix |
+  | --- | --- | --- |
+  | "The source image could not be decoded." | An exported PNG is missing | Export again |
+  | "The tilemap is not JSON." | The map file, `<map>.tilemap.json`, is missing | Export again |
+  | "`tilesets[0].atlas` names an atlas that is not an object." | A tileset's `<tileset>.atlas.json` is missing. `tilesets[0]` is the map's first tileset | Export again |
+  | "Loading … failed with HTTP status 404." | The map file or a tileset's atlas is missing, on a server that reports missing files. The message names the file | Export again |
+  | "Failed to resolve import", over the page | A generated `.ts` file is missing | Export again |
+  | "`version` is 2; this reader reads versions 1 to 1." | The map file is newer than the `ngne-tilemap.ts` beside it: they come from two exports | Export again |
+  | "The atlas has no animation "idle"." | The animation was renamed or removed in NGNE Sprite Editor | Use its new name in your code, or restore the animation and export again |
+
+- **Fix:** where the table says "Export again", export from the editor and copy **the whole folder** into your
+  game, over the old one. Never edit or rename the exported files: they refer to each other by name.
+- **Confirm:** run `npm run dev` and reload. The message is gone, and the map and the character appear.
+
+Two checks can mislead you:
+
+- **Only the map file gives a version error.** A changed atlas version gives none, so a game that runs doesn't
+  prove that the versions match. Compare yours on the [Compatibility](/engine/compatibility#find-your-versions)
+  page.
+- **`npm run build` passes when a PNG or JSON file is missing.** Look for "doesn't exist at build time" in what
+  it prints. It fails when a generated `.ts` file is missing or an animation has another name.
 
 ## Keys do nothing {#keys-do-nothing}
 

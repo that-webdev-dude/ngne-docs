@@ -6,6 +6,7 @@ pagination_prev: null
 pagination_next: null
 ---
 
+import { SupportedEngines } from "@site/src/components/Compatibility";
 import PinnedSource from "@site/src/components/PinnedSource";
 import Screenshot from "@site/src/components/Screenshot";
 import pins from "@site/src/data/pins.json";
@@ -168,8 +169,10 @@ These docs describe exact versions:
 | Product | Version | `@ngne/core` versions its export supports |
 | --- | --- | --- |
 | `@ngne/core` | <PinnedSource product="engine" path="README.md#install">{pins.engine.version}</PinnedSource> | Not applicable |
-| NGNE Sprite Editor | <PinnedSource product="sprite-editor" path="CHANGELOG.md">{release("sprite-editor")}</PinnedSource> | [0.4.0 or 0.5.0](/sprite-editor/guide#use-the-bundle-in-an-ngne-game) |
-| NGNE Tilemap Editor | <PinnedSource product="tilemap-editor" path="CHANGELOG.md">{release("tilemap-editor")}</PinnedSource> | [0.4.0 and 0.5.0](/tilemap-editor/guide#use-ngne-tilemapts-in-a-game) |
+| NGNE Sprite Editor | <PinnedSource product="sprite-editor" path="CHANGELOG.md">{release("sprite-editor")}</PinnedSource> | <SupportedEngines editor="sprite-editor" /> |
+| NGNE Tilemap Editor | <PinnedSource product="tilemap-editor" path="CHANGELOG.md">{release("tilemap-editor")}</PinnedSource> | <SupportedEngines editor="tilemap-editor" /> |
+
+[Compatibility](/engine/compatibility) lists which of these combinations this site has run.
 
 **A Sprite Editor export can land up to one pixel apart on `@ngne/core` 0.4.0 and 0.5.0.** This happens
 <PinnedSource product="sprite-editor" path="CHANGELOG.md#140--2026-12-22">only with pixel snapping
